@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SunoRx</title>
+<meta name="description" content="SunoRx: a voice-first assistant for doctors and patients in India, in Hindi and English.">
+<meta name="theme-color" content="#0b6e66">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Mukta:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">सु</div>
+      <div>
+        <h1>SunoRx</h1>
+        <p>Voice-first care for doctors and patients · working prototype</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Patient language">
+        <button type="button" id="langHi" data-lang="hi" aria-pressed="true">हिन्दी</button>
+        <button type="button" id="langEn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <button type="button" class="ghost" id="soundBtn" aria-pressed="true"></button>
+      <button type="button" class="ghost" id="resetBtn">Reset demo</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" id="tabBtn-patient" data-tab="patient" aria-selected="true">Patient intake <small>phone</small></button>
+    <button class="tab" role="tab" id="tabBtn-doctor" data-tab="doctor" aria-selected="false">Doctor <small>clinic</small> <span class="badge" id="queueBadge" hidden></span></button>
+    <button class="tab" role="tab" id="tabBtn-after" data-tab="after" aria-selected="false">Aftercare <small>phone</small></button>
+  </nav>
+
+  <ol class="stepper" id="stepper" aria-label="Patient journey">
+    <li><b>1</b><span>Choose doctor</span></li>
+    <li><b>2</b><span>History &amp; safety</span></li>
+    <li><b>3</b><span>Questions &amp; brief</span></li>
+    <li><b>4</b><span>Consultation</span></li>
+    <li><b>5</b><span>Aftercare</span></li>
+  </ol>
+  <div class="status" id="capStatus" aria-live="polite"></div>
+  <details class="legend" id="legend">
+    <summary>What's live, what's simulated, what's future</summary>
+    <div class="legend-grid">
+      <div class="live"><h3>Live</h3><ul>
+        <li>Voice input in Hindi or English (Chrome or Edge, on https or localhost)</li>
+        <li>Spoken replies in the browser's Hindi or Indian-English voice</li>
+        <li>With ANTHROPIC_API_KEY set: Claude suggests a specialty, picks each next question, reads report photos, drafts notes and prescriptions, answers care-plan questions</li>
+        <li>Without a key: built-in rules do each of these more simply</li>
+        <li>Doctor review, editing and approval; records shared between devices</li></ul></div>
+      <div class="sim"><h3>Simulated</h3><ul>
+        <li>Reminders and notifications (you trigger them with buttons)</li>
+        <li>Patient records: fictional demo data</li>
+        <li>108 call and family alerts</li>
+        <li>Login</li></ul></div>
+      <div class="future"><h3>Future</h3><ul>
+        <li>Caregiver access with the patient's consent</li>
+        <li>Children's vaccination reminders</li>
+        <li>Links to clinic management systems</li></ul></div>
+    </div>
+  </details>
+
+
+  <!-- PATIENT -->
+  <section class="panel" id="panel-patient" role="tabpanel" aria-labelledby="tabBtn-patient">
+    <div class="grid">
+      <div class="card convo" id="pConvo">
+        <div class="card-head"><h2>Talk to SunoRx</h2><span class="meta">Speak, tap an answer, or type</span></div>
+        <div class="msgs" aria-live="polite"></div>
+        <div class="chips"></div>
+        <form class="composer" autocomplete="off">
+          <button type="button" class="mic" aria-label="Speak"></button>
+          <div class="field"><input id="pInput" type="text" placeholder="Or type your answer"><div class="live"></div></div>
+          <button type="submit" class="send">Send</button>
+        </form>
+        <div class="mic-hint">Tap the mic and speak. It stops by itself when you pause.</div>
+      </div>
+      <aside class="card screen" id="pScreen" aria-label="What the patient's screen shows"></aside>
+    </div>
+  </section>
+
+  <!-- DOCTOR -->
+  <section class="panel" id="panel-doctor" role="tabpanel" aria-labelledby="tabBtn-doctor" hidden>
+    <div class="grid doc">
+      <div class="card queue">
+        <div class="card-head"><h2>Today's queue</h2><span class="meta" id="queueMeta"></span></div>
+        <ul id="queue"></ul>
+      </div>
+      <div class="card brief" id="briefPane"></div>
+    </div>
+  </section>
+
+  <!-- AFTERCARE -->
+  <section class="panel" id="panel-after" role="tabpanel" aria-labelledby="tabBtn-after" hidden>
+    <div class="grid">
+      <div class="card convo" id="aConvo">
+        <div class="card-head"><h2>Aftercare by voice</h2><label class="meta" for="planSelect">Patient <select id="planSelect" class="select"></select></label></div>
+        <div class="msgs" aria-live="polite"></div>
+        <div class="chips"></div>
+        <form class="composer" autocomplete="off">
+          <button type="button" class="mic" aria-label="Speak"></button>
+          <div class="field"><input id="aInput" type="text" placeholder="Ask about your medicines"><div class="live"></div></div>
+          <button type="submit" class="send">Send</button>
+        </form>
+        <div class="mic-hint">Ask things like “Agli goli kab leni hai?” Buttons marked “simulated” stand in for real notifications.</div>
+      </div>
+      <aside class="card screen" id="planPane" aria-label="Care plan screen"></aside>
+    </div>
+  </section>
+
+  <footer>SunoRx does not replace medical advice. This prototype uses demo patients and doctors.</footer>
+</div>
+<input type="file" id="reportFile" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
