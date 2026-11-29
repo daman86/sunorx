@@ -7,12 +7,30 @@ SunoRx never diagnoses, prescribes or changes treatment. The doctor approves eve
 ## Run it
 
 ```bash
+git clone <this repo>
+cd <repo folder>
 docker compose up --build
 ```
 
 Then open **http://localhost:3000** in Chrome or Edge.
 
-No keys are needed. Without a key, the status bar shows **"AI: key not set, using built-in rules"** and every screen still works.
+No keys or `.env` file are needed. Without a key, the status bar shows **"AI: key not set, using built-in rules"** and the whole flow still works: patient intake, doctor approval and aftercare.
+
+To stop it: `docker compose down`. To clear the demo data as well: `docker compose down -v`, or press **Reset demo** in the app.
+
+### Environment variables
+
+All are optional. Put them in a `.env` file next to `docker-compose.yml` (copy `.env.example`), or export them before `docker compose up`.
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | empty | Turns on Claude features. Empty means the app uses its built-in rules and shows "key not set". |
+| `SUNORX_MODEL` | `claude-sonnet-5-5` | Claude model for summaries, report reading and prescription drafts. |
+| `SUNORX_MODEL_QUICK` | `claude-haiku-5-5` | Faster Claude model for specialty suggestions and next questions. |
+| `PORT` | `3000` | Port the server listens on inside the container. |
+| `SUNORX_DATA_DIR` | `/app/data` | Where shared clinic records are saved (a Docker volume). |
+
+No other keys are used. Speech recognition and spoken replies come from the browser, so they need no key.
 
 ### Optional: turn on Claude
 
@@ -72,5 +90,9 @@ docker-compose.yml   One-command start
 ```
 
 API: `GET /api/status`, `GET|PUT /api/state`, `POST /api/reset`, `POST /api/ai` (returns `key_not_set` without a key).
+
+## Credits
+
+Built during the hackathon by the SunoRx team, with AI assistance (Claude).
 
 *SunoRx does not replace medical advice. All patient data in this prototype is fictional.*
