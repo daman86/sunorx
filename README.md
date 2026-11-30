@@ -7,8 +7,8 @@ SunoRx never diagnoses, prescribes or changes treatment. The doctor approves eve
 ## Run it
 
 ```bash
-git clone <this repo>
-cd <repo folder>
+git clone https://github.com/daman86/sunorx.git
+cd sunorx
 docker compose up --build
 ```
 
