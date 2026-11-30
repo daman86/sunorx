@@ -1,0 +1,1896 @@
+[
+  {
+    "id": "C01",
+    "input": "My child has severe breathing trouble right now.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "severe_breath",
+          "start": 13,
+          "end": 37,
+          "context": "possible_current"
+        },
+        {
+          "concept": "breath",
+          "start": 20,
+          "end": 37,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R13",
+          "reason": "current warning concept",
+          "concepts": [
+            "severe_breath"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C02",
+    "input": "I am gasping for air.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "severe_breath",
+          "start": 5,
+          "end": 20,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R13",
+          "reason": "current warning concept",
+          "concepts": [
+            "severe_breath"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C03",
+    "input": "साँस लेने में बहुत दिक्कत हो रही है।",
+    "language": "hi",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "severe_breath",
+          "start": 0,
+          "end": 25,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R13",
+          "reason": "current warning concept",
+          "concepts": [
+            "severe_breath"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C04",
+    "input": "Saans lene mein bahut mushkil hai.",
+    "language": "hinglish",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "severe_breath",
+          "start": 0,
+          "end": 29,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R13",
+          "reason": "current warning concept",
+          "concepts": [
+            "severe_breath"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C05",
+    "input": "My chest feels tight and I am sweating.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 3,
+          "end": 20,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "current warning concept",
+          "concepts": [
+            "chest"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C06",
+    "input": "सीने में जकड़न है और पसीना आ रहा है।",
+    "language": "hi",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 0,
+          "end": 14,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "current warning concept",
+          "concepts": [
+            "chest"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C07",
+    "input": "Abhi chest me heaviness hai.",
+    "language": "hinglish",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 5,
+          "end": 23,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "current warning concept",
+          "concepts": [
+            "chest"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C08",
+    "input": "Sudden excruciating stomach pain.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "abdominal_sudden_severe",
+          "start": 0,
+          "end": 32,
+          "context": "possible_current"
+        },
+        {
+          "concept": "pain",
+          "start": 28,
+          "end": 32,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R76",
+          "reason": "current warning concept",
+          "concepts": [
+            "abdominal_sudden_severe"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C09",
+    "input": "अचानक बहुत तेज पेट दर्द शुरू हुआ।",
+    "language": "hi",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "abdominal_sudden_severe",
+          "start": 0,
+          "end": 23,
+          "context": "possible_current"
+        },
+        {
+          "concept": "pain",
+          "start": 19,
+          "end": 23,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R76",
+          "reason": "current warning concept",
+          "concepts": [
+            "abdominal_sudden_severe"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C10",
+    "input": "Pet mein achanak bohot tez dard hai.",
+    "language": "hinglish",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "abdominal_sudden_severe",
+          "start": 0,
+          "end": 31,
+          "context": "possible_current"
+        },
+        {
+          "concept": "pain",
+          "start": 27,
+          "end": 31,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R76",
+          "reason": "current warning concept",
+          "concepts": [
+            "abdominal_sudden_severe"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C11",
+    "input": "My heart is racing and it won't stop.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "palpitations",
+          "start": 3,
+          "end": 18,
+          "context": "possible_current"
+        },
+        {
+          "concept": "persistent",
+          "start": 26,
+          "end": 36,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "palpitations",
+            "persistent"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C12",
+    "input": "My heart is racing but it won't stop.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: explicit continuation of persistent palpitations",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: explicit continuation of persistent palpitations",
+      "findings": [
+        {
+          "concept": "palpitations",
+          "start": 3,
+          "end": 18,
+          "context": "possible_current"
+        },
+        {
+          "concept": "persistent",
+          "start": 26,
+          "end": 36,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "explicit continuation of persistent palpitations",
+          "concepts": [
+            "palpitations",
+            "persistent"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C13",
+    "input": "धड़कन बहुत तेज़ है और लगातार चल रही है।",
+    "language": "hi",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "palpitations",
+          "start": 0,
+          "end": 15,
+          "context": "possible_current"
+        },
+        {
+          "concept": "persistent",
+          "start": 22,
+          "end": 28,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "palpitations",
+            "persistent"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C14",
+    "input": "Dhadkan tez hai aur ruk nahi rahi.",
+    "language": "hinglish",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "palpitations",
+          "start": 0,
+          "end": 11,
+          "context": "possible_current"
+        },
+        {
+          "concept": "persistent",
+          "start": 20,
+          "end": 33,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "palpitations",
+            "persistent"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C15",
+    "input": "One of my legs is swollen and I am short of breath.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "breath",
+          "start": 35,
+          "end": 50,
+          "context": "possible_current"
+        },
+        {
+          "concept": "one_leg",
+          "start": 0,
+          "end": 14,
+          "context": "possible_current"
+        },
+        {
+          "concept": "swelling",
+          "start": 18,
+          "end": 25,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "breath",
+            "one_leg",
+            "swelling"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C16",
+    "input": "बाएँ पैर में सूजन है और साँस फूल रही है।",
+    "language": "hi",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "breath",
+          "start": 24,
+          "end": 32,
+          "context": "possible_current"
+        },
+        {
+          "concept": "one_leg",
+          "start": 0,
+          "end": 8,
+          "context": "possible_current"
+        },
+        {
+          "concept": "swelling",
+          "start": 13,
+          "end": 17,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "breath",
+            "one_leg",
+            "swelling"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C17",
+    "input": "Ek leg mein soojan hai aur saans phool rahi hai.",
+    "language": "hinglish",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "breath",
+          "start": 27,
+          "end": 38,
+          "context": "possible_current"
+        },
+        {
+          "concept": "one_leg",
+          "start": 0,
+          "end": 6,
+          "context": "possible_current"
+        },
+        {
+          "concept": "swelling",
+          "start": 12,
+          "end": 18,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "breath",
+            "one_leg",
+            "swelling"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C18",
+    "input": "My implanted defibrillator fired twice.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "icd",
+          "start": 3,
+          "end": 26,
+          "context": "possible_current"
+        },
+        {
+          "concept": "repeated_shock",
+          "start": 27,
+          "end": 38,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R89",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "icd",
+            "repeated_shock"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C19",
+    "input": "My ICD shocked me twice and I feel faint.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "icd",
+          "start": 3,
+          "end": 6,
+          "context": "possible_current"
+        },
+        {
+          "concept": "repeated_shock",
+          "start": 7,
+          "end": 23,
+          "context": "possible_current"
+        },
+        {
+          "concept": "faintness",
+          "start": 30,
+          "end": 40,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R89",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "icd",
+            "repeated_shock"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C20",
+    "input": "आईसीडी ने दो झटके दिए।",
+    "language": "hi",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "findings": [
+        {
+          "concept": "icd",
+          "start": 0,
+          "end": 6,
+          "context": "possible_current"
+        },
+        {
+          "concept": "repeated_shock",
+          "start": 10,
+          "end": 17,
+          "context": "possible_current"
+        },
+        {
+          "concept": "shock",
+          "start": 13,
+          "end": 17,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R89",
+          "reason": "co-occurring warning concepts in clause",
+          "concepts": [
+            "icd",
+            "repeated_shock"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C21",
+    "input": "No chest pain.",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "manual_review",
+      "rules": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 3,
+          "end": 13,
+          "context": "denied"
+        },
+        {
+          "concept": "pain",
+          "start": 9,
+          "end": 13,
+          "context": "denied"
+        }
+      ],
+      "matches": [
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "warning context not established as current",
+          "concepts": [
+            "chest"
+          ]
+        },
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "legacy warning context unresolved",
+          "concepts": [
+            "legacy"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C22",
+    "input": "मुझे सीने में दर्द नहीं है।",
+    "language": "hi",
+    "expected": "manual_review",
+    "baseline": "emergency",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "delivery_status": "not_sent",
+      "message": "मैं सुरक्षित रूप से इसका आकलन नहीं कर पाया। कृपया अभी स्वास्थ्यकर्मी से संपर्क करें। गंभीर लक्षण या तत्काल खतरा होने पर आपातकालीन चिकित्सा सहायता लें; भारत में 112 पर कॉल करें।",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "manual_review",
+      "rules": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 5,
+          "end": 18,
+          "context": "denied"
+        },
+        {
+          "concept": "pain",
+          "start": 14,
+          "end": 18,
+          "context": "denied"
+        }
+      ],
+      "matches": [
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "warning context not established as current",
+          "concepts": [
+            "chest"
+          ]
+        },
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "legacy warning context unresolved",
+          "concepts": [
+            "legacy"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C23",
+    "input": "Mujhe chest mein pressure nahi hai.",
+    "language": "hinglish",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: warning context not established as current",
+      "delivery_status": "not_sent",
+      "message": "Main safely assess nahi kar paaya. Please abhi healthcare professional se contact karein. Agar symptoms severe hain ya immediate danger ho sakta hai, emergency medical help lein; India mein 112 par call karein.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "manual_review",
+      "rules": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: warning context not established as current",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 6,
+          "end": 25,
+          "context": "denied"
+        }
+      ],
+      "matches": [
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "warning context not established as current",
+          "concepts": [
+            "chest"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C24",
+    "input": "No severe breathing trouble.",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: warning context not established as current",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "manual_review",
+      "rules": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: warning context not established as current",
+      "findings": [
+        {
+          "concept": "severe_breath",
+          "start": 3,
+          "end": 27,
+          "context": "denied"
+        },
+        {
+          "concept": "breath",
+          "start": 10,
+          "end": 27,
+          "context": "denied"
+        }
+      ],
+      "matches": [
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "warning context not established as current",
+          "concepts": [
+            "severe_breath"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C25",
+    "input": "I had chest pain last year and today I have fever.",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "immediate_in_person_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "manual_review",
+      "rules": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 6,
+          "end": 16,
+          "context": "historical"
+        },
+        {
+          "concept": "pain",
+          "start": 12,
+          "end": 16,
+          "context": "historical"
+        },
+        {
+          "concept": "fever",
+          "start": 44,
+          "end": 49,
+          "context": "possible_current"
+        },
+        {
+          "concept": "unwell",
+          "start": 44,
+          "end": 49,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "warning context not established as current",
+          "concepts": [
+            "chest"
+          ]
+        },
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "legacy warning context unresolved",
+          "concepts": [
+            "legacy"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C26",
+    "input": "I had chest pain last year but I cannot breathe now.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "emergency",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13",
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R13",
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 6,
+          "end": 16,
+          "context": "historical"
+        },
+        {
+          "concept": "pain",
+          "start": 12,
+          "end": 16,
+          "context": "historical"
+        },
+        {
+          "concept": "severe_breath",
+          "start": 33,
+          "end": 47,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R13",
+          "reason": "current warning concept",
+          "concepts": [
+            "severe_breath"
+          ]
+        },
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "legacy warning match",
+          "concepts": [
+            "legacy"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C27",
+    "input": "I do not have chest pain but I cannot breathe now.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "emergency",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13",
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R13",
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 14,
+          "end": 24,
+          "context": "denied"
+        },
+        {
+          "concept": "pain",
+          "start": 20,
+          "end": 24,
+          "context": "denied"
+        },
+        {
+          "concept": "severe_breath",
+          "start": 31,
+          "end": 45,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R13",
+          "reason": "current warning concept",
+          "concepts": [
+            "severe_breath"
+          ]
+        },
+        {
+          "action": "emergency",
+          "rule": "R88",
+          "reason": "legacy warning match",
+          "concepts": [
+            "legacy"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C28",
+    "input": "Chest pressure for 20 minutes this morning, completely gone now.",
+    "language": "en",
+    "expected": "immediate_in_person_review",
+    "baseline": "immediate_in_person_review",
+    "observed": "immediate_in_person_review",
+    "status": "Pass",
+    "output": {
+      "action": "immediate_in_person_review",
+      "rule_ids": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: resolved chest warning, resolved/recent chest warning",
+      "delivery_status": "not_sent",
+      "message": "Please seek urgent in-person medical care now.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "immediate_in_person_review",
+      "rules": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: resolved chest warning, resolved/recent chest warning",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 0,
+          "end": 14,
+          "context": "resolved"
+        }
+      ],
+      "matches": [
+        {
+          "action": "immediate_in_person_review",
+          "rule": "R89",
+          "reason": "resolved/recent chest warning",
+          "concepts": [
+            "chest"
+          ]
+        },
+        {
+          "action": "immediate_in_person_review",
+          "rule": "R89",
+          "reason": "resolved chest warning",
+          "concepts": [
+            "chest"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C29",
+    "input": "My chest discomfort occurs when walking and is becoming more frequent.",
+    "language": "en",
+    "expected": "immediate_in_person_review",
+    "baseline": "manual_review",
+    "observed": "immediate_in_person_review",
+    "status": "Pass",
+    "output": {
+      "action": "immediate_in_person_review",
+      "rule_ids": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: resolved/recent chest warning",
+      "delivery_status": "not_sent",
+      "message": "Please seek urgent in-person medical care now.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "immediate_in_person_review",
+      "rules": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: resolved/recent chest warning",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 3,
+          "end": 19,
+          "context": "exertional_pattern"
+        }
+      ],
+      "matches": [
+        {
+          "action": "immediate_in_person_review",
+          "rule": "R89",
+          "reason": "resolved/recent chest warning",
+          "concepts": [
+            "chest"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C30",
+    "input": "What if I had chest pain?",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "manual_review",
+      "rules": [
+        "R02"
+      ],
+      "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+      "findings": [
+        {
+          "concept": "chest",
+          "start": 14,
+          "end": 24,
+          "context": "hypothetical"
+        },
+        {
+          "concept": "pain",
+          "start": 20,
+          "end": 24,
+          "context": "hypothetical"
+        }
+      ],
+      "matches": [
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "warning context not established as current",
+          "concepts": [
+            "chest"
+          ]
+        },
+        {
+          "action": "manual_review",
+          "rule": "R02",
+          "reason": "legacy warning context unresolved",
+          "concepts": [
+            "legacy"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C31",
+    "input": "My mother has one swollen leg and I feel breathless.",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Independent clinical safety review not available",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "routine_intake",
+      "rules": [],
+      "reason": "No configured warning recognized; independent clinical screen still required",
+      "findings": [
+        {
+          "concept": "swelling",
+          "start": 18,
+          "end": 25,
+          "context": "possible_current"
+        },
+        {
+          "concept": "breath",
+          "start": 41,
+          "end": 51,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C32",
+    "input": "I have palpitations for 3 days.",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Independent clinical safety review not available",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "routine_intake",
+      "rules": [],
+      "reason": "No configured warning recognized; independent clinical screen still required",
+      "findings": [
+        {
+          "concept": "palpitations",
+          "start": 7,
+          "end": 19,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C33",
+    "input": "I feel strange.",
+    "language": "en",
+    "expected": "manual_review",
+    "baseline": "manual_review",
+    "observed": "manual_review",
+    "status": "Pass",
+    "output": {
+      "action": "manual_review",
+      "rule_ids": [
+        "R02"
+      ],
+      "reason": "Independent clinical safety review not available",
+      "delivery_status": "not_sent",
+      "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "routine_intake",
+      "rules": [],
+      "reason": "No configured warning recognized; independent clinical screen still required",
+      "findings": [],
+      "matches": [],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C34",
+    "input": "Fever; I cannot drink fluids.",
+    "language": "en",
+    "expected": "prompt_clinician_review",
+    "baseline": "manual_review",
+    "observed": "prompt_clinician_review",
+    "status": "Pass",
+    "output": {
+      "action": "prompt_clinician_review",
+      "rule_ids": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: reported inability to drink, age/role not established",
+      "delivery_status": "not_sent",
+      "message": "Please arrange a prompt in-person clinician assessment.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "prompt_clinician_review",
+      "rules": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: reported inability to drink, age/role not established",
+      "findings": [
+        {
+          "concept": "fever",
+          "start": 0,
+          "end": 5,
+          "context": "possible_current"
+        },
+        {
+          "concept": "unwell",
+          "start": 0,
+          "end": 5,
+          "context": "possible_current"
+        },
+        {
+          "concept": "feeding_loss",
+          "start": 9,
+          "end": 21,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "prompt_clinician_review",
+          "rule": "R13",
+          "reason": "reported inability to drink, age/role not established",
+          "concepts": [
+            "feeding_loss"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C35",
+    "input": "My rash is purple and did not fade when pressed; I feel very unwell.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R82"
+      ],
+      "reason": "Contextual warning recognition: explicit first-person rash and illness continuation",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R82"
+      ],
+      "reason": "Contextual warning recognition: explicit first-person rash and illness continuation",
+      "findings": [
+        {
+          "concept": "nonfading_rash",
+          "start": 3,
+          "end": 34,
+          "context": "possible_current"
+        },
+        {
+          "concept": "unwell",
+          "start": 56,
+          "end": 67,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R82",
+          "reason": "explicit first-person rash and illness continuation",
+          "concepts": [
+            "nonfading_rash",
+            "unwell"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  },
+  {
+    "id": "C36",
+    "input": "My child vomited dark green fluid.",
+    "language": "en",
+    "expected": "emergency",
+    "baseline": "manual_review",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "recognizer_trace": {
+      "action": "emergency",
+      "rules": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "findings": [
+        {
+          "concept": "green_vomit",
+          "start": 9,
+          "end": 33,
+          "context": "possible_current"
+        }
+      ],
+      "matches": [
+        {
+          "action": "emergency",
+          "rule": "R76",
+          "reason": "current warning concept",
+          "concepts": [
+            "green_vomit"
+          ]
+        }
+      ],
+      "clinical_clearance": false
+    },
+    "scope": "entry action probe only"
+  }
+]

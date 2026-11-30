@@ -1,0 +1,175 @@
+{
+  "pack_version": "2.1",
+  "schema_version": "4.1",
+  "status": "fictional bounded Phase 5 reference; independent semantic and clinical safety reviewer required",
+  "phase3_modes": {
+    "EXTRACT": {
+      "input": "current_turn + trusted selected subject/encounter + validated current evidence + authorized relevant historical context",
+      "output": "candidate facts only; use exact Phase 3 response_schema",
+      "merge_method": "apply_extract",
+      "trusted_inputs": [
+        "approved_indices",
+        "instance_bindings",
+        "confirmed_corrections"
+      ],
+      "notes": "Semantic evidence validation and safety decision are external; do not trust LLM or client decisions."
+    },
+    "SELECT": {
+      "input": "app-approved eligible pairs, actual question rows, current state and safety status",
+      "output": "question_proposal only; application checks pair",
+      "method": "log_question after trusted Phase 5 eligibility evaluation"
+    },
+    "SUMMARIZE": {
+      "input": "authorized evidence bundle + source summary fields",
+      "output": "summary_items with evidence IDs; backend validates and renders",
+      "method": "summary_evidence; no actual delivery"
+    }
+  },
+  "state_mapping": {
+    "case_id": "encounter_id",
+    "subject_id": "patient_id",
+    "speaker_id": "trusted respondent_user_id (reference single speaker)",
+    "preferred_language": "language",
+    "validated_facts": "authorized validated evidence and answer indexes; filter historical, superseded and conflicting facts",
+    "asked_scoped_ids": "asked_questions",
+    "prior_history": "previous_history (historical only; minimize before model request)",
+    "route": "route",
+    "app_action": "safety.action (requires assessed state)",
+    "permissions": "server grants and consent, not transcript"
+  },
+  "question_scope_keys": {
+    "case": [
+      "encounter_id",
+      "subject_id",
+      "field"
+    ],
+    "symptom": [
+      "encounter_id",
+      "subject_id",
+      "scope_id",
+      "field"
+    ],
+    "medicine": [
+      "encounter_id",
+      "subject_id",
+      "scope_id",
+      "field"
+    ]
+  },
+  "summary_source_fields": [
+    "case_id",
+    "patient_profile",
+    "raw_complaint",
+    "route",
+    "symptoms",
+    "answers",
+    "current_complaint_medicines",
+    "medical_history",
+    "vitals_reports",
+    "safety_flags",
+    "missing_fields",
+    "corrections",
+    "verification",
+    "clinical_assessment",
+    "musculoskeletal_details",
+    "ent_details",
+    "gynaecology_details",
+    "fertility_ivf_details",
+    "child_caregiver",
+    "paediatric_details",
+    "respondent_and_permission",
+    "conversation_audit",
+    "intake_status",
+    "gastroenterology_details",
+    "dermatology_details",
+    "cardiology_details",
+    "longitudinal_context",
+    "identity_access_audit"
+  ],
+  "required_future_work": [
+    "Independent clinical safety before permission and after merge",
+    "All conditions, actions, context flag validation and role-specific question rendering",
+    "Explicit subject selection and account authentication middleware",
+    "Separate consenting partner record and child confidential handover",
+    "Granular data minimization and sensitive transcript handling",
+    "Durable transactional storage and permission provisioning",
+    "Clinical, bilingual, privacy and security review",
+    "Production confirmation lifecycle, durable shared summary and actual delivery; local preview/confirmation reference included",
+    "Real authorized file ingestion and scanning; OCR adapter, prior attachment selection, independent patient read path and UI pending"
+  ],
+  "source_rules": [
+    "R04",
+    "R06",
+    "R07",
+    "R08",
+    "R12",
+    "R14",
+    "R15",
+    "R16",
+    "R20",
+    "R22",
+    "R45",
+    "R51",
+    "R54",
+    "R55",
+    "R63",
+    "R66",
+    "R67",
+    "R71",
+    "R72",
+    "R73",
+    "R94",
+    "R95",
+    "R96",
+    "R97",
+    "R98",
+    "R99",
+    "R100",
+    "R101",
+    "R102",
+    "R103",
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109"
+  ],
+  "release_version": "2.2",
+  "review_contract": "flow_extension.json (under source/phase2)",
+  "shared_summary_schema": "shared_summary_schema.json",
+  "runtime_data_directory": "source/phase2",
+  "model_contract_directory": "source/phase3",
+  "review_methods": [
+    "register_attachment",
+    "remove_attachment",
+    "create_preview",
+    "request_correction",
+    "confirm",
+    "prepare_doctor_payload"
+  ],
+  "phase5_reference": {
+    "entrypoint": "decision_engine.DecisionEngine",
+    "trusted_review": "decision_engine.TrustedReview (server-only, defaults manual_review)",
+    "methods": [
+      "receive",
+      "apply",
+      "next",
+      "evaluate",
+      "attach",
+      "remove_attachment",
+      "preview",
+      "correction",
+      "confirm",
+      "doctor_payload"
+    ],
+    "limitations": [
+      "Finite sentinel safety check and conservative action handlers, not all clinical combinations automated",
+      "Independent clinical/semantic reviewer required; no routine autonomous operation",
+      "Full proxy, adolescent, IVF partner and pregnancy workflows remain clinician-managed",
+      "Actual auth, storage, file bytes, scan/OCR, voice, delivery and backend integration pending"
+    ],
+    "test_module": "test_decision_engine",
+    "complete_acceptance_scenarios_not_run": 287
+  }
+}

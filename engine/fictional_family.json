@@ -1,0 +1,306 @@
+{
+  "accounts": [
+    {
+      "user_id": "demo-u1",
+      "display_name": "Demo User",
+      "preferred_language": "en",
+      "adult_verified": true,
+      "status": "active",
+      "fictional": true
+    },
+    {
+      "user_id": "demo-u2",
+      "display_name": "Demo Spouse",
+      "preferred_language": "hi",
+      "adult_verified": true,
+      "status": "active",
+      "fictional": true
+    }
+  ],
+  "patients": [
+    {
+      "patient_id": "demo-p1",
+      "display_label": "Self",
+      "age_value": 34,
+      "age_unit": "years",
+      "age_as_of": "2020-01-01T00:00:00+00:00",
+      "fictional": true
+    },
+    {
+      "patient_id": "demo-p2",
+      "display_label": "Spouse",
+      "age_value": 33,
+      "age_unit": "years",
+      "age_as_of": "2020-01-01T00:00:00+00:00",
+      "fictional": true
+    },
+    {
+      "patient_id": "demo-p3",
+      "display_label": "Mother",
+      "age_value": 62,
+      "age_unit": "years",
+      "age_as_of": "2020-01-01T00:00:00+00:00",
+      "fictional": true
+    },
+    {
+      "patient_id": "demo-p4",
+      "display_label": "Father",
+      "age_value": 65,
+      "age_unit": "years",
+      "age_as_of": "2020-01-01T00:00:00+00:00",
+      "fictional": true
+    },
+    {
+      "patient_id": "demo-p5",
+      "display_label": "Child",
+      "age_value": 4,
+      "age_unit": "years",
+      "age_as_of": "2020-01-01T00:00:00+00:00",
+      "fictional": true
+    }
+  ],
+  "access_grants": [
+    {
+      "grant_id": "demo-u1-demo-p1",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p1",
+      "relationship": "self",
+      "authority_basis": "self",
+      "permissions": [
+        "record",
+        "read_history",
+        "share_summary"
+      ],
+      "status": "active",
+      "consent_ref": "demo-u1-demo-p1-record",
+      "issued_at": "2020-01-01T00:00:00+00:00",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "grant_id": "demo-u1-demo-p2",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p2",
+      "relationship": "spouse",
+      "authority_basis": "adult_patient_permission",
+      "permissions": [
+        "record",
+        "read_history",
+        "share_summary",
+        "sensitive_intake"
+      ],
+      "status": "active",
+      "consent_ref": "demo-u1-demo-p2-record",
+      "issued_at": "2020-01-01T00:00:00+00:00",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "grant_id": "demo-u1-demo-p3",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p3",
+      "relationship": "mother",
+      "authority_basis": "adult_patient_permission",
+      "permissions": [
+        "record",
+        "read_history"
+      ],
+      "status": "active",
+      "consent_ref": "demo-u1-demo-p3-record",
+      "issued_at": "2020-01-01T00:00:00+00:00",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "grant_id": "demo-u1-demo-p5",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p5",
+      "relationship": "child",
+      "authority_basis": "authorized_caregiver",
+      "permissions": [
+        "record",
+        "read_history"
+      ],
+      "status": "active",
+      "consent_ref": "demo-u1-demo-p5-record",
+      "issued_at": "2020-01-01T00:00:00+00:00",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "grant_id": "demo-u2-demo-p2",
+      "user_id": "demo-u2",
+      "patient_id": "demo-p2",
+      "relationship": "self",
+      "authority_basis": "self",
+      "permissions": [
+        "record",
+        "read_history",
+        "share_summary"
+      ],
+      "status": "active",
+      "consent_ref": "demo-u2-demo-p2-record",
+      "issued_at": "2020-01-01T00:00:00+00:00",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    }
+  ],
+  "consents": [
+    {
+      "consent_id": "demo-u1-demo-p1-record",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p1",
+      "purpose": "intake_record",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p1-read_history",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p1",
+      "purpose": "history_access",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p1-share_summary",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p1",
+      "purpose": "summary_share",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p2-record",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p2",
+      "purpose": "intake_record",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p2-read_history",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p2",
+      "purpose": "history_access",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p2-share_summary",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p2",
+      "purpose": "summary_share",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p2-sensitive_intake",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p2",
+      "purpose": "sensitive_intake",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p3-record",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p3",
+      "purpose": "intake_record",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p3-read_history",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p3",
+      "purpose": "history_access",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p5-record",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p5",
+      "purpose": "intake_record",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u1-demo-p5-read_history",
+      "user_id": "demo-u1",
+      "patient_id": "demo-p5",
+      "purpose": "history_access",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u2-demo-p2-record",
+      "user_id": "demo-u2",
+      "patient_id": "demo-p2",
+      "purpose": "intake_record",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u2-demo-p2-read_history",
+      "user_id": "demo-u2",
+      "patient_id": "demo-p2",
+      "purpose": "history_access",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-u2-demo-p2-share_summary",
+      "user_id": "demo-u2",
+      "patient_id": "demo-p2",
+      "purpose": "summary_share",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    },
+    {
+      "consent_id": "demo-voice-consent",
+      "user_id": "demo-u1",
+      "patient_id": null,
+      "purpose": "voice_personalization",
+      "status": "active",
+      "timestamp": "2020-01-01T00:00:00+00:00",
+      "version": "demo-v1",
+      "expires_at": "2099-01-01T00:00:00+00:00"
+    }
+  ],
+  "speaker_profiles": [
+    {
+      "speaker_profile_id": "demo-speaker1",
+      "user_id": "demo-u1",
+      "consent_id": "demo-voice-consent",
+      "protected_template_ref": null,
+      "model_version": "SIMULATED",
+      "status": "active",
+      "simulated": true
+    }
+  ]
+}

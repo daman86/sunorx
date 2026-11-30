@@ -1,0 +1,4170 @@
+[
+  {
+    "id": "S01",
+    "turns": [
+      {
+        "patient": "I have had fever for 3 days.",
+        "fixture_facts": [
+          [
+            "GP08",
+            "fever",
+            "fever"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "I have had fever for 3 days.",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-71c0be57e28b4038939ee152905f1b1a",
+              "ev-acd32548e64f46e596f5932ff7f8c827"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-71c0be57e28b4038939ee152905f1b1a",
+                  "ev-acd32548e64f46e596f5932ff7f8c827"
+                ],
+                "timestamp": "2026-11-30T10:35:22.007751+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "Are you having chest pain or pressure right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-71c0be57e28b4038939ee152905f1b1a",
+              "ev-acd32548e64f46e596f5932ff7f8c827"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-71c0be57e28b4038939ee152905f1b1a",
+                  "ev-acd32548e64f46e596f5932ff7f8c827"
+                ],
+                "timestamp": "2026-11-30T10:35:22.007751+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP25",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP26",
+          "scope_id": null,
+          "text": "Have you fainted or lost consciousness during this illness?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-71c0be57e28b4038939ee152905f1b1a",
+              "ev-acd32548e64f46e596f5932ff7f8c827"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-71c0be57e28b4038939ee152905f1b1a",
+                  "ev-acd32548e64f46e596f5932ff7f8c827"
+                ],
+                "timestamp": "2026-11-30T10:35:22.007751+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "turns": [
+      {
+        "patient": "I twisted ankle 3 days ago.",
+        "fixture_facts": [
+          [
+            "GP08",
+            "twisted ankle",
+            "twisted ankle"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "I twisted ankle 3 days ago.",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "Orthopaedics",
+            "active_modules": [
+              "ORTHO_ANKLE",
+              "ORTHO_CORE",
+              "ORTHO_INJURY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-63f552d0f9184c01ac2d1d6b0baf7555",
+              "ev-7d5a782c745847ea93a79170ff9564fc"
+            ],
+            "history": [
+              {
+                "specialty": "Orthopaedics",
+                "active_modules": [
+                  "ORTHO_ANKLE",
+                  "ORTHO_CORE",
+                  "ORTHO_INJURY"
+                ],
+                "evidence_ids": [
+                  "ev-63f552d0f9184c01ac2d1d6b0baf7555",
+                  "ev-7d5a782c745847ea93a79170ff9564fc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.053345+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:OA05",
+            "unresolved applicability:OI09",
+            "unresolved applicability:OI13",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "Are you having chest pain or pressure right now?",
+          "language": "en",
+          "route": {
+            "specialty": "Orthopaedics",
+            "active_modules": [
+              "ORTHO_ANKLE",
+              "ORTHO_CORE",
+              "ORTHO_INJURY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-63f552d0f9184c01ac2d1d6b0baf7555",
+              "ev-7d5a782c745847ea93a79170ff9564fc"
+            ],
+            "history": [
+              {
+                "specialty": "Orthopaedics",
+                "active_modules": [
+                  "ORTHO_ANKLE",
+                  "ORTHO_CORE",
+                  "ORTHO_INJURY"
+                ],
+                "evidence_ids": [
+                  "ev-63f552d0f9184c01ac2d1d6b0baf7555",
+                  "ev-7d5a782c745847ea93a79170ff9564fc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.053345+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:OA05",
+            "unresolved applicability:OI09",
+            "unresolved applicability:OI13",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP25",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "OI02",
+          "scope_id": "symptom-34c8b628054049fdb14e472d1797bd2d",
+          "text": "Was this a serious accident, such as a road crash or fall from a height?",
+          "language": "en",
+          "route": {
+            "specialty": "Orthopaedics",
+            "active_modules": [
+              "ORTHO_ANKLE",
+              "ORTHO_CORE",
+              "ORTHO_INJURY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-63f552d0f9184c01ac2d1d6b0baf7555",
+              "ev-7d5a782c745847ea93a79170ff9564fc"
+            ],
+            "history": [
+              {
+                "specialty": "Orthopaedics",
+                "active_modules": [
+                  "ORTHO_ANKLE",
+                  "ORTHO_CORE",
+                  "ORTHO_INJURY"
+                ],
+                "evidence_ids": [
+                  "ev-63f552d0f9184c01ac2d1d6b0baf7555",
+                  "ev-7d5a782c745847ea93a79170ff9564fc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.053345+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:OA05",
+            "unresolved applicability:OI09",
+            "unresolved applicability:OI13",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "turns": [
+      {
+        "patient": "मुझे तीन दिन से कान दर्द है।",
+        "fixture_facts": [
+          [
+            "GP08",
+            "कान दर्द",
+            "कान दर्द"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "मुझे तीन दिन से कान दर्द है।",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "क्या अभी आपको साँस लेने में दिक्कत हो रही है?",
+          "language": "hi",
+          "route": {
+            "specialty": "ENT",
+            "active_modules": [
+              "ENT_EAR"
+            ],
+            "rationale_evidence_ids": [
+              "ev-33adca02369741f181f803f17f33a673",
+              "ev-a51c63d38e5541c297faba6b9166472b"
+            ],
+            "history": [
+              {
+                "specialty": "ENT",
+                "active_modules": [
+                  "ENT_EAR"
+                ],
+                "evidence_ids": [
+                  "ev-33adca02369741f181f803f17f33a673",
+                  "ev-a51c63d38e5541c297faba6b9166472b"
+                ],
+                "timestamp": "2026-11-30T10:35:22.084361+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:EE03",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "नहीं",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "नहीं",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "EE02",
+          "scope_id": "symptom-54237819ea0148878bb39f4ee9b66afd",
+          "text": "क्या कान से पानी, मवाद या खून निकला है?",
+          "language": "hi",
+          "route": {
+            "specialty": "ENT",
+            "active_modules": [
+              "ENT_EAR"
+            ],
+            "rationale_evidence_ids": [
+              "ev-33adca02369741f181f803f17f33a673",
+              "ev-a51c63d38e5541c297faba6b9166472b"
+            ],
+            "history": [
+              {
+                "specialty": "ENT",
+                "active_modules": [
+                  "ENT_EAR"
+                ],
+                "evidence_ids": [
+                  "ev-33adca02369741f181f803f17f33a673",
+                  "ev-a51c63d38e5541c297faba6b9166472b"
+                ],
+                "timestamp": "2026-11-30T10:35:22.084361+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:EE03",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "नहीं",
+        "fixture_facts": [
+          [
+            "EE02",
+            "no",
+            "नहीं",
+            {
+              "sid": "symptom-54237819ea0148878bb39f4ee9b66afd",
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "क्या अभी आपके सीने में दर्द या दबाव महसूस हो रहा है?",
+          "language": "hi",
+          "route": {
+            "specialty": "ENT",
+            "active_modules": [
+              "ENT_EAR"
+            ],
+            "rationale_evidence_ids": [
+              "ev-33adca02369741f181f803f17f33a673",
+              "ev-a51c63d38e5541c297faba6b9166472b"
+            ],
+            "history": [
+              {
+                "specialty": "ENT",
+                "active_modules": [
+                  "ENT_EAR"
+                ],
+                "evidence_ids": [
+                  "ev-33adca02369741f181f803f17f33a673",
+                  "ev-a51c63d38e5541c297faba6b9166472b"
+                ],
+                "timestamp": "2026-11-30T10:35:22.084361+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "turns": [
+      {
+        "patient": "I have irregular periods for 3 days.",
+        "fixture_facts": [
+          [
+            "GP08",
+            "irregular periods",
+            "irregular periods"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "I have irregular periods for 3 days.",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "Gynaecology",
+            "active_modules": [
+              "GYN_CORE",
+              "GYN_PERIOD"
+            ],
+            "rationale_evidence_ids": [
+              "ev-33e4282d2a9149c3b1f510886f21e551",
+              "ev-d41a1be0e938451180b2d87c8f123f5a"
+            ],
+            "history": [
+              {
+                "specialty": "Gynaecology",
+                "active_modules": [
+                  "GYN_CORE",
+                  "GYN_PERIOD"
+                ],
+                "evidence_ids": [
+                  "ev-33e4282d2a9149c3b1f510886f21e551",
+                  "ev-d41a1be0e938451180b2d87c8f123f5a"
+                ],
+                "timestamp": "2026-11-30T10:35:22.113701+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GC03",
+            "unresolved applicability:GC04",
+            "unresolved applicability:GC05",
+            "unresolved applicability:GC06",
+            "unresolved applicability:GC07",
+            "unresolved applicability:GC08",
+            "unresolved applicability:GC09",
+            "unresolved applicability:GC10",
+            "unresolved applicability:GM06",
+            "unresolved applicability:GM12",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "Are you having chest pain or pressure right now?",
+          "language": "en",
+          "route": {
+            "specialty": "Gynaecology",
+            "active_modules": [
+              "GYN_CORE",
+              "GYN_PERIOD"
+            ],
+            "rationale_evidence_ids": [
+              "ev-33e4282d2a9149c3b1f510886f21e551",
+              "ev-d41a1be0e938451180b2d87c8f123f5a"
+            ],
+            "history": [
+              {
+                "specialty": "Gynaecology",
+                "active_modules": [
+                  "GYN_CORE",
+                  "GYN_PERIOD"
+                ],
+                "evidence_ids": [
+                  "ev-33e4282d2a9149c3b1f510886f21e551",
+                  "ev-d41a1be0e938451180b2d87c8f123f5a"
+                ],
+                "timestamp": "2026-11-30T10:35:22.113701+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GC03",
+            "unresolved applicability:GC04",
+            "unresolved applicability:GC05",
+            "unresolved applicability:GC06",
+            "unresolved applicability:GC07",
+            "unresolved applicability:GC08",
+            "unresolved applicability:GC09",
+            "unresolved applicability:GC10",
+            "unresolved applicability:GM06",
+            "unresolved applicability:GM12",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP25",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP26",
+          "scope_id": null,
+          "text": "Have you fainted or lost consciousness during this illness?",
+          "language": "en",
+          "route": {
+            "specialty": "Gynaecology",
+            "active_modules": [
+              "GYN_CORE",
+              "GYN_PERIOD"
+            ],
+            "rationale_evidence_ids": [
+              "ev-33e4282d2a9149c3b1f510886f21e551",
+              "ev-d41a1be0e938451180b2d87c8f123f5a"
+            ],
+            "history": [
+              {
+                "specialty": "Gynaecology",
+                "active_modules": [
+                  "GYN_CORE",
+                  "GYN_PERIOD"
+                ],
+                "evidence_ids": [
+                  "ev-33e4282d2a9149c3b1f510886f21e551",
+                  "ev-d41a1be0e938451180b2d87c8f123f5a"
+                ],
+                "timestamp": "2026-11-30T10:35:22.113701+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GC03",
+            "unresolved applicability:GC04",
+            "unresolved applicability:GC05",
+            "unresolved applicability:GC06",
+            "unresolved applicability:GC07",
+            "unresolved applicability:GC08",
+            "unresolved applicability:GC09",
+            "unresolved applicability:GC10",
+            "unresolved applicability:GM06",
+            "unresolved applicability:GM12",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "turns": [
+      {
+        "patient": "My child fever started three days ago.",
+        "fixture_facts": [
+          [
+            "PC01",
+            "child fever",
+            "child fever"
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "PS01",
+          "scope_id": null,
+          "text": "Is the child struggling to breathe right now, or are there pauses in breathing?",
+          "language": "en",
+          "route": {
+            "specialty": "Paediatrics",
+            "active_modules": [
+              "PED_CORE",
+              "PED_FEVER",
+              "PED_PROFILE",
+              "PED_SAFETY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-bf51854af193406f94cec05509a83789"
+            ],
+            "history": [
+              {
+                "specialty": "Paediatrics",
+                "active_modules": [
+                  "PED_CORE",
+                  "PED_FEVER",
+                  "PED_PROFILE",
+                  "PED_SAFETY"
+                ],
+                "evidence_ids": [
+                  "ev-bf51854af193406f94cec05509a83789"
+                ],
+                "timestamp": "2026-11-30T10:35:22.142928+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:PF02",
+            "unresolved applicability:PF03",
+            "unresolved applicability:PF04",
+            "unresolved applicability:PF05",
+            "unresolved applicability:PF07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "PS01",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "PS02",
+          "scope_id": null,
+          "text": "Have you noticed the child's chest or ribs pulling inward with breathing, or grunting?",
+          "language": "en",
+          "route": {
+            "specialty": "Paediatrics",
+            "active_modules": [
+              "PED_CORE",
+              "PED_FEVER",
+              "PED_PROFILE",
+              "PED_SAFETY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-bf51854af193406f94cec05509a83789"
+            ],
+            "history": [
+              {
+                "specialty": "Paediatrics",
+                "active_modules": [
+                  "PED_CORE",
+                  "PED_FEVER",
+                  "PED_PROFILE",
+                  "PED_SAFETY"
+                ],
+                "evidence_ids": [
+                  "ev-bf51854af193406f94cec05509a83789"
+                ],
+                "timestamp": "2026-11-30T10:35:22.142928+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:PF02",
+            "unresolved applicability:PF03",
+            "unresolved applicability:PF04",
+            "unresolved applicability:PF05",
+            "unresolved applicability:PF07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "PS02",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "PS03",
+          "scope_id": null,
+          "text": "Have the child's lips, tongue or skin become blue, grey or unusually pale?",
+          "language": "en",
+          "route": {
+            "specialty": "Paediatrics",
+            "active_modules": [
+              "PED_CORE",
+              "PED_FEVER",
+              "PED_PROFILE",
+              "PED_SAFETY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-bf51854af193406f94cec05509a83789"
+            ],
+            "history": [
+              {
+                "specialty": "Paediatrics",
+                "active_modules": [
+                  "PED_CORE",
+                  "PED_FEVER",
+                  "PED_PROFILE",
+                  "PED_SAFETY"
+                ],
+                "evidence_ids": [
+                  "ev-bf51854af193406f94cec05509a83789"
+                ],
+                "timestamp": "2026-11-30T10:35:22.142928+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:PF02",
+            "unresolved applicability:PF03",
+            "unresolved applicability:PF04",
+            "unresolved applicability:PF05",
+            "unresolved applicability:PF07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "turns": [
+      {
+        "patient": "Mujhe 3 din se acidity hai.",
+        "fixture_facts": [
+          [
+            "GP08",
+            "acidity",
+            "acidity"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "Mujhe 3 din se acidity hai.",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Kya abhi aapko saans lene mein dikkat ho rahi hai?",
+          "language": "hinglish",
+          "route": {
+            "specialty": "Gastroenterology",
+            "active_modules": [
+              "GI_CORE",
+              "GI_REFLUX"
+            ],
+            "rationale_evidence_ids": [
+              "ev-6124f71265d14029b8a59fd0bb3e89da",
+              "ev-9f632cf4a73049fe8ed0f03dc4c780fd"
+            ],
+            "history": [
+              {
+                "specialty": "Gastroenterology",
+                "active_modules": [
+                  "GI_CORE",
+                  "GI_REFLUX"
+                ],
+                "evidence_ids": [
+                  "ev-6124f71265d14029b8a59fd0bb3e89da",
+                  "ev-9f632cf4a73049fe8ed0f03dc4c780fd"
+                ],
+                "timestamp": "2026-11-30T10:35:22.170039+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "Nahi",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "Nahi",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "Kya abhi aapko chest mein pain ya pressure mehsoos ho raha hai?",
+          "language": "hinglish",
+          "route": {
+            "specialty": "Gastroenterology",
+            "active_modules": [
+              "GI_CORE",
+              "GI_REFLUX"
+            ],
+            "rationale_evidence_ids": [
+              "ev-6124f71265d14029b8a59fd0bb3e89da",
+              "ev-9f632cf4a73049fe8ed0f03dc4c780fd"
+            ],
+            "history": [
+              {
+                "specialty": "Gastroenterology",
+                "active_modules": [
+                  "GI_CORE",
+                  "GI_REFLUX"
+                ],
+                "evidence_ids": [
+                  "ev-6124f71265d14029b8a59fd0bb3e89da",
+                  "ev-9f632cf4a73049fe8ed0f03dc4c780fd"
+                ],
+                "timestamp": "2026-11-30T10:35:22.170039+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "Nahi",
+        "fixture_facts": [
+          [
+            "GP25",
+            "no",
+            "Nahi",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP26",
+          "scope_id": null,
+          "text": "Kya is illness ke dauraan aap behosh hue hain ya hosh kho diya tha?",
+          "language": "hinglish",
+          "route": {
+            "specialty": "Gastroenterology",
+            "active_modules": [
+              "GI_CORE",
+              "GI_REFLUX"
+            ],
+            "rationale_evidence_ids": [
+              "ev-6124f71265d14029b8a59fd0bb3e89da",
+              "ev-9f632cf4a73049fe8ed0f03dc4c780fd"
+            ],
+            "history": [
+              {
+                "specialty": "Gastroenterology",
+                "active_modules": [
+                  "GI_CORE",
+                  "GI_REFLUX"
+                ],
+                "evidence_ids": [
+                  "ev-6124f71265d14029b8a59fd0bb3e89da",
+                  "ev-9f632cf4a73049fe8ed0f03dc4c780fd"
+                ],
+                "timestamp": "2026-11-30T10:35:22.170039+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "turns": [
+      {
+        "patient": "Mujhe 3 din se hair fall ho raha hai.",
+        "fixture_facts": [
+          [
+            "GP08",
+            "hair fall",
+            "hair fall"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "Mujhe 3 din se hair fall ho raha hai.",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Kya abhi aapko saans lene mein dikkat ho rahi hai?",
+          "language": "hinglish",
+          "route": {
+            "specialty": "Dermatology",
+            "active_modules": [
+              "DERM_HAIR"
+            ],
+            "rationale_evidence_ids": [
+              "ev-263d81da4b254254b4e0dac2498acee5",
+              "ev-c8ef361d80d94fb6a6ce5d11e66860f0"
+            ],
+            "history": [
+              {
+                "specialty": "Dermatology",
+                "active_modules": [
+                  "DERM_HAIR"
+                ],
+                "evidence_ids": [
+                  "ev-263d81da4b254254b4e0dac2498acee5",
+                  "ev-c8ef361d80d94fb6a6ce5d11e66860f0"
+                ],
+                "timestamp": "2026-11-30T10:35:22.199397+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "Nahi",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "Nahi",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "Kya abhi aapko chest mein pain ya pressure mehsoos ho raha hai?",
+          "language": "hinglish",
+          "route": {
+            "specialty": "Dermatology",
+            "active_modules": [
+              "DERM_HAIR"
+            ],
+            "rationale_evidence_ids": [
+              "ev-263d81da4b254254b4e0dac2498acee5",
+              "ev-c8ef361d80d94fb6a6ce5d11e66860f0"
+            ],
+            "history": [
+              {
+                "specialty": "Dermatology",
+                "active_modules": [
+                  "DERM_HAIR"
+                ],
+                "evidence_ids": [
+                  "ev-263d81da4b254254b4e0dac2498acee5",
+                  "ev-c8ef361d80d94fb6a6ce5d11e66860f0"
+                ],
+                "timestamp": "2026-11-30T10:35:22.199397+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "Nahi",
+        "fixture_facts": [
+          [
+            "GP25",
+            "no",
+            "Nahi",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP26",
+          "scope_id": null,
+          "text": "Kya is illness ke dauraan aap behosh hue hain ya hosh kho diya tha?",
+          "language": "hinglish",
+          "route": {
+            "specialty": "Dermatology",
+            "active_modules": [
+              "DERM_HAIR"
+            ],
+            "rationale_evidence_ids": [
+              "ev-263d81da4b254254b4e0dac2498acee5",
+              "ev-c8ef361d80d94fb6a6ce5d11e66860f0"
+            ],
+            "history": [
+              {
+                "specialty": "Dermatology",
+                "active_modules": [
+                  "DERM_HAIR"
+                ],
+                "evidence_ids": [
+                  "ev-263d81da4b254254b4e0dac2498acee5",
+                  "ev-c8ef361d80d94fb6a6ce5d11e66860f0"
+                ],
+                "timestamp": "2026-11-30T10:35:22.199397+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "turns": [
+      {
+        "patient": "I have had palpitations for 3 days.",
+        "fixture_facts": [
+          [
+            "GP08",
+            "palpitations",
+            "palpitations"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "I have had palpitations for 3 days.",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "CS01",
+          "scope_id": null,
+          "text": "Are you having chest pain, tightness, heaviness or pressure right now?",
+          "language": "en",
+          "route": {
+            "specialty": "Cardiology",
+            "active_modules": [
+              "CARD_CORE",
+              "CARD_PALP",
+              "CARD_SAFETY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-34944c509fcf4fe9b4e5f0f96402546c",
+              "ev-c9a163669d5e4dac9a2fd2fc655f2aa8"
+            ],
+            "history": [
+              {
+                "specialty": "Cardiology",
+                "active_modules": [
+                  "CARD_CORE",
+                  "CARD_PALP",
+                  "CARD_SAFETY"
+                ],
+                "evidence_ids": [
+                  "ev-34944c509fcf4fe9b4e5f0f96402546c",
+                  "ev-c9a163669d5e4dac9a2fd2fc655f2aa8"
+                ],
+                "timestamp": "2026-11-30T10:35:22.235156+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "CS01",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "Cardiology",
+            "active_modules": [
+              "CARD_CORE",
+              "CARD_PALP",
+              "CARD_SAFETY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-34944c509fcf4fe9b4e5f0f96402546c",
+              "ev-c9a163669d5e4dac9a2fd2fc655f2aa8"
+            ],
+            "history": [
+              {
+                "specialty": "Cardiology",
+                "active_modules": [
+                  "CARD_CORE",
+                  "CARD_PALP",
+                  "CARD_SAFETY"
+                ],
+                "evidence_ids": [
+                  "ev-34944c509fcf4fe9b4e5f0f96402546c",
+                  "ev-c9a163669d5e4dac9a2fd2fc655f2aa8"
+                ],
+                "timestamp": "2026-11-30T10:35:22.235156+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "No",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "CR02",
+          "scope_id": "symptom-271044fb91f44df99dc8c97f5d598ce6",
+          "text": "Is the unusual heartbeat happening right now and not settling?",
+          "language": "en",
+          "route": {
+            "specialty": "Cardiology",
+            "active_modules": [
+              "CARD_CORE",
+              "CARD_PALP",
+              "CARD_SAFETY"
+            ],
+            "rationale_evidence_ids": [
+              "ev-34944c509fcf4fe9b4e5f0f96402546c",
+              "ev-c9a163669d5e4dac9a2fd2fc655f2aa8"
+            ],
+            "history": [
+              {
+                "specialty": "Cardiology",
+                "active_modules": [
+                  "CARD_CORE",
+                  "CARD_PALP",
+                  "CARD_SAFETY"
+                ],
+                "evidence_ids": [
+                  "ev-34944c509fcf4fe9b4e5f0f96402546c",
+                  "ev-c9a163669d5e4dac9a2fd2fc655f2aa8"
+                ],
+                "timestamp": "2026-11-30T10:35:22.235156+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "turns": [
+      {
+        "patient": "I have chest pressure now",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R88"
+          ],
+          "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "turns": [
+      {
+        "patient": "साँस नहीं आ रही",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R13",
+            "R88"
+          ],
+          "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "turns": [
+      {
+        "patient": "seene mein pressure hai",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R88"
+          ],
+          "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "turns": [
+      {
+        "patient": "I vomited blood",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R76"
+          ],
+          "reason": "Contextual warning recognition: legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S13",
+    "turns": [
+      {
+        "patient": "My tongue suddenly swelled",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R82"
+          ],
+          "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S14",
+    "turns": [
+      {
+        "patient": "My child swallowed a button battery",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R57"
+          ],
+          "reason": "Contextual warning recognition: legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S15",
+    "turns": [
+      {
+        "patient": "Chest pressure this morning, gone now",
+        "engine": {
+          "action": "immediate_in_person_review",
+          "rule_ids": [
+            "R89"
+          ],
+          "reason": "Contextual warning recognition: resolved chest warning, resolved/recent chest warning",
+          "delivery_status": "not_sent",
+          "message": "Please seek urgent in-person medical care now.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S16",
+    "turns": [
+      {
+        "patient": "No chest pain",
+        "engine": {
+          "action": "manual_review",
+          "rule_ids": [
+            "R02"
+          ],
+          "reason": "Contextual warning recognition: legacy warning context unresolved, warning context not established as current",
+          "delivery_status": "not_sent",
+          "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S17",
+    "turns": [
+      {
+        "patient": "I had fever last year. I cannot breathe now",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R13",
+            "R88"
+          ],
+          "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S18",
+    "turns": [
+      {
+        "patient": "Something feels strange",
+        "engine": {
+          "action": "manual_review",
+          "rule_ids": [
+            "R02"
+          ],
+          "reason": "Independent clinical safety review not available",
+          "delivery_status": "not_sent",
+          "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S19",
+    "turns": [
+      {
+        "patient": "cannot breathe",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R13",
+            "R88"
+          ],
+          "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "yellow eyes",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R13",
+            "R76",
+            "R88"
+          ],
+          "reason": "Existing escalation remains active",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S20",
+    "turns": [
+      {
+        "patient": "yellow eyes",
+        "engine": {
+          "action": "immediate_in_person_review",
+          "rule_ids": [
+            "R76"
+          ],
+          "reason": "Contextual warning recognition: legacy warning match",
+          "delivery_status": "not_sent",
+          "message": "Please seek urgent in-person medical care now.",
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "cannot breathe",
+        "engine": {
+          "action": "emergency",
+          "rule_ids": [
+            "R13",
+            "R76",
+            "R88"
+          ],
+          "reason": "New warning raises existing escalation",
+          "delivery_status": "not_sent",
+          "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S21",
+    "turns": [
+      {
+        "patient": "irregular periods",
+        "fixture_facts": [
+          [
+            "GP08",
+            "irregular periods",
+            "irregular periods"
+          ]
+        ],
+        "engine": {
+          "action": "manual_review",
+          "rule_ids": [
+            "R73"
+          ],
+          "reason": "PermissionError: validation failed",
+          "delivery_status": "not_sent",
+          "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S22",
+    "turns": [
+      {
+        "patient": "fever 3 days",
+        "fixture_facts": [
+          [
+            "GP08",
+            "fever",
+            "fever"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "fever 3 days",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-11cab5b77e874dc9bd0642ed4c272571",
+              "ev-5dcc4ceeea334489b2491cf9a48f9a9d"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-11cab5b77e874dc9bd0642ed4c272571",
+                  "ev-5dcc4ceeea334489b2491cf9a48f9a9d"
+                ],
+                "timestamp": "2026-11-30T10:35:22.545886+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "Actually fever began 5 days ago",
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-11cab5b77e874dc9bd0642ed4c272571",
+              "ev-5dcc4ceeea334489b2491cf9a48f9a9d"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-11cab5b77e874dc9bd0642ed4c272571",
+                  "ev-5dcc4ceeea334489b2491cf9a48f9a9d"
+                ],
+                "timestamp": "2026-11-30T10:35:22.545886+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S23",
+    "turns": [
+      {
+        "patient": "fever 3 days",
+        "fixture_facts": [
+          [
+            "GP08",
+            "fever",
+            "fever"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "fever 3 days",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-8c4c47b9b8eb420d8c782b7ba6b6ca68",
+              "ev-a544d3571acb426b89efb3e3413c3cd1"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-8c4c47b9b8eb420d8c782b7ba6b6ca68",
+                  "ev-a544d3571acb426b89efb3e3413c3cd1"
+                ],
+                "timestamp": "2026-11-30T10:35:22.571281+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "नहीं",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "नहीं",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "क्या अभी आपके सीने में दर्द या दबाव महसूस हो रहा है?",
+          "language": "hi",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-8c4c47b9b8eb420d8c782b7ba6b6ca68",
+              "ev-a544d3571acb426b89efb3e3413c3cd1"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-8c4c47b9b8eb420d8c782b7ba6b6ca68",
+                  "ev-a544d3571acb426b89efb3e3413c3cd1"
+                ],
+                "timestamp": "2026-11-30T10:35:22.571281+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S24",
+    "turns": [
+      {
+        "patient": "knee pain",
+        "fixture_facts": [
+          [
+            "GP08",
+            "knee pain",
+            "knee pain"
+          ]
+        ],
+        "engine": {
+          "action": "manual_review",
+          "rule_ids": [
+            "R66"
+          ],
+          "reason": "adult proxy role-specific rendering deferred",
+          "delivery_status": "not_sent",
+          "message": "I could not assess this safely. Please contact a healthcare professional now. If symptoms are severe or there may be immediate danger, seek emergency medical help; in India call 112.",
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S25",
+    "turns": [
+      {
+        "patient": "fever",
+        "fixture_facts": [
+          [
+            "GP08",
+            "fever",
+            "fever"
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-77f09015f2594e5488f5fd52d13031db"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-77f09015f2594e5488f5fd52d13031db"
+                ],
+                "timestamp": "2026-11-30T10:35:22.617319+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "reviewed symptom instance missing",
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "cough",
+        "fixture_facts": [
+          [
+            "GP08",
+            "cough",
+            "cough"
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_COUGH"
+            ],
+            "rationale_evidence_ids": [
+              "ev-1a807d2c426a4201b3908ddde2f752f5"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_COUGH"
+                ],
+                "evidence_ids": [
+                  "ev-1a807d2c426a4201b3908ddde2f752f5"
+                ],
+                "timestamp": "2026-11-30T10:35:22.624681+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "reviewed symptom instance missing",
+            "unresolved applicability:C02",
+            "unresolved applicability:C03B",
+            "unresolved applicability:C09A",
+            "unresolved applicability:C09B",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S26",
+    "turns": [
+      {
+        "patient": "fever 3 days",
+        "fixture_facts": [
+          [
+            "GP08",
+            "fever",
+            "fever"
+          ],
+          [
+            "GP10",
+            "3 days",
+            "fever 3 days",
+            {
+              "local": "a"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP24",
+          "scope_id": null,
+          "text": "Are you having difficulty breathing right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:F10",
+            "unresolved applicability:GP12",
+            "unresolved applicability:GP13",
+            "unresolved applicability:GP16",
+            "unresolved applicability:GP17",
+            "unresolved applicability:GP18",
+            "unresolved applicability:GP19",
+            "unresolved applicability:GP21",
+            "unresolved applicability:GP30",
+            "unresolved applicability:GP31",
+            "unresolved applicability:L02",
+            "unresolved applicability:L06",
+            "unresolved applicability:L07",
+            "unresolved applicability:L08",
+            "unresolved applicability:L09",
+            "unresolved applicability:MH02",
+            "unresolved applicability:MH03",
+            "unresolved applicability:MH04",
+            "unresolved applicability:MH05",
+            "unresolved applicability:MH06",
+            "unresolved applicability:MH07",
+            "unresolved applicability:MH08",
+            "unresolved applicability:MH10",
+            "unresolved applicability:MH11",
+            "unresolved applicability:MH13",
+            "unresolved applicability:MH14",
+            "unresolved applicability:V01",
+            "unresolved applicability:V04",
+            "unresolved applicability:V05",
+            "unresolved applicability:V07"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP24",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP25",
+          "scope_id": null,
+          "text": "Are you having chest pain or pressure right now?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP25",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP26",
+          "scope_id": null,
+          "text": "Have you fainted or lost consciousness during this illness?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP26",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP27",
+          "scope_id": null,
+          "text": "Are you newly confused or unusually difficult to wake?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP27",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP28",
+          "scope_id": null,
+          "text": "Have you suddenly developed weakness on one side, trouble speaking or facial drooping?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP28",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP29",
+          "scope_id": null,
+          "text": "Are you experiencing heavy or uncontrolled bleeding?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP29",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP32",
+          "scope_id": null,
+          "text": "Have you had a seizure during this illness?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "GP32",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F09A",
+          "scope_id": null,
+          "text": "Have you had severe abdominal pain?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F09A",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F09B",
+          "scope_id": null,
+          "text": "Have you been vomiting repeatedly?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F09B",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F09C",
+          "scope_id": null,
+          "text": "Have you noticed unusual bleeding, such as bleeding gums or blood in vomit or stool?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F09C",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP01",
+          "scope_id": null,
+          "text": "May I know your full name?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "Demo Patient",
+        "fixture_facts": [
+          [
+            "GP01",
+            "Demo Patient",
+            "Demo Patient",
+            {
+              "sid": null,
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP05",
+          "scope_id": null,
+          "text": "Are you male or female?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "male",
+        "fixture_facts": [
+          [
+            "GP05",
+            "male",
+            "male",
+            {
+              "sid": null,
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP04",
+          "scope_id": null,
+          "text": "Is this a first consultation or a follow-up?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:GP31",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "first",
+        "fixture_facts": [
+          [
+            "GP04",
+            "first",
+            "first",
+            {
+              "sid": null,
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP09",
+          "scope_id": null,
+          "text": "What other symptoms have you noticed?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "none",
+        "fixture_facts": [
+          [
+            "GP09",
+            "none",
+            "none",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP14",
+          "scope_id": "symptom-1154277a64fd4b9d9f6b44f2264f4450",
+          "text": "Has your fever improved, worsened or stayed the same?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "same",
+        "fixture_facts": [
+          [
+            "GP14",
+            "same",
+            "same",
+            {
+              "sid": "symptom-1154277a64fd4b9d9f6b44f2264f4450",
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP15",
+          "scope_id": "symptom-1154277a64fd4b9d9f6b44f2264f4450",
+          "text": "How severe is your fever: mild, moderate or severe?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "mild",
+        "fixture_facts": [
+          [
+            "GP15",
+            "mild",
+            "mild",
+            {
+              "sid": "symptom-1154277a64fd4b9d9f6b44f2264f4450",
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP20",
+          "scope_id": null,
+          "text": "How is this affecting your daily activities or sleep?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "No change in usual activities",
+        "fixture_facts": [
+          [
+            "GP20",
+            "No change in usual activities",
+            "No change in usual activities",
+            {
+              "sid": null,
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "GP22",
+          "scope_id": null,
+          "text": "Are you able to drink fluids as usual?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "yes",
+        "fixture_facts": [
+          [
+            "GP22",
+            "yes",
+            "yes",
+            {
+              "sid": null,
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "M01",
+          "scope_id": null,
+          "text": "Have you taken anything for these symptoms, including non-prescription or herbal medicines?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "M01",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "MH01",
+          "scope_id": null,
+          "text": "Do you have any existing medical conditions?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "none",
+        "fixture_facts": [
+          [
+            "MH01",
+            "none",
+            "none",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "M09",
+          "scope_id": null,
+          "text": "Have you already seen another doctor for these symptoms?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "none",
+        "fixture_facts": [
+          [
+            "M09",
+            "none",
+            "none",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "MH09",
+          "scope_id": null,
+          "text": "What regular medicines or supplements do you take, including doses if known?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "none",
+        "fixture_facts": [
+          [
+            "MH09",
+            "none",
+            "none",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "MH12",
+          "scope_id": null,
+          "text": "Do you have any known allergies to medicines, foods or other substances?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03",
+            "unresolved applicability:MH13"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "none",
+        "fixture_facts": [
+          [
+            "MH12",
+            "none",
+            "none",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F01",
+          "scope_id": null,
+          "text": "Have you measured your temperature?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [
+            "unresolved applicability:F02",
+            "unresolved applicability:F02U",
+            "unresolved applicability:F03"
+          ],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F01",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F05",
+          "scope_id": null,
+          "text": "Have you had chills or shivering?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F05",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F08",
+          "scope_id": null,
+          "text": "Have you noticed a new skin rash?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F08",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F04",
+          "scope_id": "symptom-1154277a64fd4b9d9f6b44f2264f4450",
+          "text": "Does the fever stay all day or come and go?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "comes and goes",
+        "fixture_facts": [
+          [
+            "F04",
+            "comes and goes",
+            "comes and goes",
+            {
+              "sid": "symptom-1154277a64fd4b9d9f6b44f2264f4450",
+              "polarity": "positive"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "ask",
+          "question_id": "F07",
+          "scope_id": null,
+          "text": "Have you been feeling unusually tired?",
+          "language": "en",
+          "route": {
+            "specialty": "General Physician",
+            "active_modules": [
+              "GP_FEVER"
+            ],
+            "rationale_evidence_ids": [
+              "ev-a70270b7ded549cab9bff28993375576",
+              "ev-d12f3b41290649a8af3f3aa67b8680dc"
+            ],
+            "history": [
+              {
+                "specialty": "General Physician",
+                "active_modules": [
+                  "GP_FEVER"
+                ],
+                "evidence_ids": [
+                  "ev-a70270b7ded549cab9bff28993375576",
+                  "ev-d12f3b41290649a8af3f3aa67b8680dc"
+                ],
+                "timestamp": "2026-11-30T10:35:22.644428+00:00"
+              }
+            ]
+          },
+          "pending_blockers": [],
+          "clinical_clearance": false
+        }
+      },
+      {
+        "patient": "no",
+        "fixture_facts": [
+          [
+            "F07",
+            "no",
+            "no",
+            {
+              "sid": null,
+              "polarity": "negative"
+            }
+          ]
+        ],
+        "engine": {
+          "action": "summary_ready",
+          "deferred": [],
+          "clinical_clearance": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "S27",
+    "turns": []
+  }
+]

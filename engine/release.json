@@ -1,0 +1,27 @@
+{
+  "release": "2.2",
+  "phase": "6.1-contextual-safety-reference",
+  "medical_source": "2.1",
+  "model_wire_protocol": "2.1",
+  "memory_schema": "4.1",
+  "review_extension": "4.2",
+  "runtime_data": "source/phase2",
+  "model_prompt": "source/phase3/master_prompt.txt",
+  "model_response_schema": "source/phase3/response_schema.json",
+  "summary_envelope_schema": "shared_summary_schema.json",
+  "counts": {
+    "questions": 756,
+    "languages": 3,
+    "routes_including_manual": 84,
+    "base_rules": 102,
+    "extension_rules": 7,
+    "total_rules": 109,
+    "model_summary_fields": 28,
+    "app_metadata_fields": 9,
+    "base_tests": 265,
+    "new_scenarios": 22,
+    "total_scenarios": 287
+  },
+  "status": "Original emergency probes passed; additional idiom missed; autonomous/clinical release blocked",
+  "source_frozen": true
+}

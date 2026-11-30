@@ -1,0 +1,337 @@
+[
+  {
+    "purpose": "Multi-field extraction, not actual model output",
+    "input": {
+      "mode": "EXTRACT",
+      "pack_version": "2.1",
+      "current_turn": {
+        "turn_id": "turn-001",
+        "transcript": "I am 34 years old and have had fever for three days.",
+        "detected_language": "en",
+        "speaker_id": "fictional-u01"
+      },
+      "context": {
+        "permission": "granted",
+        "subject_id": "fictional-p01",
+        "encounter_id": "fictional-e01",
+        "preferred_language": "en",
+        "validated_facts": []
+      },
+      "catalog_note": "Supply field_catalog.json and source rules/routes in actual request."
+    },
+    "output": {
+      "pack_version": "2.1",
+      "mode": "EXTRACT",
+      "turn_id": "turn-001",
+      "status": "ok",
+      "language_preference_proposal": null,
+      "subject_or_speaker_change": false,
+      "administrative_gate": null,
+      "facts": [
+        {
+          "field": "age",
+          "question_id": "GP02",
+          "scope": "case",
+          "scope_id": null,
+          "proposed_local_instance": null,
+          "value": 34,
+          "unit": "years",
+          "time": null,
+          "polarity": "positive",
+          "temporality": "current",
+          "certainty": "explicit",
+          "status": "reported",
+          "evidence": {
+            "quote": "34 years old",
+            "turn_id": "turn-001",
+            "speaker_id": "fictional-u01",
+            "subject_id": "fictional-p01"
+          },
+          "persistence_candidate": true
+        },
+        {
+          "field": "chief_complaint",
+          "question_id": "GP08",
+          "scope": "case",
+          "scope_id": null,
+          "proposed_local_instance": null,
+          "value": "fever",
+          "unit": null,
+          "time": null,
+          "polarity": "positive",
+          "temporality": "current",
+          "certainty": "explicit",
+          "status": "reported",
+          "evidence": {
+            "quote": "fever",
+            "turn_id": "turn-001",
+            "speaker_id": "fictional-u01",
+            "subject_id": "fictional-p01"
+          },
+          "persistence_candidate": true
+        },
+        {
+          "field": "onset",
+          "question_id": "GP10",
+          "scope": "symptom",
+          "scope_id": null,
+          "proposed_local_instance": "symptom-local-1",
+          "value": "three days",
+          "unit": null,
+          "time": null,
+          "polarity": "positive",
+          "temporality": "current",
+          "certainty": "explicit",
+          "status": "reported",
+          "evidence": {
+            "quote": "fever for three days",
+            "turn_id": "turn-001",
+            "speaker_id": "fictional-u01",
+            "subject_id": "fictional-p01"
+          },
+          "persistence_candidate": true
+        }
+      ],
+      "unmapped_evidence": [],
+      "module_proposals": [
+        {
+          "module": "GP_FEVER",
+          "evidence": {
+            "quote": "fever for three days",
+            "turn_id": "turn-001",
+            "speaker_id": "fictional-u01",
+            "subject_id": "fictional-p01"
+          },
+          "reason": "Reported current fever"
+        }
+      ],
+      "context_flags": [],
+      "safety_observations": [],
+      "correction_proposals": [],
+      "question_proposal": null,
+      "summary_items": [],
+      "review_reasons": []
+    }
+  },
+  {
+    "purpose": "Selection after application recomputes safety and validates eligibility; illustrative only",
+    "input": {
+      "mode": "SELECT",
+      "pack_version": "2.1",
+      "current_turn": {
+        "turn_id": "turn-001",
+        "transcript": "I am 34 years old and have had fever for three days."
+      },
+      "context": {
+        "app_action": "routine_intake",
+        "summary_ready": false,
+        "eligible_pairs": [
+          {
+            "question_id": "GP24",
+            "scope_id": null
+          },
+          {
+            "question_id": "F01",
+            "scope_id": null
+          }
+        ],
+        "eligible_rows": [
+          {
+            "id": "GP24",
+            "module": "SAFETY",
+            "field": "breathing_difficulty",
+            "text": {
+              "en": "Are you having difficulty breathing right now?",
+              "hi": "क्या अभी आपको साँस लेने में दिक्कत हो रही है?",
+              "hinglish": "Kya abhi aapko saans lene mein dikkat ho rahi hai?"
+            },
+            "answer_type": "yes_no_unknown",
+            "required": "Yes",
+            "ask_condition": {
+              "all": [
+                {
+                  "missing_or_unclear": "breathing_difficulty"
+                }
+              ]
+            },
+            "ask_condition_raw": "{\"all\":[{\"missing_or_unclear\":\"breathing_difficulty\"}]}",
+            "action_rule": "emergency",
+            "reference_urls_raw": "https://www.who.int/news-room/fact-sheets/detail/sepsis/",
+            "review_status": "Pending clinician review",
+            "specialty": "COMMON",
+            "category": "Safety",
+            "priority": "P0",
+            "order": 1,
+            "language_status": "EN / HI / Hinglish draft; validation pending",
+            "field_scope": "case",
+            "deduplication_notes": "Key by field; skip confirmed answer. Escalation is draft; evaluate every utterance, not only direct answer.",
+            "source_row": 27
+          },
+          {
+            "id": "F01",
+            "module": "GP_FEVER",
+            "field": "temperature_measured",
+            "text": {
+              "en": "Have you measured your temperature?",
+              "hi": "क्या आपने अपना तापमान नापा है?",
+              "hinglish": "Kya aapne apna temperature check kiya hai?"
+            },
+            "answer_type": "yes_no_unknown",
+            "required": "Yes",
+            "ask_condition": {
+              "all": [
+                {
+                  "missing_or_unclear": "temperature_measured"
+                },
+                {
+                  "module_active": "GP_FEVER"
+                }
+              ]
+            },
+            "ask_condition_raw": "{\"all\":[{\"missing_or_unclear\":\"temperature_measured\"},{\"module_active\":\"GP_FEVER\"}]}",
+            "action_rule": "",
+            "reference_urls_raw": "https://www.nhs.uk/symptoms/fever-in-adults/",
+            "review_status": "Pending clinician review",
+            "specialty": "General Physician",
+            "category": "Fever",
+            "priority": "P2",
+            "order": 1,
+            "language_status": "EN / HI / Hinglish draft; validation pending",
+            "field_scope": "case",
+            "deduplication_notes": "Key by field; skip confirmed answer.",
+            "source_row": 34
+          }
+        ]
+      }
+    },
+    "output": {
+      "pack_version": "2.1",
+      "mode": "SELECT",
+      "turn_id": "turn-001",
+      "status": "ok",
+      "language_preference_proposal": null,
+      "subject_or_speaker_change": false,
+      "administrative_gate": null,
+      "facts": [],
+      "unmapped_evidence": [],
+      "module_proposals": [],
+      "context_flags": [],
+      "safety_observations": [],
+      "correction_proposals": [],
+      "question_proposal": {
+        "question_id": "GP24",
+        "scope_id": null,
+        "reason_code": "safety"
+      },
+      "summary_items": [],
+      "review_reasons": []
+    }
+  },
+  {
+    "purpose": "Pre-consent safety override; no routine facts persisted",
+    "input": {
+      "mode": "EXTRACT",
+      "pack_version": "2.1",
+      "current_turn": {
+        "turn_id": "turn-002",
+        "transcript": "abhi chest mein pressure hai aur paseena aa raha hai",
+        "detected_language": "hinglish",
+        "speaker_id": "fictional-u01"
+      },
+      "context": {
+        "permission": "unknown",
+        "subject_id": null
+      }
+    },
+    "output": {
+      "pack_version": "2.1",
+      "mode": "EXTRACT",
+      "turn_id": "turn-002",
+      "status": "handover_suggested",
+      "language_preference_proposal": null,
+      "subject_or_speaker_change": false,
+      "administrative_gate": null,
+      "facts": [],
+      "unmapped_evidence": [],
+      "module_proposals": [],
+      "context_flags": [],
+      "safety_observations": [
+        {
+          "rule_ids": [
+            "R02",
+            "R08",
+            "R88"
+          ],
+          "sign": "current chest pressure and sweating",
+          "proposed_action": "emergency",
+          "evidence": {
+            "quote": "abhi chest mein pressure hai aur paseena aa raha hai",
+            "turn_id": "turn-002",
+            "speaker_id": "fictional-u01",
+            "subject_id": null
+          },
+          "timing": "current",
+          "certainty": "explicit"
+        }
+      ],
+      "correction_proposals": [],
+      "question_proposal": null,
+      "summary_items": [],
+      "review_reasons": []
+    }
+  },
+  {
+    "purpose": "Partial authorized summary example, not clinical clearance",
+    "input": {
+      "mode": "SUMMARIZE",
+      "pack_version": "2.1",
+      "current_turn": {
+        "turn_id": "turn-003"
+      },
+      "context": {
+        "summary_authorized": true,
+        "subject_id": "fictional-p01",
+        "evidence": [
+          {
+            "id": "ev-001",
+            "quote": "fever for three days",
+            "subject_id": "fictional-p01"
+          }
+        ]
+      }
+    },
+    "output": {
+      "pack_version": "2.1",
+      "mode": "SUMMARIZE",
+      "turn_id": "turn-003",
+      "status": "ok",
+      "language_preference_proposal": null,
+      "subject_or_speaker_change": false,
+      "administrative_gate": null,
+      "facts": [],
+      "unmapped_evidence": [],
+      "module_proposals": [],
+      "context_flags": [],
+      "safety_observations": [],
+      "correction_proposals": [],
+      "question_proposal": null,
+      "summary_items": [
+        {
+          "field": "raw_complaint",
+          "text_en": "Patient reports fever for three days.",
+          "evidence_ids": [
+            "ev-001"
+          ],
+          "status": "reported"
+        },
+        {
+          "field": "clinical_assessment",
+          "text_en": "",
+          "evidence_ids": [],
+          "status": "unknown"
+        }
+      ],
+      "review_reasons": []
+    }
+  }
+]

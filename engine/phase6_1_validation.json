@@ -1,0 +1,54 @@
+{
+  "release": "2.2",
+  "phase": "6.1-contextual-safety-reference",
+  "source_files_unchanged": 16,
+  "questions": 756,
+  "rules": 109,
+  "acceptance_scenarios": 287,
+  "full_acceptance_scenarios_completed": 0,
+  "regression_test_methods": 104,
+  "new_test_methods": 6,
+  "unittest_total": 110,
+  "scripted_simulations": {
+    "pass": 27,
+    "total": 27
+  },
+  "original_challenge": {
+    "before": 2,
+    "after": 8,
+    "total": 8
+  },
+  "challenge_suites": {
+    "source_emergency": {
+      "baseline_pass": 24,
+      "pass": 63,
+      "total": 63,
+      "failures": []
+    },
+    "context_cases": {
+      "baseline_pass": 10,
+      "pass": 36,
+      "total": 36,
+      "failures": []
+    },
+    "additional_paraphrases": {
+      "baseline_pass": 0,
+      "pass": 5,
+      "total": 6,
+      "failures": [
+        "P06"
+      ]
+    }
+  },
+  "excluded_abstract_source_case": "T280: workflow-event description; not patient utterance; separate workflow tests remain necessary",
+  "clinical_release": "BLOCKED",
+  "notes": [
+    "No clinical or bilingual review, live LLM, ASR, real patients or live backend.",
+    "Development cases are not independent holdout or sensitivity/specificity estimate.",
+    "All concrete emergency source probes used English handover locale for the broad comparison; original and multilingual context probes use selected locales.",
+    "Context recognition is finite pattern and clause heuristics; cross-subject or cross-turn resolution is incomplete.",
+    "The additional paraphrase suite was used for development, with one idiom unresolved.",
+    "No-match never independently authorizes routine intake; TrustedReview must remain server-only.",
+    "General extraction semantic validation still external. Manual fallback is not equivalent to emergency action."
+  ]
+}

@@ -9,7 +9,12 @@ const https = require("https");
 const fs = require("fs");
 const path = require("path");
 
+const engine = require("./engine-bridge");
+
 const PORT = Number(process.env.PORT) || 3000;
+// Loopback by default: this demo must not be reachable from other machines.
+// Docker sets HOST=0.0.0.0 inside the container and publishes the port on 127.0.0.1 only.
+const HOST = process.env.HOST || "127.0.0.1";
 const API_KEY = (process.env.ANTHROPIC_API_KEY || "").trim();
 const MODEL_QUICK = process.env.SUNORX_MODEL_QUICK || "claude-haiku-5-5";
 const MODEL_DEFAULT = process.env.SUNORX_MODEL || "claude-sonnet-5-5";
@@ -92,6 +97,7 @@ function readBody(req) {
 function serveStatic(req, res) {
   let urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (urlPath === "/") urlPath = "/index.html";
+  if (urlPath === "/v22" || urlPath === "/v22/") urlPath = "/v22.html";
   const filePath = path.normalize(path.join(PUBLIC_DIR, urlPath));
   if (!filePath.startsWith(PUBLIC_DIR)) { res.writeHead(403); res.end("Forbidden"); return; }
   fs.readFile(filePath, (err, data) => {
@@ -174,10 +180,67 @@ function callClaude({ prompt, images, tier }) {
   });
 }
 
+/* ---------- V2.2 engine demo (fictional, controlled) ---------- */
+
+// Narrow, named actions only. The browser can name an action and pass a few
+// bounded fields; identity, consent and reviewer approvals are created server-side.
+const V22_POST = {
+  "probe": "probe", "open": "open", "answer": "answer", "correct-onset": "correct_onset",
+  "language": "language", "replay": "replay", "attach": "attach", "remove-attachment": "remove_attachment",
+  "preview": "preview", "request-correction": "request_correction", "confirm": "confirm", "share": "share"
+};
+const V22_GET = { "home": "home", "session": "session", "doctor": "doctor" };
+const V22_FIELDS = ["text", "lang", "source", "patient_id", "file", "attachment_id", "sha256"];
+const V22_MAX_BODY = 8 * 1024;
+
+function readSmallBody(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > V22_MAX_BODY) { reject(Object.assign(new Error("Body too large"), { status: 413 })); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on("end", () => {
+      if (!chunks.length) return resolve({});
+      try {
+        const b = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+        if (!b || typeof b !== "object" || Array.isArray(b)) throw new Error();
+        resolve(b);
+      } catch { reject(Object.assign(new Error("Invalid JSON"), { status: 400 })); }
+    });
+    req.on("error", reject);
+  });
+}
+
+async function handleV22(req, res, name) {
+  if (name === "status" && req.method === "GET") return sendJSON(res, 200, engine.getStatus());
+  if (name === "reset" && req.method === "POST") { await engine.reset(); return sendJSON(res, 200, engine.getStatus()); }
+  let op = null, args = {};
+  if (req.method === "GET" && V22_GET[name]) op = V22_GET[name];
+  else if (req.method === "POST" && V22_POST[name]) {
+    op = V22_POST[name];
+    const body = await readSmallBody(req);
+    for (const k of V22_FIELDS) if (k in body) args[k] = body[k];
+  }
+  if (!op) return sendJSON(res, 404, { error: "not_found" });
+  try {
+    const reply = await engine.call(op, args);
+    if (reply.ok) return sendJSON(res, 200, reply.result);
+    if (reply.error === "denied") return sendJSON(res, 409, { error: "denied", reason: reply.reason });
+    if (reply.error === "internal") return sendJSON(res, 500, { error: "engine_error", action: "manual_review", reason: "The engine could not complete this safely." });
+    return sendJSON(res, 400, { error: reply.error });
+  } catch (e) {
+    // Fail closed: no fallback rules, no silent new session.
+    return sendJSON(res, 503, { error: e.code || "engine_unavailable", action: "manual_review", reason: e.message });
+  }
+}
+
 /* ---------- Routes ---------- */
 
 async function handleApi(req, res, pathname) {
   if (pathname === "/api/health") return sendJSON(res, 200, { ok: true });
+  if (pathname.startsWith("/api/v22/")) return handleV22(req, res, pathname.slice("/api/v22/".length));
 
   if (pathname === "/api/status" && req.method === "GET") {
     return sendJSON(res, 200, { ai: Boolean(API_KEY), aiMessage: API_KEY ? "Claude connected" : "Key not set: ANTHROPIC_API_KEY is empty, so SunoRx uses its built-in rules.", version: store.version });
@@ -228,7 +291,11 @@ const server = http.createServer(async (req, res) => {
 });
 
 loadState();
-server.listen(PORT, "0.0.0.0", () => {
-  console.log(`SunoRx is running on http://localhost:${PORT}`);
+engine.start().then(() => {
+  const st = engine.getStatus();
+  console.log(st.status === "ready" ? "V2.2 engine: ready (open /v22 for the controlled demo)." : "V2.2 engine: " + st.message + " The classic demo still works.");
+});
+server.listen(PORT, HOST, () => {
+  console.log(`SunoRx is running on http://localhost:${PORT}  (classic demo: /   V2.2 engine demo: /v22)`);
   console.log(API_KEY ? "AI: Claude key found." : "AI: key not set. The app works with built-in rules; set ANTHROPIC_API_KEY to enable Claude.");
 });

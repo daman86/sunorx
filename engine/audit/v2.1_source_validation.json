@@ -1,0 +1,478 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "status": "PASS: source extraction and structure only",
+  "live_sheet_crosscheck": {
+    "algorithm": "FNV-1a 32-bit over UTF-16 code units of compact JSON cell matrix; non-cryptographic equality check",
+    "tabs": {
+      "Start here": {
+        "rows": 12,
+        "columns": 2,
+        "live_hash": "f67e5bc6",
+        "export_hash": "f67e5bc6",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Engine flow": {
+        "rows": 18,
+        "columns": 3,
+        "live_hash": "504e070a",
+        "export_hash": "504e070a",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Identity & family": {
+        "rows": 17,
+        "columns": 3,
+        "live_hash": "51e61d78",
+        "export_hash": "51e61d78",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Routing": {
+        "rows": 85,
+        "columns": 5,
+        "live_hash": "601e8e4d",
+        "export_hash": "601e8e4d",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Questions": {
+        "rows": 757,
+        "columns": 19,
+        "live_hash": "9d6ca3ca",
+        "export_hash": "9d6ca3ca",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Conversation rules": {
+        "rows": 103,
+        "columns": 3,
+        "live_hash": "f3a9b688",
+        "export_hash": "f3a9b688",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Summary schema": {
+        "rows": 29,
+        "columns": 2,
+        "live_hash": "469b5d0a",
+        "export_hash": "469b5d0a",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Acceptance tests": {
+        "rows": 266,
+        "columns": 6,
+        "live_hash": "ce41d26d",
+        "export_hash": "ce41d26d",
+        "matches": true,
+        "extra_nonblank_cells": []
+      },
+      "Sources": {
+        "rows": 106,
+        "columns": 3,
+        "live_hash": "0fbea8a5",
+        "export_hash": "0fbea8a5",
+        "matches": true,
+        "extra_nonblank_cells": []
+      }
+    }
+  },
+  "round_trip_all_active_tabs": true,
+  "question_ids_unique": true,
+  "questions_all_three_languages": true,
+  "all_conditions_parse": true,
+  "rules_contiguous": true,
+  "tests_contiguous": true,
+  "test_status_counts": {
+    "Not run": 265
+  },
+  "counts": {
+    "questions": 756,
+    "question_texts": 2268,
+    "routing_records": 84,
+    "supporting_route_records_excluding_manual_review": 83,
+    "rules": 102,
+    "acceptance_tests": 265,
+    "identity_components": 16,
+    "engine_stages": 17,
+    "summary_fields": 28,
+    "source_records": 105
+  },
+  "specialty_counts": {
+    "COMMON": 78,
+    "General Physician": 56,
+    "Orthopaedics": 80,
+    "ENT": 66,
+    "Gynaecology": 134,
+    "Paediatrics": 113,
+    "Gastroenterology": 83,
+    "Dermatology": 72,
+    "Cardiology": 74
+  },
+  "question_module_counts": {
+    "CARD_BP": 8,
+    "CARD_BREATH": 8,
+    "CARD_CHEST": 10,
+    "CARD_CORE": 8,
+    "CARD_FOLLOWUP": 9,
+    "CARD_PALP": 9,
+    "CARD_SAFETY": 6,
+    "CARD_SWELL": 8,
+    "CARD_SYNCOPE": 8,
+    "CONFIRM": 2,
+    "DERM_ACNE": 6,
+    "DERM_ALLERGY": 6,
+    "DERM_CORE": 10,
+    "DERM_DRY": 6,
+    "DERM_HAIR": 8,
+    "DERM_INFECTION": 7,
+    "DERM_LESION": 5,
+    "DERM_NAIL": 5,
+    "DERM_PIGMENT": 5,
+    "DERM_SAFETY": 9,
+    "DERM_SCALP": 5,
+    "ENT_EAR": 10,
+    "ENT_HEARING": 8,
+    "ENT_NOSEBLEED": 8,
+    "ENT_SINUS": 8,
+    "ENT_SWALLOW": 7,
+    "ENT_THROAT": 4,
+    "ENT_TINNITUS": 6,
+    "ENT_VERTIGO": 9,
+    "ENT_VOICE": 6,
+    "FAMILY": 3,
+    "GI_BLEED": 8,
+    "GI_CHRONIC": 8,
+    "GI_CONSTIP": 7,
+    "GI_CORE": 10,
+    "GI_DIARRHOEA": 9,
+    "GI_LIVER": 10,
+    "GI_PAIN": 10,
+    "GI_REFLUX": 8,
+    "GI_SWALLOW": 6,
+    "GI_VOMIT": 7,
+    "GP_BODYACHE": 7,
+    "GP_COLD": 7,
+    "GP_COUGH": 11,
+    "GP_FEVER": 13,
+    "GP_HEADACHE": 10,
+    "GP_THROAT": 8,
+    "GYN_CONTRACEPTION": 6,
+    "GYN_CORE": 11,
+    "GYN_DISCHARGE": 6,
+    "GYN_HORMONAL": 6,
+    "GYN_MENOPAUSE": 6,
+    "GYN_PELVIC": 10,
+    "GYN_PERIOD": 12,
+    "GYN_PREG": 13,
+    "GYN_URINARY": 6,
+    "HISTORY": 14,
+    "HPI": 18,
+    "IVF_CYCLE": 13,
+    "IVF_FERTILITY": 10,
+    "IVF_HISTORY": 8,
+    "IVF_PARTNER": 8,
+    "IVF_SAFETY": 12,
+    "IVF_TESTS": 7,
+    "LIFESTYLE": 10,
+    "MEDICATION": 9,
+    "ORTHO_ANKLE": 5,
+    "ORTHO_BACK": 13,
+    "ORTHO_CORE": 16,
+    "ORTHO_HAND": 5,
+    "ORTHO_HIP": 4,
+    "ORTHO_INJURY": 14,
+    "ORTHO_JOINT": 8,
+    "ORTHO_KNEE": 5,
+    "ORTHO_NECK": 6,
+    "ORTHO_SHOULDER": 4,
+    "PED_CORE": 11,
+    "PED_EAR_THROAT": 5,
+    "PED_FEVER": 10,
+    "PED_GI": 11,
+    "PED_GROWTH": 8,
+    "PED_MED": 7,
+    "PED_NEWBORN": 12,
+    "PED_PREVENTIVE": 8,
+    "PED_PROFILE": 12,
+    "PED_RESP": 9,
+    "PED_SAFETY": 10,
+    "PED_SKIN": 6,
+    "PED_URINARY": 4,
+    "PROFILE": 7,
+    "SAFETY": 7,
+    "VITALS": 8
+  },
+  "common_modules_without_routing_rows": [
+    "CONFIRM",
+    "FAMILY",
+    "HISTORY",
+    "HPI",
+    "LIFESTYLE",
+    "MEDICATION",
+    "PROFILE",
+    "SAFETY",
+    "VITALS"
+  ],
+  "condition_operators": {
+    "missing_or_unclear": 756,
+    "relevant": 117,
+    "multiple_symptoms": 1,
+    "equals": 22,
+    "for_each": 52,
+    "module_active": 678,
+    "symptom_for_module": 244,
+    "present": 4,
+    "summary_ready": 1
+  },
+  "action_tokens": {
+    "route_pediatric_if_under_18_manual_if_unknown": 1,
+    "prompt_review_if_no": 1,
+    "prompt_review_if_worsening_fever": 1,
+    "emergency": 88,
+    "prompt_clinician_review": 60,
+    "immediate_in_person_review": 78,
+    "prompt_review_if_present": 8,
+    "review_if_present": 3,
+    "manual_review_if_present": 1,
+    "manual_review_if_no": 1,
+    "manual_review_if_no_or_unknown": 2,
+    "manual_review_if_unknown": 1,
+    "prompt_review_if_five_days_or_more": 1,
+    "review_if_pale_stool": 1,
+    "review_recent_chest_episode": 3,
+    "review_faint_recovery": 1,
+    "evaluate_bp_reading": 1
+  },
+  "answer_types": {
+    "text": 429,
+    "age_value_unit": 2,
+    "first_followup_unknown": 2,
+    "measurement": 9,
+    "yes_no_unknown": 304,
+    "improved_worse_same_unknown": 1,
+    "mild_moderate_severe_unknown": 1,
+    "number": 2,
+    "F_or_C": 2,
+    "dry_productive_unknown": 1,
+    "integer_0_10": 2,
+    "age_years": 1
+  },
+  "shared_field_keys_for_runtime_review": {
+    "case:patient_name": [
+      "GP01",
+      "PP06"
+    ],
+    "case:patient_sex": [
+      "GP05",
+      "PP07"
+    ],
+    "case:age": [
+      "GP02",
+      "PP08"
+    ],
+    "case:respondent": [
+      "GP03",
+      "PP01"
+    ],
+    "case:visit_type": [
+      "GP04",
+      "PP09"
+    ],
+    "case:height": [
+      "GP06",
+      "PD02"
+    ],
+    "case:weight": [
+      "GP07",
+      "PC09"
+    ],
+    "case:chief_complaint": [
+      "GP08",
+      "PC01"
+    ],
+    "case:associated_symptoms": [
+      "GP09",
+      "PC02"
+    ],
+    "case:appetite": [
+      "GP21",
+      "GI04"
+    ],
+    "case:fluids": [
+      "GP22",
+      "PC05"
+    ],
+    "symptom:pattern": [
+      "GP13",
+      "F04"
+    ],
+    "symptom:location": [
+      "GP16",
+      "H01",
+      "B01",
+      "GA01",
+      "DC01",
+      "CX01"
+    ],
+    "symptom:aggravating": [
+      "GP17",
+      "B05"
+    ],
+    "case:breathing_difficulty": [
+      "GP24",
+      "PS01",
+      "CS02"
+    ],
+    "case:chest_pressure": [
+      "GP25",
+      "CS01"
+    ],
+    "case:loss_consciousness": [
+      "GP26",
+      "CS03"
+    ],
+    "case:new_confusion": [
+      "GP27",
+      "PS04"
+    ],
+    "case:stroke_signs": [
+      "GP28",
+      "CS04"
+    ],
+    "case:temperature_measured": [
+      "F01",
+      "V01",
+      "PF01"
+    ],
+    "case:temperature_value": [
+      "F02",
+      "PF02"
+    ],
+    "case:temperature_unit": [
+      "F02U",
+      "PF03"
+    ],
+    "case:measurement_time": [
+      "F03",
+      "PF04"
+    ],
+    "case:fatigue": [
+      "F07",
+      "B04"
+    ],
+    "case:severe_abdominal_pain": [
+      "F09A",
+      "PG06"
+    ],
+    "case:cough_type": [
+      "C01",
+      "PR01"
+    ],
+    "case:unexplained_weight_loss": [
+      "C09A",
+      "L09",
+      "GI05"
+    ],
+    "case:nasal_symptoms": [
+      "N01",
+      "PR08"
+    ],
+    "case:pain_swallowing": [
+      "T01",
+      "GSW05"
+    ],
+    "case:cannot_swallow": [
+      "T02",
+      "PE05",
+      "GSW03"
+    ],
+    "case:prior_consultation": [
+      "M09",
+      "PC11"
+    ],
+    "medicine:medicine_name": [
+      "M02",
+      "PM01"
+    ],
+    "medicine:dose": [
+      "M03",
+      "PM03"
+    ],
+    "medicine:frequency": [
+      "M04",
+      "PM05"
+    ],
+    "medicine:last_dose": [
+      "M05",
+      "PM04"
+    ],
+    "medicine:effect": [
+      "M06",
+      "PM06"
+    ],
+    "case:conditions": [
+      "MH01",
+      "PV04"
+    ],
+    "case:regular_medications": [
+      "MH09",
+      "PV05"
+    ],
+    "case:hospitalizations": [
+      "MH11",
+      "PV07"
+    ],
+    "case:allergies": [
+      "MH12",
+      "PV06"
+    ],
+    "case:alcohol": [
+      "L03",
+      "GLV09"
+    ],
+    "case:sick_contacts": [
+      "L06",
+      "PC10",
+      "GDIA07"
+    ],
+    "symptom:pain_quality": [
+      "O02",
+      "GA03",
+      "CX02"
+    ],
+    "symptom:radiation": [
+      "O08",
+      "GA04",
+      "CX05"
+    ],
+    "symptom:ear_side": [
+      "EE01",
+      "EH01",
+      "ET01"
+    ],
+    "case:allergic_swelling": [
+      "PK05",
+      "DS01"
+    ],
+    "case:reduced_urine": [
+      "GV07",
+      "GDIA08"
+    ]
+  },
+  "limitations": [
+    "Source contents not medically or bilingually validated.",
+    "Conditions parse as JSON, not proof of correct execution.",
+    "Some conditions use contextual predicates; prose rules and action tokens require explicit implementation and review.",
+    "Shared field keys must be resolved by patient/symptom/medicine/episode scope and clinical equivalence.",
+    "Common modules are intentionally not route rows; load according to engine rules, not as standalone specialties.",
+    "Expected route/action test labels preserved verbatim, not an executable assertion schema.",
+    "Summary and identity files are descriptive contracts, not executable JSON Schema validators.",
+    "No clinical, safety, biometric or runtime performance testing performed."
+  ]
+}

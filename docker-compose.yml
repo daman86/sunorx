@@ -3,7 +3,8 @@ services:
     build: .
     container_name: sunorx
     ports:
-      - "3000:3000"
+      # Published on this computer only. Do not expose the demo to a network.
+      - "127.0.0.1:3000:3000"
     environment:
       # Optional. Leave empty and the app still runs, using its built-in rules
       # and showing "AI: key not set". Set it to turn on Claude features.

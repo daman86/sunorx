@@ -1,0 +1,673 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 109,
+  "rules": [
+    {
+      "id": "R01",
+      "name": "Consent and scope",
+      "requirement": "EN/HI/Hinglish draft coverage, fictional adults and children only. Consent required; child-specific permission and participation under R54–R64. Unknown age, unsupported language/complaint or unclear permission: clinician handover. Pregnancy/postpartum limited safety and obstetric handover. Emergency always overrides.",
+      "source_row": 2
+    },
+    {
+      "id": "R02",
+      "name": "Every-turn safety",
+      "requirement": "Before any routine question, parse all reported warning signs with context, negation, timing and certainty. Emergency interrupts immediately; no intake completion prerequisite.",
+      "source_row": 3
+    },
+    {
+      "id": "R03",
+      "name": "Multi-module routing",
+      "requirement": "Identify patient vs speaker, then age and current affirmative symptoms. Supported children route to PED_* only, not adult clinical modules. Preserve session and shared evidence. Adult shared GP branches and GYN/IVF linked wings as defined; unresolved unrelated complaints clinician review. Emergency overrides.",
+      "source_row": 4
+    },
+    {
+      "id": "R04",
+      "name": "Evidence",
+      "requirement": "Store verbatim utterance, field value, field scope, question ID, confirmation status and time. Never infer absent symptoms, medication dose, age, units or diagnosis.",
+      "source_row": 5
+    },
+    {
+      "id": "R05",
+      "name": "Question selection",
+      "requirement": "Information-first: ingest all volunteered fields after valid permission; evaluate safety first on every turn. Select eligible scoped IDs by R65–R74, not sheet order. Required safety and identity/authority gates cannot be bypassed; existing clinical rules remain binding.",
+      "source_row": 6
+    },
+    {
+      "id": "R06",
+      "name": "Unknown answers",
+      "requirement": "One clarification; if still unknown or declined, mark unknown/declined and do not loop. Unresolved relevant safety uncertainty goes to human review; no routine clearance.",
+      "source_row": 7
+    },
+    {
+      "id": "R07",
+      "name": "Corrections",
+      "requirement": "Confirm correction; preserve old value and revision evidence, rerun route and safety. Never silently erase positive warning flags.",
+      "source_row": 8
+    },
+    {
+      "id": "R08",
+      "name": "Escalation precedence",
+      "requirement": "emergency > immediate_in_person_review > prompt_clinician_review > manual_review > routine_intake. Actions are draft. Conditional suffixes specify value-based actions; ambiguous signs require human review. No negative screen proves safety.",
+      "source_row": 9
+    },
+    {
+      "id": "R09",
+      "name": "Handover",
+      "requirement": "Emergency: stop; advise call 112 in India or emergency department now. Immediate review: stop and seek urgent in-person care now; emergency if severe/unstable. Prompt review: stop routine flow and arrange prompt clinician assessment. Never claim dispatch or notification.",
+      "source_row": 10
+    },
+    {
+      "id": "R10",
+      "name": "LLM boundary",
+      "requirement": "LLM extracts grounded evidence, recognizes semantic symptoms, suggests approved question IDs and flags. Deterministic app validates IDs, allowed data types, conditions and escalations. No diagnosis, tests ordered, prescriptions or treatment recommendations.",
+      "source_row": 11
+    },
+    {
+      "id": "R11",
+      "name": "Fallback",
+      "requirement": "Conservative rule-based flow if API fails. Same approved bank; uncertain answers/manual review; no claim of equivalent accuracy.",
+      "source_row": 12
+    },
+    {
+      "id": "R12",
+      "name": "Completion",
+      "requirement": "Complete only under R71: applicable required information captured or documented noncritical unknown/declined, applicable P0 resolved, permission valid, no urgent action, confirmation offered. Critical uncertainty or withdrawal -> incomplete handover; no clinical clearance.",
+      "source_row": 13
+    },
+    {
+      "id": "R13",
+      "name": "Fluids and combinations",
+      "requirement": "Unable to drink: prompt review; inability to swallow saliva, severe breathing difficulty, major bleeding, sudden severe headache or stroke signs: emergency. Fever with severe abdominal pain/repeated vomiting/unusual bleeding: immediate in-person review; severe/unstable emergency. Blood in cough with chest pain/breathlessness or more than streaks: emergency. Fever with stiff neck or confusion: emergency. Clinician approval pending.",
+      "source_row": 14
+    },
+    {
+      "id": "R14",
+      "name": "Privacy",
+      "requirement": "Fictional data only; no real records, no live use. Consent to record/share summary required before production; access and retention need separate review.",
+      "source_row": 15
+    },
+    {
+      "id": "R15",
+      "name": "JSON contract",
+      "requirement": "all = AND; missing_or_unclear = not confirmed and not exhausted clarification; module_active = active confirmed symptom branch; equals/present = exact normalized evidence (present excludes negative/unknown); relevant = context flag proposed by model and validated; multiple_symptoms = >1 confirmed; for_each = iterate scope; symptom_for_module = use matching active symptom; summary_ready = completion criteria met. Unknown predicate fails closed to human review.",
+      "source_row": 16
+    },
+    {
+      "id": "R16",
+      "name": "Field scope and dedup",
+      "requirement": "case keys = field; symptom keys = symptom_id + field; medicine keys = medicine_id + field. F04/H01/B01/B05 use the matching symptom instance; equivalent symptoms/fields share keys. When free text already answers a field, confirm if needed and skip its question.",
+      "source_row": 17
+    },
+    {
+      "id": "R17",
+      "name": "Relevance",
+      "requirement": "For all Conditional rows without explicit extra condition, ask only if material to the active complaint. For Optional rows use clinician-relevant context and time budget. Never use relevance to skip applicable P0 safety or required core information. P0 is highest.",
+      "source_row": 18
+    },
+    {
+      "id": "R18",
+      "name": "Language mapping",
+      "requirement": "English, Hindi (Devanagari) and Hinglish (Roman Hindi/mixed) question texts populated. Use same IDs, fields, predicates, scopes and actions; no duplication of medical logic. All translations pending clinician/bilingual validation and runtime tests.",
+      "source_row": 19
+    },
+    {
+      "id": "R19",
+      "name": "Specialty expansion",
+      "requirement": "COMMON reusable with age/role-specific phrasing; GP_*, ORTHO_*, ENT_*, GYN_* and IVF_* linked wing, PED_*, GI_*, DERM_* and CARD_* Cardiology. Draft modules only after validation.",
+      "source_row": 20
+    },
+    {
+      "id": "R20",
+      "name": "Measurements",
+      "requirement": "Record number, unit, time and source; if missing ask clarification once. No conversions/estimates without explicit units. Patient-reported readings are not verified clinical measurements; concerning readings refer to human review.",
+      "source_row": 21
+    },
+    {
+      "id": "R21",
+      "name": "Interaction",
+      "requirement": "Open narrative after permission, then one short relevant question at a time. Accept multi-field answers, ask highest-priority missing information, and avoid repetition. Use R65–R74; returning history verified before reuse.",
+      "source_row": 22
+    },
+    {
+      "id": "R22",
+      "name": "Medicine extraction",
+      "requirement": "If names given, instantiate each medicine; M01 yes can be inferred only from explicit current-use statement. If yes but no name, create unknown medicine instance and ask M02. Preserve brand and strength as reported, do not infer tablet quantity from product strength.",
+      "source_row": 23
+    },
+    {
+      "id": "R23",
+      "name": "Implementation status",
+      "requirement": "This is a design contract, not running code. New module IDs and JSON operators require adapter/validator implementation and testing; do not load old archived tabs.",
+      "source_row": 24
+    },
+    {
+      "id": "R24",
+      "name": "Language choice and switching",
+      "requirement": "Opening language choice: English / Hindi / Hinglish. Patient may switch at any time. Keep the same session, field values and question IDs; ask in preferred language, not necessarily language of last response. If unsupported or unclear, clarify or hand over.",
+      "source_row": 25
+    },
+    {
+      "id": "R25",
+      "name": "Localized symptom placeholders",
+      "requirement": "Render {symptom} with language-appropriate names: EN fever / cough / cold / sore throat / headache / body ache; HI बुखार / खाँसी / ज़ुकाम / गले में दर्द / सिरदर्द / बदन दर्द; Hinglish bukhar / cough / cold / gale mein dard / headache / body ache. Adjust grammar without changing clinical intent. Never speak literal placeholder.",
+      "source_row": 26
+    },
+    {
+      "id": "R26",
+      "name": "Multilingual evidence and safety",
+      "requirement": "Normalize Hindi, English, Roman Hindi and mixed speech to shared fields; retain original transcript and language, negation, time and certainty. Preserve numbers, units and medicine names. Clarify critical mistranscriptions; never guess or clear warning signs from uncertain transcription. Apply identical safety precedence in every language.",
+      "source_row": 27
+    },
+    {
+      "id": "R27",
+      "name": "Localized consent",
+      "requirement": "EN: Hello, I am SunoRx, your pre-consultation assistant. May I ask a few questions to prepare a summary for your doctor? You may skip a question. | HI: नमस्ते, मैं SunoRx हूँ। क्या मैं आपके डॉक्टर के लिए जानकारी तैयार करने हेतु कुछ सवाल पूछ सकता हूँ? आप चाहें तो कोई सवाल छोड़ सकते हैं। | Hinglish: Namaste, main SunoRx hoon. Kya main aapke doctor ke liye summary banane ke liye kuch sawaal pooch sakta hoon? Aap chahein toh koi sawaal skip kar sakte hain.",
+      "source_row": 28
+    },
+    {
+      "id": "R28",
+      "name": "Localized emergency message",
+      "requirement": "EN: Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department. | HI: कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ। | Hinglish: Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein. Never claim help was dispatched.",
+      "source_row": 29
+    },
+    {
+      "id": "R29",
+      "name": "Localized clinician handover",
+      "requirement": "Immediate review: EN Please seek urgent in-person medical care now. HI कृपया अभी डॉक्टर से आमने-सामने तत्काल चिकित्सा सहायता लें। Hinglish Please abhi urgent in-person medical care lein. Prompt review: EN Please arrange a prompt in-person clinician assessment. HI कृपया जल्द से जल्द डॉक्टर से मिलकर जाँच कराएँ। Hinglish Please jaldi doctor se milkar assessment karayein. Emergency overrides.",
+      "source_row": 30
+    },
+    {
+      "id": "R30",
+      "name": "English doctor summary",
+      "requirement": "Generate doctor-facing summary in English regardless of patient language. Retain original-language evidence alongside normalized fields. Read back relevant summary in patient's preferred language for confirmation. Do not translate uncertain statements as confirmed facts.",
+      "source_row": 31
+    },
+    {
+      "id": "R31",
+      "name": "Multilingual release gate",
+      "requirement": "Translations are populated drafts, not clinically validated. Enable each voice language only after clinical/bilingual review, speech recognition and synthesis checks, multilingual safety and acceptance tests. Fictional demonstration only.",
+      "source_row": 32
+    },
+    {
+      "id": "R32",
+      "name": "Orthopaedic route activation",
+      "requirement": "Orthopaedics is an enabled draft specialty in addition to General Physician; activate ORTHO_CORE per active musculoskeletal symptom and ORTHO_INJURY per acute injury, plus relevant regional and persistent joint branches. Preserve one session. Focal pain versus diffuse body ache must be clarified. Cross-specialty complaints go to human clinician review after urgent checks; do not choose a diagnosis.",
+      "source_row": 33
+    },
+    {
+      "id": "R33",
+      "name": "Orthopaedic scope and JSON",
+      "requirement": "for_each active_ortho_symptom = iterate current focal musculoskeletal symptom instances; active_ortho_injury = subset with confirmed acute injury. symptom_for_module for regional ORTHO_* modules binds every matching symptom instance; ORTHO_JOINT binds applicable joint instances. relevant joint_involved, limb_involved, lower_limb, upper_limb, heel_pain are validated contextual predicates; equals reads same symptom scope. Unknown predicates fail closed. For shared fields use confirmed HPI values only for same instance.",
+      "source_row": 34
+    },
+    {
+      "id": "R34",
+      "name": "Orthopaedic warning signs",
+      "requirement": "Serious trauma, abnormal shape, open deep wound/visible bone, new post-injury numbness or cold/discoloured limb: emergency. Severe hip pain after fall or inability to bear weight with hip complaint: emergency. New bladder/bowel disturbance, saddle numbness or bilateral leg neurological symptoms with back pain: emergency. Hot/swollen joint with fever or sudden severe joint pain: immediate in-person assessment, emergency if unstable. Other action flags follow priority; do not use absence of fever to exclude serious joint conditions.",
+      "source_row": 35
+    },
+    {
+      "id": "R35",
+      "name": "No remote physical tests",
+      "requirement": "Do not ask patient to walk, bear weight, move painful joint, test range of motion, palpate, manipulate, or inspect deep wounds for the demo. Ask only about previously observed symptoms. No diagnosis, fracture rule, scan ordering, exercises or treatment. Record reported prior care and imaging, not inferred findings.",
+      "source_row": 36
+    },
+    {
+      "id": "R36",
+      "name": "Orthopaedic history and deduplication",
+      "requirement": "Use COMMON history, medication, allergies, investigations and vitals. Orthopaedic questions capture injury mechanism, laterality, precise site, function, swelling, stiffness and relevant history. Same symptom instance shares onset/severity/location/aggravating values; region-specific detail may refine them only when genuinely missing.",
+      "source_row": 37
+    },
+    {
+      "id": "R37",
+      "name": "Orthopaedic multilingual expansion",
+      "requirement": "Use same EN/HI/Hinglish question IDs and language switching rules. Map symptom placeholders to patient-language equivalents (e.g., knee pain / घुटने में दर्द / ghutne mein dard). Verify acute warning signs across all languages before activation; all content pending clinical/bilingual review.",
+      "source_row": 38
+    },
+    {
+      "id": "R38",
+      "name": "ENT route activation",
+      "requirement": "ENT is third draft specialty. Activate current focal ear, hearing, tinnitus, spinning/balance, persistent nasal, nosebleed, voice, swallowing or recurrent throat branches. Acute uncomplicated cold/cough/sore throat stays GP unless ENT-specific complaint or selected ENT visit; clinician review if uncertain.",
+      "source_row": 39
+    },
+    {
+      "id": "R39",
+      "name": "Shared GP symptom branches",
+      "requirement": "GP_COLD and GP_THROAT question rows may be activated under ENT as shared symptom branches, including T02/T02B warning signs. Do not change their IDs. GP_FEVER may supply fever history for ENT without treating associated fever alone as a second specialty. Explicit unrelated complaints still follow cross-specialty review. Evaluate emergency signs regardless of route.",
+      "source_row": 40
+    },
+    {
+      "id": "R40",
+      "name": "ENT linked module and field scope",
+      "requirement": "symptom_for_module binds every matching ENT symptom instance; same ear/site and episode share laterality and equivalent confirmed findings. Ear hearing change activates ENT_HEARING when hearing loss reported; ear ringing activates ENT_TINNITUS; spinning activates ENT_VERTIGO. Ingest negative, historical and uncertain statements separately; do not infer diagnosis. All predicates must be validated.",
+      "source_row": 41
+    },
+    {
+      "id": "R41",
+      "name": "ENT safety",
+      "requirement": "New sudden hearing loss: urgent in-person ENT/ED assessment now, within 24h for sudden recent onset; no assumption of earwax. New facial weakness, sudden continuous severe vertigo, inability to walk, acute double/lost vision, head injury with tinnitus, orbital swelling/visual changes with sinus symptoms, heavy or ongoing nosebleed beyond 10–15 minutes, bleeding with faintness, airway compromise or inability to swallow saliva: emergency. Persistent voice change or neck lump: prompt clinician assessment. Never diagnose malignancy, stroke or infection.",
+      "source_row": 42
+    },
+    {
+      "id": "R42",
+      "name": "ENT no remote tests",
+      "requirement": "Do not ask patients to insert anything into ears or nose, remove foreign objects, test hearing with loud sounds, provoke dizziness, perform balance/positional manoeuvres or swallow to test. Collect reported observations only. No diagnosis, prescription or treatment.",
+      "source_row": 43
+    },
+    {
+      "id": "R43",
+      "name": "ENT multilingual and summary",
+      "requirement": "Reuse EN/HI/Hinglish IDs and language switch. Localize symptom labels (ear pain/कान में दर्द/kaan mein dard; hearing loss/कम सुनाई देना/sunai kam dena; vertigo/घूमने जैसा चक्कर/chakkar). Doctor summary in English with original evidence. All ENT content draft pending bilingual clinician review and runtime tests.",
+      "source_row": 44
+    },
+    {
+      "id": "R44",
+      "name": "Gynaecology and IVF routing",
+      "requirement": "Gynaecology has two linked wings; GYN_* and IVF_* are same specialty, not unrelated cross-specialty conflict. Activate GYN_CORE for relevant patient, then modules based on complaint, clinician visit and stated goal. A partner-only fertility visit activates IVF_PARTNER and applicable common profile, not menstrual or pregnancy questions. General symptom history may support either wing; unrelated primary concerns human review.",
+      "source_row": 45
+    },
+    {
+      "id": "R45",
+      "name": "Private consent and partner separation",
+      "requirement": "Obtain GC01 before intimate reproductive history; patient can decline or request clinician-only conversation. Do not ask sexual or reproductive details if declined, except immediately necessary safety/handover questions. Do not infer anatomy, pregnancy possibility, partner status, marital status or fertility role from name, sex field or relationship. Ask only clinically relevant questions. Partner details only from consenting partner, with separate respondent/record/consent; no intimate third-party answers or shared summary without permission. No real data in prototype.",
+      "source_row": 46
+    },
+    {
+      "id": "R46",
+      "name": "Pregnancy boundary and legacy override",
+      "requirement": "R01 and MH14 pregnancy/postpartum referral remain human clinician handover, not routine intake. GYN_PREG is limited safety and handover information only; when current/possible pregnancy or pregnancy in past year is reported, evaluate every-turn warning signs before manual/obstetric handover; no routine antenatal management. Never delay escalation to complete pregnancy history. If no warning signs, route to obstetric clinician; no clearance.",
+      "source_row": 47
+    },
+    {
+      "id": "R47",
+      "name": "Gynaecological safety",
+      "requirement": "Heavy/uncontrolled bleeding, fainting with pelvic pain/bleeding, sudden severe pelvic pain or severe post-treatment pain: emergency. Possible pregnancy plus pelvic pain or bleeding: immediate in-person assessment; severe pain, faintness or shoulder-tip pain: emergency. Fever with pelvic pain or discharge: immediate review. Postmenopausal bleeding, unexpected bleeding or genital lesions: prompt clinician review unless more urgent signs present. No diagnosis or pregnancy assumption.",
+      "source_row": 48
+    },
+    {
+      "id": "R48",
+      "name": "Maternal warning signs",
+      "requirement": "Current pregnancy or within one year after pregnancy: severe persistent headache, vision changes, fever, reduced fetal movement, fluid leakage, new unilateral leg swelling, persistent severe vomiting, concerning symptoms warrant immediate maternity/in-person assessment. Severe pain, major bleeding, seizures, fainting, breathlessness/chest pain or thoughts of harm warrant emergency help. Never delay handover; no fetal movement tests or home reassurance.",
+      "source_row": 49
+    },
+    {
+      "id": "R49",
+      "name": "Fertility workflow and stage gating",
+      "requirement": "IVF wing uses reproductive history and existing menstrual/medication/history rows as relevant. IVF_FERTILITY for consultation; IVF_TESTS if investigations reported; IVF_HISTORY for prior treatment/preservation; IVF_CYCLE for current cycle; IVF_SAFETY for ongoing or recent stimulation/retrieval/transfer or treatment-associated symptoms. Activate GYN_PREG for possible pregnancy/positive test; urgent rules override. No success predictions, test interpretation, embryo grading conclusions or recommendations to start treatment.",
+      "source_row": 50
+    },
+    {
+      "id": "R50",
+      "name": "IVF complications and medication boundary",
+      "requirement": "Current/recent fertility treatment with worsening abdominal pain, abdominal swelling, rapid weight gain, repeated vomiting, low/dark urine, leg swelling, bleeding or fever: stop routine flow and seek urgent in-person care/contact treating clinic now. Severe sudden pain, fainting, shoulder-tip pain with abdominal pain, chest pain or breathlessness: emergency. Missed/late/repeated dose: prompt contact treating clinic; never advise changing dose, trigger timing, progesterone, transfer timing or stopping medication. Do not infer OHSS or ectopic diagnosis.",
+      "source_row": 51
+    },
+    {
+      "id": "R51",
+      "name": "Field scope and predicates",
+      "requirement": "All GYN/IVF modules use case fields except GYN_PELVIC, GYN_DISCHARGE and GYN_URINARY, which bind confirmed symptom instances. All partner_* fields belong to separate consenting respondent record. relevant flags (menstruation_relevant, pregnancy_relevant, reproductive_history_relevant, pregnancy_history_relevant, gyn_history_relevant, screening_relevant, bleeding_reported, menopause_relevant, sexual_history_relevant, current_pregnancy, current_or_possible_pregnancy, recent_pregnancy, current_or_recent_pregnancy, fetal_movement_relevant, conception_attempt, intercourse_relevant, amh_test_reported, hormone_test_reported, ultrasound_reported, tubal_test_reported, uterine_test_reported, prior_treatment_reported, prior_retrieval_reported, prior_ivf_reported, active_stimulation, active_treatment, trigger_reported, retrieval_reported, transfer_reported, pregnancy_test_reported) must be validated from evidence. Unknown relevance never suppresses urgent checks. Treat present:prior_pregnancies as explicitly positive history, not zero. No duplicate shared questions for same respondent.",
+      "source_row": 52
+    },
+    {
+      "id": "R52",
+      "name": "Fertility data and summary",
+      "requirement": "Preserve dates, report units, medication names, treating clinic instructions and result provenance as reported. Do not conflate AMH value with units, embryo count with pregnancy, or positive hCG with confirmed intrauterine pregnancy. Prior cycles may be structured only from patient-provided evidence; preserve cycle-specific dates and outcomes or unknown. English doctor summary with original-language evidence, minimal sensitive fields, permission to share.",
+      "source_row": 53
+    },
+    {
+      "id": "R53",
+      "name": "Gynaecology release and scope",
+      "requirement": "English/Hindi/Hinglish translations and warning-sign behavior need bilingual clinician review, including reproductive terminology, negation and privacy. Adult fictional demonstration only. Not a complete obstetric, fertility, sexual health or emergency protocol. No physical self-examination, intimate photos or home tests required to answer.",
+      "source_row": 54
+    },
+    {
+      "id": "R54",
+      "name": "Respondent-first routing",
+      "requirement": "Respondent and complaint narrative upfront after introductory permission. Resolve patient vs speaker and child authority before routine private intake. Use name → sex → age only when missing; age and role first if needed for safety. If child, PED_PROFILE/PED_SAFETY plus compatible modules. Never assign caregiver data to child. See R54–R64 and R65–R74.",
+      "source_row": 55
+    },
+    {
+      "id": "R55",
+      "name": "Consent and child participation",
+      "requirement": "Routine child intake requires authorised caregiver permission or clinician-managed consent pathway; an unaccompanied minor or unclear authority is referred to clinician without blocking urgent help. Invite age-appropriate child participation when comfortable; capture exact speaker source, not inferred identity. Adolescents may request private clinician discussion; do not solicit intimate disclosures or promise secrecy, and do not automatically share sensitive answers with caregiver. Safeguarding concern goes to clinician; no investigative questions. One child per case; multiple children create separate records.",
+      "source_row": 56
+    },
+    {
+      "id": "R56",
+      "name": "Age handling and legacy override",
+      "requirement": "Replace old under-18 automatic manual review for supported paediatric complaints; GP02 and PP08 route to paediatric pathway with exact age. Record age_value, age_unit days/months/years, date-of-birth only if provided; normalize conservatively without guessing units. Newborn <28 days; young infant <3 months (overlaps newborn); infant 3–11 months; toddler 1–4 years; school age 5–12; adolescent 13–17. Use exact age for thresholds, not broad bands; if uncertain near threshold use conservative urgent clinician assessment. Adult-specialty protocols are not automatically applied to minors. Unsupported child injury, adolescent reproductive concerns and other unsupported complaints: paediatric clinician handover.",
+      "source_row": 57
+    },
+    {
+      "id": "R57",
+      "name": "Child emergency signs",
+      "requirement": "In every turn, prioritize severe breathing difficulty, pauses, chest indrawing/grunting, blue/grey colour, very difficult to wake or unresponsive, convulsions, inability to drink or suck, serious trauma, major bleeding, choking, dark green/bloody vomit, nonfading rash with illness or sudden lip/tongue/throat swelling: emergency help now. Suspected ingestion of button battery, multiple magnets, caustic or dangerous substance: immediate emergency assessment; no waiting for symptoms. No home tests or treatment. Unknown danger signs fail closed to clinician; clear emergency overrides all registration/consent.",
+      "source_row": 58
+    },
+    {
+      "id": "R58",
+      "name": "Age-dependent fever and newborn safety",
+      "requirement": "Under 3 months with measured temperature >=38°C (100.4°F), suspected fever or unusually hot/cold: immediate urgent in-person assessment now; newborn/young infant unwell or <36°C also immediate. 3 to under 6 months with temperature >=39°C (102.2°F): immediate assessment. Fever >=5 days: prompt clinical assessment unless urgent signs. Do not infer temperature units. Never downgrade due to reported recent vaccination. Newborn jaundice, especially first 24 hours, or pale stools, poor feeding, temperature abnormality or concerning cord signs: urgent assessment; emergency for life-threatening signs. Do not wait for measurements.",
+      "source_row": 59
+    },
+    {
+      "id": "R59",
+      "name": "Paediatric module selection and age gates",
+      "requirement": "PED_PROFILE, PED_CORE and PED_SAFETY for supported paediatric intake; PED_NEWBORN for <3 months or relevant neonatal concerns; PED_FEVER, PED_RESP, PED_GI, PED_SKIN, PED_EAR_THROAT, PED_URINARY by present complaint; PED_GROWTH for growth/feeding/development concerns and relevant routine visit; PED_PREVENTIVE for vaccine and history; PED_MED when medicines reported. Non-acute check-up: age and routine history, avoid irrelevant illness questions except spontaneous warning signs. If older child answers directly use second-person child-friendly language, not parent wording.",
+      "source_row": 60
+    },
+    {
+      "id": "R60",
+      "name": "Reuse and phrasing",
+      "requirement": "Use child-specific PP/PC/PV/PS/PF/PM fields ahead of adult equivalents; suppress duplicate GP01,GP02,GP03,GP04,GP05,GP06,GP07,GP08,GP09,GP22,GP23,M02-M06,MH01,MH09,MH12,MH11 where equivalent child values already obtained. Common HPI onset, progression, severity, location, history and report fields can be reused only with age-appropriate caregiver or child phrasing and compatible clinical content. Do not activate adult GP/ORTHO/ENT/GYN/IVF symptom protocols in children. For symptom-specific onset aliases fever_duration/cough_onset -> corresponding symptom instance onset; do not conflate different symptoms.",
+      "source_row": 61
+    },
+    {
+      "id": "R61",
+      "name": "Paediatric medication and vaccination boundaries",
+      "requirement": "Record reported medication name, concentration/strength, actual amount/unit, time, frequency and source; no weight-based calculation, dosing, prescription, stopping or adjusting medications. Capture measured weight with unit/date, never estimate. Vaccination card, dates and caregiver-reported status are history only; clinician verifies age-specific national schedule, no automatic recommendation or declaration up-to-date. Reported growth measurements or milestones do not determine diagnosis or normality.",
+      "source_row": 62
+    },
+    {
+      "id": "R62",
+      "name": "Child dehydration and illness handover",
+      "requirement": "Reduced urine/wet nappies, dry mouth/no tears/sunken eyes, repeated vomiting, inability to retain fluids, worsening feeding, fever with urinary pain, severe abdominal pain/distension, or worsening respiratory symptoms warrant urgent in-person clinician assessment; severe breathing signs, lethargy, inability to drink/suck or shock emergency. Do not ask caregiver to test drinking, provoke symptoms, press rash, or measure vitals to answer. Escalate based on reported observations.",
+      "source_row": 63
+    },
+    {
+      "id": "R63",
+      "name": "Paediatric JSON and provenance",
+      "requirement": "PED_* module_active and existing missing_or_unclear/equals/relevant/for_each predicates apply; case fields refer to child only except respondent/caregiver fields. reported_complaint_medicine binds child medicine instance. Validate relevance flags proxy_respondent, child_participation_relevant, adolescent_or_private_concern, temperature_not_measured, vomiting_reported, diarrhoea_reported, abdominal_pain_reported, constipation_reported, school_age_relevant; unknown critical evidence routes human review. Action suffixes manual_review_if_no_or_unknown, manual_review_if_unknown, prompt_review_if_five_days_or_more, review_if_pale_stool evaluate normalized evidence; rules R57–R62 override question priority. Store source per answer (caregiver, child, clinician report), conflicts separately.",
+      "source_row": 64
+    },
+    {
+      "id": "R64",
+      "name": "Paediatric output and release",
+      "requirement": "Doctor summary separates child profile from caregiver identity/relationship/authority, preferred language, speaker provenance, exact age, complaint, feeding/hydration/activity, birth/feeding, growth and immunisation history as relevant, medications with measured weight/units, warning signs and missing fields. Consent/assent and privacy constraints control handover. Fictional child cases only; clinician and bilingual validation of all child rules, runtime, local emergency/referral policy and privacy required before real use.",
+      "source_row": 65
+    },
+    {
+      "id": "R65",
+      "name": "Information-first default",
+      "requirement": "R65–R74 govern orchestration across every specialty; existing clinical escalation, child/consent and pregnancy boundaries take precedence. After introductory permission, allow an open narrative that may answer multiple fields; do not force a profile-first questionnaire. See Engine flow tab.",
+      "source_row": 66
+    },
+    {
+      "id": "R66",
+      "name": "Proxy and privacy gate",
+      "requirement": "Patient and speaker are separate entities for adult and child proxy consultations. Clarify relationship and authority before routine private intake; capture only necessary data and obtain permission to share. Unknown authority/consent routes to clinician; urgent guidance remains available without registration. Do not persist private narrative before valid permission; fictional-only demo.",
+      "source_row": 67
+    },
+    {
+      "id": "R67",
+      "name": "Evidence-first extraction",
+      "requirement": "Each turn may populate multiple fields with exact quote, speaker/subject, scope, timing, polarity and certainty. Validate field/type/units and evidence before acceptance. No unsupported clinical inference; explicit negatives only, no default negatives. Disambiguate roles, symptoms, medicine instances and age units.",
+      "source_row": 68
+    },
+    {
+      "id": "R68",
+      "name": "Dynamic route selection",
+      "requirement": "Specialty is provisional, derived from current evidence and stated visit intent; re-evaluate every turn. Preserve session state, not duplicate fields. Existing compatibility and cross-specialty rules, paediatric age gates and obstetric handover remain binding. Never force diagnosis or route unsupported complaint.",
+      "source_row": 69
+    },
+    {
+      "id": "R69",
+      "name": "Priority and eligibility",
+      "requirement": "Safety overrides all. Build eligible set from question IDs, active/compatible modules, scoped missing fields, required/conditional status and relevance; enforce privacy/consent and age gates. Prioritize P0 and critical clarification, then identity/authority as needed, required complaint and specialty fields, history and optional details. Use original order as tie-break only. Do not skip required applicable safety.",
+      "source_row": 70
+    },
+    {
+      "id": "R70",
+      "name": "Controlled conversational rendering",
+      "requirement": "Ask one short relevant question at a time after open narrative. Adapt patient name/pronouns and language only without changing clinical meaning. Safety, consent and escalation messages use validated locked templates (including role-specific variants). No invented IDs, clinical paraphrases, treatment, diagnosis or test instructions.",
+      "source_row": 71
+    },
+    {
+      "id": "R71",
+      "name": "Sufficiency and stop",
+      "requirement": "Stop routine questioning only when applicable mandatory fields are answered or noncritical unknown/declined documented, applicable P0 resolved, consent/authority valid and no urgent action. Offer concise confirmation. If critical uncertainty remains, hand over incomplete; time target cannot bypass safety. Optional context never blocks summary.",
+      "source_row": 72
+    },
+    {
+      "id": "R72",
+      "name": "Returning patient",
+      "requirement": "Authenticate account and verify patient-specific permission before retrieving history. Optional voice recognition only personalizes greeting; never grants access. Explicit patient and encounter selection, recheck changes and safety anew. R94–R102 govern identity and family access.",
+      "source_row": 73
+    },
+    {
+      "id": "R73",
+      "name": "Audit and validation",
+      "requirement": "Persist session state with turn/evidence IDs, asked question IDs, scope, source, corrections, route rationale, safety action, permission and summary verification. Independent deterministic validation controls routing eligibility and safety; LLM proposals alone cannot trigger unvalidated output. Unknown predicate/model failure -> conservative clinician handover.",
+      "source_row": 74
+    },
+    {
+      "id": "R74",
+      "name": "Release gate and metrics",
+      "requirement": "Measure question count, duplicate rate, evidence coverage, correct patient attribution, time to escalation, summary accuracy and duration on same fictional scenarios. No performance or clinical claims until evaluated. Backend integration, clinician and bilingual approval remain pending.",
+      "source_row": 75
+    },
+    {
+      "id": "R75",
+      "name": "Gastroenterology routing",
+      "requirement": "GI_* modules are adult Gastroenterology. Activate GI_CORE plus applicable current symptom branches; compatible modules may run together. Acute uncomplicated digestive symptoms can be managed as clinician-directed GP intake using GI history only if compatible and approved; provisional specialty not diagnosis. Children use PED_GI and PED_SAFETY, not adult GI. Pregnancy/possible pregnancy with pain or bleeding follows R46–R48; unrelated/uncertain causes clinician handover.",
+      "source_row": 76
+    },
+    {
+      "id": "R76",
+      "name": "Digestive safety overrides",
+      "requirement": "Emergency: sudden severe abdominal pain, current chest pressure/pain or breathlessness, vomiting blood/coffee-ground material, green vomit, black tarry stool, continuous/heavy rectal bleeding, collapse/faintness with pain or bleeding, inability to pass both stool and gas, inability to swallow saliva or new confusion. Urgent immediate in-person assessment: new jaundice, bloody diarrhoea, inability to retain fluids, markedly reduced urine, fever with abdominal pain or jaundice, vomiting with distension/constipation. Severe/unstable signs override to emergency. Uncertain bleeding severity or critical safety uncertainty clinician handover. Do not label chest pain as acidity.",
+      "source_row": 77
+    },
+    {
+      "id": "R77",
+      "name": "Digestive persistent symptoms",
+      "requirement": "Reported unexplained weight loss, progressive swallowing difficulty, persistent blood in stool, recurrent unexplained symptoms or early satiety require clinician assessment; not a cancer or IBS diagnosis. New reported rectal blood activates GI_BLEED safety assessment even if presumed piles. Pregnancy relevance assessed with consent; do not infer reproductive anatomy. No rectal examination, abdominal pressure test, food challenge or swallow test.",
+      "source_row": 78
+    },
+    {
+      "id": "R78",
+      "name": "Shared evidence and predicates",
+      "requirement": "GI_CORE, GI_VOMIT, GI_DIARRHOEA, GI_CONSTIP, GI_BLEED, GI_LIVER, GI_CHRONIC, GI_SWALLOW use case fields for current episode; GI_PAIN and GI_REFLUX bind symptom_for_module to matching symptom. Reuse common HPI, medication, allergies, relevant fever/vitals, and ENT swallowing equivalent fields when same episode. Resolve aliases such as unexplained_weight_loss/persistent_weight_loss/swallow_weight_loss and reduced_urine without merging different episodes; skip only clinically equivalent confirmed evidence. pregnancy_relevant must be grounded and sensitive consent enforced. Unknown safety cannot be skipped.",
+      "source_row": 79
+    },
+    {
+      "id": "R79",
+      "name": "Digestive treatment and investigations",
+      "requirement": "Collect reported clinician diagnoses, prior endoscopy/colonoscopy, imaging, liver/stool/blood tests and medication history (including antibiotics, painkillers and anticoagulants) with date/unit/source when available. No interpretation, test ordering, prescribing, dietary treatment plans, stopping blood thinners or self-care protocols. Refer to clinician.",
+      "source_row": 80
+    },
+    {
+      "id": "R80",
+      "name": "Digestive summary and release",
+      "requirement": "English brief includes current episode, abdominal site/onset/severity, meal and stool relation, frequency, bleeding, hydration, reflux/swallowing, reported liver signs, relevant prior conditions/meds and tests; explicit unknowns and escalation. EN/HI/Hinglish canonical wording and rules require clinical/bilingual review. Apply information-first R65–R74; fictional adult demo only.",
+      "source_row": 81
+    },
+    {
+      "id": "R81",
+      "name": "Dermatology routing",
+      "requirement": "DERM_* adult dermatology modules. Activate DERM_CORE for skin/lesion symptoms and DERM_SAFETY as relevant to reported acute skin symptoms; activate compatible complaint branches. Hair/scalp/nail alone can use common intake and relevant branches without irrelevant full skin survey. Children route PED_SKIN or paediatric clinician; pregnancy/postpartum follows R46 and clinician handover. Associated fever or joint symptoms may be captured as shared history; unrelated complaints clinician review.",
+      "source_row": 82
+    },
+    {
+      "id": "R82",
+      "name": "Dermatology urgent overrides",
+      "requirement": "Emergency: sudden lip/tongue/throat swelling, breathing/swallowing difficulty or faintness with rash, painful widespread blistering/peeling or new rash with mucosal sores, nonfading purple/red rash with illness, severe instability/confusion or major bleeding. Urgent immediate assessment: rapidly spreading painful warm/swollen skin, fever with concerning skin symptoms, painful infected eczema, painful rash around eye, new vision symptoms (sudden vision loss emergency). New medicine with concerning rash: evaluate severe warning signs immediately; clinician review even if no severe signs. Do not wait for photo or questionnaire.",
+      "source_row": 83
+    },
+    {
+      "id": "R83",
+      "name": "Skin and lesion review",
+      "requirement": "Changing mole, unexplained new/changing dark nail mark, recurrent bleeding or nonhealing lesion, persistent widespread itch or reported hair/scalp/nail concerns warrant appropriate clinician review. Never label cancer, fungal infection, acne, psoriasis, eczema or other condition unless recording a reported clinician diagnosis. No visual diagnostic inference or reassurance based on colour or absent redness; skin signs differ across skin tones.",
+      "source_row": 84
+    },
+    {
+      "id": "R84",
+      "name": "Evidence scope and question selection",
+      "requirement": "DERM_CORE, DERM_ACNE, DERM_DRY, DERM_ALLERGY, DERM_INFECTION, DERM_PIGMENT, DERM_LESION, DERM_NAIL use symptom_for_module to bind the relevant lesion/site/episode; DERM_SAFETY, DERM_HAIR, DERM_SCALP are case-level current concerns. Reuse common HPI, allergies, medication and prior reports; aliases only if same subject and symptom. Validate menstruation_relevant and pregnancy_relevant before asking sensitive questions. Use R65–R74; no duplicate safety denial across distinct episodes.",
+      "source_row": 85
+    },
+    {
+      "id": "R85",
+      "name": "No image diagnosis or unsafe tests",
+      "requirement": "Voice/text intake asks for already observed symptoms only. Do not ask patient to press rash, scrape skin, squeeze lesions, pull hair, expose intimate areas or upload photos for this prototype. If future photo attachment added, separate informed consent, access controls, clinician review and evaluation required; never delay urgent action for a photo. No prescriptions, skincare regimens, treatment or diagnostic tests ordered.",
+      "source_row": 86
+    },
+    {
+      "id": "R86",
+      "name": "Dermatology summary and release",
+      "requirement": "English brief includes patient-described site, onset, pattern, evolution, itch/pain, triggers, contacts, product/medicine exposures, previous treatment and reported diagnosis, hair/scalp/nail findings as relevant, safety actions and explicit unknowns. Preserve verbatim colour/appearance descriptions and speaker source. All EN/HI/Hinglish drafts and safety rules pending clinical/bilingual validation; fictional adult demo only.",
+      "source_row": 87
+    },
+    {
+      "id": "R87",
+      "name": "Cardiology routing",
+      "requirement": "CARD_* adult cardiology branches. Activate CARD_CORE plus relevant symptom or follow-up modules, with CARD_SAFETY for acute complaints and every-turn global safety for all visits. Chest pain described as acidity, anxiety, shoulder pain or indigestion must not bypass safety. Breathlessness, dizziness and swelling are nonspecific: use provisional route or clinician handover, not diagnosis. Children use paediatric clinician pathway; pregnancy/postpartum follows R46–R48.",
+      "source_row": 88
+    },
+    {
+      "id": "R88",
+      "name": "Cardiac emergency overrides",
+      "requirement": "Emergency: current chest pain/pressure/tightness, severe breathlessness, collapse/unresponsiveness or incomplete recovery, stroke signs, sudden severe chest/back pain, persistent palpitations or palpitations with chest pain/breathlessness/faintness, fainting during exercise/lying down or with chest symptoms, coughing blood with breathlessness, unilateral leg swelling with chest pain/breathlessness. Stop routine intake and advise emergency help (112 in India); never wait for BP, pulse, ECG, identity or consent. Do not advise self-driving. Normal reported readings do not override warning signs.",
+      "source_row": 89
+    },
+    {
+      "id": "R89",
+      "name": "Recent and changing symptoms",
+      "requirement": "New/recent chest discomfort even if resolved requires urgent clinician assessment, especially episodes within 12–72h or associated sweating, nausea, radiation, breathlessness or faintness; current or recurring concerning symptoms emergency. For draft conservative routing review_recent_chest_episode: current or recurrence with warning signs -> emergency; recent concerning resolved episode -> immediate review; timing uncertain -> urgent clinician handover. No risk score or rule-out. New breathlessness, unexplained fainting even after recovery, new unilateral painful swelling, significant worsening or device shock -> urgent clinician assessment; severe or unstable signs/repeated shocks -> emergency.",
+      "source_row": 90
+    },
+    {
+      "id": "R90",
+      "name": "Blood pressure safety and units",
+      "requirement": "Parse explicit systolic and diastolic reported numbers (mmHg), measurement time/source and context; never infer missing number/unit or diagnose hypertension. Nonpregnant adults with reported systolic >180 OR diastolic >120 mmHg plus concerning symptoms -> emergency; without symptoms -> urgent clinician contact/assessment, not automatic emergency solely from reading. Conservative clinician review at borderline/uncertain high values; do not delay urgent action for repeat measurements. Pregnancy/postpartum uses obstetric safety, not this threshold. Low reading with faintness or persistent symptoms -> immediate clinician review; collapse or severe symptoms emergency. No dose changes or remote measurement instructions.",
+      "source_row": 91
+    },
+    {
+      "id": "R91",
+      "name": "Scope and deduplication",
+      "requirement": "CARD_CHEST/PALP/BREATH/SYNCOPE bind symptom_for_module to current episode; CARD_CORE/SAFETY/SWELL/BP/FOLLOWUP use case fields. Reuse equivalent confirmed common history, medication, vitals and safety fields only for same subject/episode/time and same meaning. E.g. bp_history vs prior BP, chest_pressure and breathing_difficulty not duplicate if clinical wording differs. Validate relevance flags bp_reading_reported, low_bp_reported, defibrillator_reported. Evaluate action tokens review_recent_chest_episode, evaluate_bp_reading, review_faint_recovery and review_if_present by explicit evidence; unknown critical data -> handover. Apply R65–R74.",
+      "source_row": 92
+    },
+    {
+      "id": "R92",
+      "name": "Cardiac report and medication boundaries",
+      "requirement": "Collect reported clinician diagnoses, procedures (stent, bypass, valve, device), current medication name/dose/time, missed doses, adverse effects, measurements and reported ECG/echo/monitor/angiography findings. Preserve provenance and date; no report interpretation, risk score, exercise test, medication advice, dose adjustment, stopping anticoagulants or prescribing. Never ask patient to provoke symptoms or exercise to answer.",
+      "source_row": 93
+    },
+    {
+      "id": "R93",
+      "name": "Cardiology summary and release",
+      "requirement": "English doctor brief includes symptom chronology and character, exertion/rest pattern, radiation, associated symptoms, activity limitation, swelling, known heart conditions, procedures/devices, reported BP/pulse and prior reports, medicine changes, safety action and unknowns. Use EN/HI/Hinglish canonical question texts and clinician-validated handover templates. All eight specialty banks remain drafts for fictional demonstration; clinical/bilingual review and runtime validation before real use.",
+      "source_row": 94
+    },
+    {
+      "id": "R94",
+      "name": "Returning identity layer",
+      "requirement": "Voice recognition is optional non-security personalization; only after authenticated account and adult opt-in, never voice-only authentication. Separate account identity, speaker identity, patient identity and encounter. See Identity & family tab.",
+      "source_row": 95
+    },
+    {
+      "id": "R95",
+      "name": "Explicit enrollment and withdrawal",
+      "requirement": "Separate informed adult consent for voice enrollment; no passive enrollment from health audio, no minors/third parties. Store protected template reference separately, minimize raw audio retention; disable matching and remove template on withdrawal under approved retention policy. Normal intake works without voice.",
+      "source_row": 96
+    },
+    {
+      "id": "R96",
+      "name": "Speaker matching fallback",
+      "requirement": "Restrict optional matching to verified account's enrolled template. Treat score as uncertain; no arbitrary confidence threshold or global search. If ambiguous, noisy, different speaker, replay risk or failure, neutral greeting and manual confirmation or secure sign-in; never reveal candidate profiles.",
+      "source_row": 97
+    },
+    {
+      "id": "R97",
+      "name": "Authorized family profiles",
+      "requirement": "Relationships do not confer access. Each patient has distinct ID/history; per-patient scope, consent/authority and revocation checked server-side on every read/write/share. Child access follows R54–R64. No names or relationships disclosed to unverified/unauthorized speakers. Verified permitted labels only.",
+      "source_row": 98
+    },
+    {
+      "id": "R98",
+      "name": "Patient then encounter selection",
+      "requirement": "Returning greeting may use confirmed account display name. Offer only actual authorized patient profiles (self, spouse, parent or other) in appropriate private context; explicit subject confirmation required. Then new concern vs follow-up; retrieve only relevant authorized selected patient history. Never auto-select based on voice or last visit.",
+      "source_row": 99
+    },
+    {
+      "id": "R99",
+      "name": "Longitudinal context",
+      "requirement": "Separate account and patient histories. Link new encounter to selected prior encounter when follow-up; recheck identity, permissions, current symptoms and safety, medications and relevant changes. No stale safety negatives, fabricated history or treatment recommendation.",
+      "source_row": 100
+    },
+    {
+      "id": "R100",
+      "name": "Switching speaker or patient",
+      "requirement": "Pause routine association on ambiguous speaker/subject; verify/clarify and preserve provenance. Patient switch starts/resumes distinct encounter; never transfer medical facts from another family member. Urgent signals override authentication/consent/profile completion.",
+      "source_row": 101
+    },
+    {
+      "id": "R101",
+      "name": "Biometric and health privacy",
+      "requirement": "No real patient data or voice templates in spreadsheet or demo; isolate protected template storage; encrypt, minimize retention, restrict access, audit operations, allow opt-out/deletion and separately revoke patient grants. Do not place biometric data in LLM prompts/doctor brief. Obtain privacy/security/legal review before real use.",
+      "source_row": 102
+    },
+    {
+      "id": "R102",
+      "name": "Identity release gate",
+      "requirement": "Demo uses explicitly labelled simulated speaker-match event with authenticated fictional account; actual recognition requires enrolled model, calibration and tests across languages/devices/noise, false matches, replay/synthetic attacks and access controls. No biometric authentication, no claim of tested recognition accuracy. T250–T265 not run.",
+      "source_row": 103
+    },
+    {
+      "id": "R103",
+      "name": "Optional authorised documents",
+      "requirement": "After patient selection and document-specific permission, offer optional upload at any point during new or follow-up intake. Verify subject and encounter; select prior attachments only via authorised access. No upload prerequisite. Initial formats PDF/JPEG/PNG; proposed 10 MiB per file. Safety and consent gates override.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    },
+    {
+      "id": "R104",
+      "name": "Document safety and evidence boundary",
+      "requirement": "Quarantine actual bytes; enforce signature/MIME and size, isolated parsing and clean scan, encrypted scoped storage and retention. No raw file contents in prompts. Reference implementation accepts fictional metadata only. OCR not implemented: do not convert document text into spoken evidence; future parser requires exact document/page/region provenance and validation. No interpretation, diagnosis or medication inference. Reported warning signs trigger independent safety checks.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    },
+    {
+      "id": "R105",
+      "name": "Single shared summary",
+      "requirement": "After trusted sufficiency, semantic and audience validation, render one canonical English intake payload for authorised patient or appropriate caregiver and clinician, with selected clean attachments and explicit unknowns. Approved preferred-language readback may be provided without changing facts; no second generated summary. Exclude internal audit, biometric data and clinician assessment/private notes. Confidential adolescent and partner workflows remain clinician-managed.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    },
+    {
+      "id": "R106",
+      "name": "Review and corrections",
+      "requirement": "Offer patient review and voice/text correction or attachment add/remove. Preserve revisions and reevaluate safety. Any source or attachment revision invalidates draft confirmation. Rebuild and reconfirm exact summary version/hash. A correction request alone is not a validated medical correction.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    },
+    {
+      "id": "R107",
+      "name": "Confirmation and delivery",
+      "requirement": "Explicit confirmation of exact current summary plus separate sharing choice, current patient-specific share permission and authorised clinician destination required for routine share. Same canonical payload for both audiences. Refusal or stale version blocks sharing; no automatic confirmation. Prepared payload is not delivery; only actual receipt supports sent status.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    },
+    {
+      "id": "R108",
+      "name": "Longitudinal attachment and summary access",
+      "requirement": "Maintain patient-bound encounter links, attachment references and shared summary version/confirmation/delivery history. Check current permission on every read/write/share; direct patient access to caregiver-created records needs separately authorised read path. Historical document/summary data remain historical until confirmed. No cross-patient history.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    },
+    {
+      "id": "R109",
+      "name": "Safety and implementation gate",
+      "requirement": "Emergency and urgent guidance precede all upload, review, identity and confirmation tasks. Never delay guidance for a document or summary. For current fictional reference only trusted server flags may approve semantics, sufficiency, scan and audience; never expose flags to client/model. Real storage, scanning, OCR, durable state, clinical/bilingual review, confidentiality, UI and actual delivery remain release gates.",
+      "source_row": null,
+      "origin": "Phase 4.2 extension consolidated in V2.2"
+    }
+  ],
+  "release_version": "2.2",
+  "base_rule_count": 102
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SunoRx V2.1 Phase 4 evidence_schema",
+  "type": "object",
+  "properties": {
+    "evidence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "encounter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "turn_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "field": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": [
+        "case",
+        "symptom",
+        "medicine"
+      ]
+    },
+    "scope_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "speaker_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {},
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "time": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "polarity": {
+      "enum": [
+        "positive",
+        "negative",
+        "uncertain",
+        "not_applicable"
+      ]
+    },
+    "temporality": {
+      "enum": [
+        "current",
+        "historical",
+        "hypothetical",
+        "uncertain",
+        "not_applicable"
+      ]
+    },
+    "certainty": {
+      "enum": [
+        "explicit",
+        "uncertain"
+      ]
+    },
+    "status": {
+      "enum": [
+        "reported",
+        "unclear",
+        "declined",
+        "correction_proposed"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_status": {
+      "enum": [
+        "validated",
+        "needs_clarification",
+        "declined"
+      ]
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "evidence_id",
+    "encounter_id",
+    "turn_id",
+    "question_id",
+    "field",
+    "scope",
+    "scope_id",
+    "subject_id",
+    "speaker_id",
+    "quote",
+    "value",
+    "unit",
+    "time",
+    "polarity",
+    "temporality",
+    "certainty",
+    "status",
+    "timestamp",
+    "review_status",
+    "supersedes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sunorx:v2.2:shared-summary-envelope",
+  "title": "Application-owned shared summary envelope",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "type": "object",
+          "properties": {
+            "patient_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "encounter_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "summary_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attachment_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "enum": [
+                      "case_id",
+                      "patient_profile",
+                      "raw_complaint",
+                      "route",
+                      "symptoms",
+                      "answers",
+                      "current_complaint_medicines",
+                      "medical_history",
+                      "vitals_reports",
+                      "safety_flags",
+                      "missing_fields",
+                      "corrections",
+                      "verification",
+                      "musculoskeletal_details",
+                      "ent_details",
+                      "gynaecology_details",
+                      "fertility_ivf_details",
+                      "child_caregiver",
+                      "paediatric_details",
+                      "respondent_and_permission",
+                      "intake_status",
+                      "gastroenterology_details",
+                      "dermatology_details",
+                      "cardiology_details",
+                      "longitudinal_context"
+                    ]
+                  },
+                  "text_en": {
+                    "type": "string"
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "status": {
+                    "enum": [
+                      "reported",
+                      "unknown",
+                      "unclear",
+                      "declined",
+                      "conflicting",
+                      "app_verified_status"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "text_en",
+                  "evidence_ids",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "attachments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "attachment_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reported_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "source": {
+                    "const": "patient_uploaded_unverified"
+                  }
+                },
+                "required": [
+                  "attachment_id",
+                  "category",
+                  "reported_date",
+                  "sha256",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "clinical_assessment": {
+              "type": "null"
+            },
+            "notice": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "patient_id",
+            "encounter_id",
+            "summary_version",
+            "source_revision",
+            "attachment_revision",
+            "items",
+            "attachments",
+            "clinical_assessment",
+            "notice"
+          ],
+          "additionalProperties": false
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "state": {
+          "const": "awaiting_confirmation"
+        }
+      },
+      "required": [
+        "payload",
+        "sha256",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "payload": {
+          "type": "object",
+          "properties": {
+            "patient_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "encounter_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "summary_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "attachment_revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "enum": [
+                      "case_id",
+                      "patient_profile",
+                      "raw_complaint",
+                      "route",
+                      "symptoms",
+                      "answers",
+                      "current_complaint_medicines",
+                      "medical_history",
+                      "vitals_reports",
+                      "safety_flags",
+                      "missing_fields",
+                      "corrections",
+                      "verification",
+                      "musculoskeletal_details",
+                      "ent_details",
+                      "gynaecology_details",
+                      "fertility_ivf_details",
+                      "child_caregiver",
+                      "paediatric_details",
+                      "respondent_and_permission",
+                      "intake_status",
+                      "gastroenterology_details",
+                      "dermatology_details",
+                      "cardiology_details",
+                      "longitudinal_context"
+                    ]
+                  },
+                  "text_en": {
+                    "type": "string"
+                  },
+                  "evidence_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "status": {
+                    "enum": [
+                      "reported",
+                      "unknown",
+                      "unclear",
+                      "declined",
+                      "conflicting",
+                      "app_verified_status"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "text_en",
+                  "evidence_ids",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "attachments": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "attachment_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reported_date": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "source": {
+                    "const": "patient_uploaded_unverified"
+                  }
+                },
+                "required": [
+                  "attachment_id",
+                  "category",
+                  "reported_date",
+                  "sha256",
+                  "source"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "clinical_assessment": {
+              "type": "null"
+            },
+            "notice": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "patient_id",
+            "encounter_id",
+            "summary_version",
+            "source_revision",
+            "attachment_revision",
+            "items",
+            "attachments",
+            "clinical_assessment",
+            "notice"
+          ],
+          "additionalProperties": false
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "delivery_status": {
+          "const": "not_sent"
+        }
+      },
+      "required": [
+        "payload",
+        "sha256",
+        "delivery_status"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

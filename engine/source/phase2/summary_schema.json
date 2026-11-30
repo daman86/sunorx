@@ -1,0 +1,197 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 28,
+  "fields": [
+    {
+      "field": "case_id",
+      "description": "Unique fictional case identifier",
+      "source_row": 2
+    },
+    {
+      "field": "patient_profile",
+      "description": "Patient name, sex, age with explicit unit, visit type, respondent role and optional relevant demographics; child and caregiver identities are separate; known or unknown.",
+      "source_row": 3
+    },
+    {
+      "field": "raw_complaint",
+      "description": "Verbatim presenting complaint",
+      "source_row": 4
+    },
+    {
+      "field": "route",
+      "description": "Provisional GP / Orthopaedics / ENT / Gynaecology (IVF) / Paediatrics / Gastroenterology / Dermatology / Cardiology, active modules, or clinician handover; not diagnosis.",
+      "source_row": 5
+    },
+    {
+      "field": "symptoms",
+      "description": "Array of symptom instances, onset, severity, progression, pattern, site, triggers, associated findings",
+      "source_row": 6
+    },
+    {
+      "field": "answers",
+      "description": "Field scope, value, verbatim evidence, confirmation and question IDs",
+      "source_row": 7
+    },
+    {
+      "field": "current_complaint_medicines",
+      "description": "Each medicine instance: name, dose, frequency, last use, effect, prescribed status, adverse effects",
+      "source_row": 8
+    },
+    {
+      "field": "medical_history",
+      "description": "Conditions, regular medications, allergies/reactions, surgeries, hospitalization, relevant family and lifestyle history",
+      "source_row": 9
+    },
+    {
+      "field": "vitals_reports",
+      "description": "Value, units, time, source, reported investigation results and report availability",
+      "source_row": 10
+    },
+    {
+      "field": "safety_flags",
+      "description": "Reported warning signs, unresolved safety uncertainty, escalation and actual handover status",
+      "source_row": 11
+    },
+    {
+      "field": "missing_fields",
+      "description": "Unanswered, unclear or declined relevant fields",
+      "source_row": 12
+    },
+    {
+      "field": "corrections",
+      "description": "Append-only history of changes",
+      "source_row": 13
+    },
+    {
+      "field": "verification",
+      "description": "Patient confirmed / pending / declined",
+      "source_row": 14
+    },
+    {
+      "field": "clinical_assessment",
+      "description": "Doctor only; blank until completed",
+      "source_row": 15
+    },
+    {
+      "field": "musculoskeletal_details",
+      "description": "Per affected symptom instance: side, region, injury mechanism, pain quality, functional limitation, swelling, stiffness, neurovascular symptoms, prior care and imaging; explicit unknowns.",
+      "source_row": 16
+    },
+    {
+      "field": "ent_details",
+      "description": "Ear side, hearing onset/change, discharge, tinnitus characteristics, dizziness type/duration, nasal and sinus symptoms, bleeding, voice/swallowing findings, associated warning signs, relevant exposures and prior care; explicitly unknown when not reported.",
+      "source_row": 17
+    },
+    {
+      "field": "gynaecology_details",
+      "description": "Relevant consented cycle/bleeding, reproductive history, pelvic, vaginal, urinary, hormonal, menopause and contraception details. Pregnancy status and warning signs; obstetric handover only.",
+      "source_row": 18
+    },
+    {
+      "field": "fertility_ivf_details",
+      "description": "Goal, attempts, consented patient and separate partner history, reported investigations, prior cycle history, current cycle stage and clinic instructions, medicines, retrieval/transfer dates, reported outcomes and warning signs; unknowns explicit.",
+      "source_row": 19
+    },
+    {
+      "field": "child_caregiver",
+      "description": "Child identity, exact age value/unit, caregiver name/relationship/authority, permission, child participation/presence, private handover request, preferred language and per-answer speaker source. No caregiver data copied into child health fields.",
+      "source_row": 20
+    },
+    {
+      "field": "paediatric_details",
+      "description": "Child-specific symptom history, feeding/hydration, urine/wet nappies, activity and sleep, birth/neonatal history, measured weight/height, development and vaccination records as relevant; medication strength and actual dose as reported; warning signs, uncertainties and clinician handover.",
+      "source_row": 21
+    },
+    {
+      "field": "respondent_and_permission",
+      "description": "Patient and speaker IDs, relationship/authority, permission scope and status; child/caregiver or partner records separate.",
+      "source_row": 22
+    },
+    {
+      "field": "conversation_audit",
+      "description": "Turn IDs, exact evidence quotes, subject/scope attribution, asked question IDs, route history, correction history, safety action, sufficiency and delivery status; no data sharing without permission.",
+      "source_row": 23
+    },
+    {
+      "field": "intake_status",
+      "description": "Routine summary, incomplete handover, prompt review, immediate review, emergency or stopped; no clinical clearance.",
+      "source_row": 24
+    },
+    {
+      "field": "gastroenterology_details",
+      "description": "Current episode: pain location, onset, progression, severity, meals/stool relation, reflux, nausea/vomiting, bowel pattern and frequency, bleeding, hydration, swallowing, liver-related signs, patient-reported conditions, medications, procedures and reports; safety flags and explicit unknowns.",
+      "source_row": 25
+    },
+    {
+      "field": "dermatology_details",
+      "description": "Patient-described skin/lesion sites, onset and evolution, appearance, itch/pain, triggers, contacts, product and medicine exposure, previous reported diagnosis/treatment and reports, hair/scalp/nail symptoms as relevant; warning signs, uncertainty and handover.",
+      "source_row": 26
+    },
+    {
+      "field": "cardiology_details",
+      "description": "Current episode(s): chest symptom character/site/radiation, timing and exertion/rest, palpitations, breathlessness, fainting, swelling and activity changes; reported BP/pulse, prior cardiac conditions/procedures/devices, medication changes and reports with provenance; warning signs and handover, unknowns explicit.",
+      "source_row": 27
+    },
+    {
+      "field": "longitudinal_context",
+      "description": "Authorized patient_id, encounter_id, previous_encounter_id (if selected follow-up), source dates and confirmed changes; no other patient's data.",
+      "source_row": 28
+    },
+    {
+      "field": "identity_access_audit",
+      "description": "Account and respondent references, authorization scope/status and consent provenance; no voiceprint, raw audio or biometric score in doctor brief. Internal access audit kept separate.",
+      "source_row": 29
+    }
+  ],
+  "release_version": "2.2",
+  "model_field_count": 28,
+  "app_owned_fields": [
+    {
+      "field": "attachments",
+      "description": "Selected clean, patient/encounter-bound reference metadata: attachment_id, category, reported_date, sha256, source. No raw blob reference in shared payload."
+    },
+    {
+      "field": "summary_version",
+      "description": "Unique preview version generated by app."
+    },
+    {
+      "field": "source_revision",
+      "description": "Current session revision captured by preview."
+    },
+    {
+      "field": "attachment_revision",
+      "description": "Current attachment-set revision captured by preview."
+    },
+    {
+      "field": "sha256",
+      "description": "Canonical payload digest, verified on confirm and prepare."
+    },
+    {
+      "field": "review_state",
+      "description": "awaiting_confirmation / correction_requested / confirmed. Explicit user confirmation binds exact version and hash."
+    },
+    {
+      "field": "confirmed_at",
+      "description": "Server-recorded time after explicit confirmation."
+    },
+    {
+      "field": "delivery_status",
+      "description": "not_sent for prepared payload in reference; sent only after actual authorized receipt."
+    },
+    {
+      "field": "share_authorization",
+      "description": "Separate explicit share choice, live patient grant and authorized recipient; trusted app state."
+    }
+  ],
+  "shared_payload_contract": "../../shared_summary_schema.json",
+  "excluded_shared_item_fields": [
+    "conversation_audit",
+    "identity_access_audit",
+    "clinical_assessment"
+  ],
+  "application_metadata_not_model_items": true
+}

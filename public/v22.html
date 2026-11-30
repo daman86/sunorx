@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SunoRx V2.2 — controlled engine demo</title>
+<meta name="theme-color" content="#0b6e66">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Mukta:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="v22.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">सु</div>
+      <div>
+        <h1>SunoRx <span class="ver">V2.2</span></h1>
+        <p>Engine demo · safety-first intake · fictional patients only</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        <button type="button" data-lang="hinglish" aria-pressed="false">Hinglish</button>
+      </div>
+      <button type="button" class="ghost" id="soundBtn" aria-pressed="true">Sound on</button>
+      <button type="button" class="ghost" id="resetBtn">Reset demo</button>
+      <a class="ghost" href="/">Classic demo</a>
+    </div>
+  </header>
+
+  <div class="demo-label" role="note">
+    <strong>Fictional demo</strong> · voice input/output live if your browser allows it · clinical review and extraction are authored fixtures (simulated) · no real care, no calls, no dispatch
+  </div>
+  <div class="engine-bar" id="engineBar" aria-live="polite">Connecting to the engine…</div>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button class="tab" role="tab" data-tab="patient" aria-selected="true">Patient <small>phone</small></button>
+    <button class="tab" role="tab" data-tab="doctor" aria-selected="false">Doctor <small>clinic</small> <span class="badge" id="docBadge" hidden>1</span></button>
+  </nav>
+
+  <section id="tab-patient" class="v22-grid">
+    <div class="card" id="consult">
+      <div class="card-head"><h2>Scripted consultation</h2><span class="pill sim">fixture</span></div>
+      <div id="consultBody"></div>
+    </div>
+
+    <div class="side">
+      <div class="card" id="probeCard">
+        <div class="card-head"><h2>Live safety check</h2><span class="pill live">live</span></div>
+        <p class="hint">Say or type anything. The engine screens it for warning signs on its own, with no reviewer. It never says “you are fine”: warning signs get emergency guidance, everything else goes to a clinician.</p>
+        <div class="row">
+          <button type="button" class="mic" id="probeMic" aria-label="Speak to the safety check">🎙</button>
+          <form id="probeForm" class="grow row">
+            <input id="probeText" class="grow" maxlength="500" placeholder="e.g. I cannot breathe now / साँस नहीं आ रही" autocomplete="off">
+            <button class="cta" type="submit">Check</button>
+          </form>
+        </div>
+        <div class="heard" id="probeHeard" hidden></div>
+        <div id="probeResult"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>What is live, what is simulated</h2></div>
+        <table class="live-table">
+          <tr><td>Speech to text, read-aloud</td><td><span class="pill live">live</span> your browser</td></tr>
+          <tr><td>Warning-sign screen (V2.2 engine)</td><td><span class="pill live">live</span> on every input</td></tr>
+          <tr><td>Question choice, routing, summary checks</td><td><span class="pill live">live</span> V2.2 engine</td></tr>
+          <tr><td>Turning answers into facts</td><td><span class="pill sim">fixture</span> authored, not AI</td></tr>
+          <tr><td>Clinical / summary reviewer</td><td><span class="pill sim">fixture</span> authored approval</td></tr>
+          <tr><td>Greeting by voice</td><td><span class="pill sim">simulated</span> not recognition</td></tr>
+          <tr><td>Reports</td><td><span class="pill sim">fixture</span> metadata only, no upload</td></tr>
+          <tr><td>Sharing with doctor</td><td><span class="pill sim">local</span> this computer only</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-doctor" hidden>
+    <div class="card">
+      <div class="card-head"><h2>Doctor view</h2><span class="pill sim">local demo</span></div>
+      <div id="doctorBody"><p class="hint">Nothing shared yet. The patient must review, confirm and then choose to share.</p></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script src="voice.js"></script>
+<script src="v22.js"></script>
+</body>
+</html>

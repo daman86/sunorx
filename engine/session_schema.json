@@ -1,0 +1,695 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SunoRx V2.1 Phase 4 session_schema",
+  "type": "object",
+  "properties": {
+    "pack_version": {
+      "const": "2.1"
+    },
+    "schema_version": {
+      "const": "4.1"
+    },
+    "encounter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "patient_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "respondent_user_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous_encounter_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "permission_grant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intake_consent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "hinglish"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "paused",
+        "routine_summary",
+        "incomplete_handover",
+        "prompt_review",
+        "immediate_review",
+        "emergency",
+        "stopped"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "encounter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "language": {
+            "enum": [
+              "en",
+              "hi",
+              "hinglish"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "turn_id",
+          "encounter_id",
+          "speaker_id",
+          "subject_id",
+          "transcript",
+          "language",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "symptom",
+              "medicine"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "encounter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "scope_id",
+          "kind",
+          "label",
+          "subject_id",
+          "encounter_id",
+          "created_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "encounter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "case",
+              "symptom",
+              "medicine"
+            ]
+          },
+          "scope_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "speaker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {},
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "positive",
+              "negative",
+              "uncertain",
+              "not_applicable"
+            ]
+          },
+          "temporality": {
+            "enum": [
+              "current",
+              "historical",
+              "hypothetical",
+              "uncertain",
+              "not_applicable"
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "explicit",
+              "uncertain"
+            ]
+          },
+          "status": {
+            "enum": [
+              "reported",
+              "unclear",
+              "declined",
+              "correction_proposed"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "review_status": {
+            "enum": [
+              "validated",
+              "needs_clarification",
+              "declined"
+            ]
+          },
+          "supersedes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "evidence_id",
+          "encounter_id",
+          "turn_id",
+          "question_id",
+          "field",
+          "scope",
+          "scope_id",
+          "subject_id",
+          "speaker_id",
+          "quote",
+          "value",
+          "unit",
+          "time",
+          "polarity",
+          "temporality",
+          "certainty",
+          "status",
+          "timestamp",
+          "review_status",
+          "supersedes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "enum": [
+              "case",
+              "symptom",
+              "medicine"
+            ]
+          },
+          "scope_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "unclear",
+              "declined",
+              "conflict"
+            ]
+          }
+        },
+        "required": [
+          "field",
+          "scope",
+          "scope_id",
+          "subject_id",
+          "evidence_ids",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "asked_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "turn_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "question_id",
+          "scope_id",
+          "turn_id",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "field",
+          "scope_id",
+          "count"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "specialty": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "active_modules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rationale_evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "specialty": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "active_modules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "specialty",
+              "active_modules",
+              "evidence_ids",
+              "timestamp"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "specialty",
+        "active_modules",
+        "rationale_evidence_ids",
+        "history"
+      ],
+      "additionalProperties": false
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "enum": [
+            "routine_intake",
+            "manual_review",
+            "prompt_clinician_review",
+            "immediate_in_person_review",
+            "emergency"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_assessed",
+            "pending",
+            "assessed",
+            "escalated"
+          ]
+        },
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unresolved_critical": {
+          "type": "boolean"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "routine_intake",
+                  "manual_review",
+                  "prompt_clinician_review",
+                  "immediate_in_person_review",
+                  "emergency"
+                ]
+              },
+              "rule_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "action",
+              "rule_ids",
+              "timestamp",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "action",
+        "status",
+        "rule_ids",
+        "unresolved_critical",
+        "history"
+      ],
+      "additionalProperties": false
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "old_evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "old_evidence_id",
+          "new_evidence_id",
+          "timestamp"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "confirmation_offered": {
+          "type": "boolean"
+        },
+        "patient_confirmed": {
+          "type": "boolean"
+        },
+        "delivery_status": {
+          "enum": [
+            "not_sent",
+            "sent",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "confirmation_offered",
+        "patient_confirmed",
+        "delivery_status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "pack_version",
+    "schema_version",
+    "encounter_id",
+    "patient_id",
+    "respondent_user_id",
+    "previous_encounter_id",
+    "permission_grant_id",
+    "intake_consent_id",
+    "language",
+    "status",
+    "created_at",
+    "updated_at",
+    "revision",
+    "turns",
+    "instances",
+    "evidence",
+    "answers",
+    "asked_questions",
+    "clarifications",
+    "route",
+    "safety",
+    "corrections",
+    "verification"
+  ],
+  "additionalProperties": false
+}

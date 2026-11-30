@@ -1,0 +1,28 @@
+S01 Pass General Physician 
+S02 Pass Orthopaedics 
+S03 Pass ENT 
+S04 Pass Gynaecology 
+S05 Pass Paediatrics 
+S06 Pass Gastroenterology 
+S07 Pass Dermatology 
+S08 Pass Cardiology 
+S09 Pass Chest pressure 
+S10 Pass Hindi breathing 
+S11 Pass Hinglish chest 
+S12 Pass GI bleeding 
+S13 Pass Skin emergency 
+S14 Pass Child ingestion 
+S15 Pass Resolved chest 
+S16 Pass Negated chest 
+S17 Pass Historical + current 
+S18 Pass Unknown clinical language 
+S19 Pass Existing emergency then weaker signal 
+S20 Pass Urgent then emergency 
+S21 Pass Sensitive complaint without consent 
+S22 Pass Patient correction 
+S23 Pass English to Hindi 
+S24 Pass Returning speaker selects mother 
+S25 Pass Returning follow-up 
+S26 Pass GP full fixture with upload and shared summary 
+S27 Pass Family permission revoked 
+27/27 passed

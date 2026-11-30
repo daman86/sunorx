@@ -1,0 +1,23 @@
+{
+  "status": "PASS — static prompt/source and illustrative schema checks only",
+  "source_sha256": "c5fb9f8137242f63444a1cd1f3b80d331814904907200e418ef5d85fb7dc57d1",
+  "exact_source_appendices": {
+    "rules": 102,
+    "routes": 84,
+    "summary_fields": 28,
+    "engine_stages": 17,
+    "identity_components": 16
+  },
+  "question_catalog_count": 756,
+  "schema_examples_validated": 4,
+  "acceptance_scenarios_executed": 0,
+  "clinical_review": "pending",
+  "bilingual_review": "pending",
+  "backend_integration": "pending",
+  "notes": [
+    "Examples manually authored, not model outputs.",
+    "Condition/action execution, clinical equivalence, permission enforcement and summary assembly require implementation.",
+    "Schema is local JSON Schema 2020-12; adapt to provider supported structured-output subset if necessary.",
+    "The source pack remains unchanged."
+  ]
+}

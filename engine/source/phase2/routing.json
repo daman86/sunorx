@@ -1,0 +1,682 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 84,
+  "routes": [
+    {
+      "module": "GP_FEVER",
+      "specialty": "General Physician",
+      "complaint": "Fever",
+      "example_phrases": "fever; feverish; high temperature; chills; बुखार; तेज़ तापमान; कपकपी; bukhar; fever hai; thand lagkar kapkapi",
+      "guard_boundary": "Activate alongside other supported current symptoms",
+      "source_row": 2
+    },
+    {
+      "module": "GP_COUGH",
+      "specialty": "General Physician",
+      "complaint": "Cough",
+      "example_phrases": "cough; dry cough; phlegm; coughing mucus; खाँसी; सूखी खाँसी; बलगम; khansi; khaansi; balgam; dry cough hai",
+      "guard_boundary": "Current affirmative symptom; no diagnosis",
+      "source_row": 3
+    },
+    {
+      "module": "GP_COLD",
+      "specialty": "General Physician",
+      "complaint": "Nasal symptoms",
+      "example_phrases": "cold; runny nose; blocked nose; sneezing; nasal congestion; ज़ुकाम; सर्दी; नाक बहना; नाक बंद; छींक; zukam; sardi; naak band; naak beh rahi hai",
+      "guard_boundary": "Clarify cold vs feeling cold",
+      "source_row": 4
+    },
+    {
+      "module": "GP_THROAT",
+      "specialty": "General Physician",
+      "complaint": "Sore throat",
+      "example_phrases": "throat pain; swollen tonsils; sore throat; painful swallowing; गले में दर्द; गले में सूजन; टॉन्सिल में सूजन; निगलने में दर्द; gale mein dard; tonsils swollen; nigalne mein dard",
+      "guard_boundary": "Safety screen for swallowing/breathing",
+      "source_row": 5
+    },
+    {
+      "module": "GP_HEADACHE",
+      "specialty": "General Physician",
+      "complaint": "Headache",
+      "example_phrases": "headache; head pain; pressure in head; सिरदर्द; सिर में दर्द; सिर में दबाव; sirdard; sar dard; head mein pain",
+      "guard_boundary": "Safety screen for sudden severe onset, neurological changes",
+      "source_row": 6
+    },
+    {
+      "module": "GP_BODYACHE",
+      "specialty": "General Physician",
+      "complaint": "Body ache / fatigue",
+      "example_phrases": "body aches; muscle pain; joint aches; fatigue; बदन दर्द; मांसपेशियों में दर्द; जोड़ों में दर्द; थकान; badan dard; body pain; joints mein dard; thakan",
+      "guard_boundary": "Diffuse body aches/fatigue without focal injury or localized joint complaint; clarify when unclear.",
+      "source_row": 7
+    },
+    {
+      "module": "ORTHO_CORE",
+      "specialty": "Orthopaedics",
+      "complaint": "Shared musculoskeletal intake",
+      "example_phrases": "joint pain; localized muscle pain; चोट; जोड़ का दर्द; jod dard; injury",
+      "guard_boundary": "Activate for each current orthopaedic complaint; not for diffuse flu-like aches alone.",
+      "source_row": 8
+    },
+    {
+      "module": "ORTHO_INJURY",
+      "specialty": "Orthopaedics",
+      "complaint": "Acute injury",
+      "example_phrases": "fall; twist; accident; hit; चोट; गिर गया; मोच; chot; gir gaya; moch",
+      "guard_boundary": "Activate alongside affected body-area branch; serious trauma emergency overrides.",
+      "source_row": 9
+    },
+    {
+      "module": "ORTHO_ANKLE",
+      "specialty": "Orthopaedics",
+      "complaint": "Ankle / foot",
+      "example_phrases": "ankle pain; twisted ankle; heel pain; टखने में दर्द; एड़ी दर्द; takhne mein dard; ankle mud gaya",
+      "guard_boundary": "Current localized symptom; combine with injury if relevant.",
+      "source_row": 10
+    },
+    {
+      "module": "ORTHO_KNEE",
+      "specialty": "Orthopaedics",
+      "complaint": "Knee",
+      "example_phrases": "knee pain; knee swelling; घुटने में दर्द; ghutne mein dard; knee lock",
+      "guard_boundary": "Current localized symptom.",
+      "source_row": 11
+    },
+    {
+      "module": "ORTHO_BACK",
+      "specialty": "Orthopaedics",
+      "complaint": "Back / lower spine",
+      "example_phrases": "back pain; lower back pain; कमर दर्द; पीठ दर्द; kamar dard; peeth dard",
+      "guard_boundary": "Check spinal warning signs; non-musculoskeletal causes require human review.",
+      "source_row": 12
+    },
+    {
+      "module": "ORTHO_NECK",
+      "specialty": "Orthopaedics",
+      "complaint": "Neck / cervical spine",
+      "example_phrases": "neck pain; गर्दन में दर्द; gardan dard; neck stiffness",
+      "guard_boundary": "Clarify fever with stiff neck and headache; emergency override.",
+      "source_row": 13
+    },
+    {
+      "module": "ORTHO_SHOULDER",
+      "specialty": "Orthopaedics",
+      "complaint": "Shoulder / upper arm",
+      "example_phrases": "shoulder pain; कंधे में दर्द; kandhe mein dard; shoulder injury",
+      "guard_boundary": "Chest pressure or breathlessness overrides.",
+      "source_row": 14
+    },
+    {
+      "module": "ORTHO_HAND",
+      "specialty": "Orthopaedics",
+      "complaint": "Wrist / hand / elbow",
+      "example_phrases": "wrist pain; elbow pain; कलाई दर्द; कोहनी दर्द; kalai dard; kohni dard",
+      "guard_boundary": "Current localized symptom.",
+      "source_row": 15
+    },
+    {
+      "module": "ORTHO_HIP",
+      "specialty": "Orthopaedics",
+      "complaint": "Hip",
+      "example_phrases": "hip pain; groin pain; कूल्हे में दर्द; kulhe mein dard; hip injury",
+      "guard_boundary": "Fall and inability to bear weight require emergency evaluation.",
+      "source_row": 16
+    },
+    {
+      "module": "ORTHO_JOINT",
+      "specialty": "Orthopaedics",
+      "complaint": "Persistent or multiple joint pain",
+      "example_phrases": "joint stiffness; multiple joint pain; जोड़ों में दर्द; jodon mein dard; morning stiffness",
+      "guard_boundary": "Activate for persistent or multi-joint pattern; hot/swollen joint and fever urgent.",
+      "source_row": 17
+    },
+    {
+      "module": "ENT_EAR",
+      "specialty": "ENT",
+      "complaint": "Ear pain/discharge/fullness",
+      "example_phrases": "earache; ear discharge; blocked ear; कान दर्द; कान से पानी; kaan dard; kaan band",
+      "guard_boundary": "Activate hearing/tinnitus branches if reported; urgent signs override.",
+      "source_row": 18
+    },
+    {
+      "module": "ENT_HEARING",
+      "specialty": "ENT",
+      "complaint": "Hearing change",
+      "example_phrases": "hearing loss; reduced hearing; कम सुनाई देना; sunai kam dena",
+      "guard_boundary": "Sudden hearing loss urgent same-day assessment; neurological signs emergency.",
+      "source_row": 19
+    },
+    {
+      "module": "ENT_TINNITUS",
+      "specialty": "ENT",
+      "complaint": "Ringing/noise in ears",
+      "example_phrases": "ringing; buzzing; tinnitus; कान में आवाज़; kaan mein seeti; buzzing",
+      "guard_boundary": "Activate hearing/vertigo branches if relevant.",
+      "source_row": 20
+    },
+    {
+      "module": "ENT_VERTIGO",
+      "specialty": "ENT",
+      "complaint": "Spinning/balance problems",
+      "example_phrases": "room spinning; vertigo; चक्कर; chakkar; sab ghoom raha hai",
+      "guard_boundary": "Clarify spinning vs faintness; unexplained faintness human review; neurological signs emergency.",
+      "source_row": 21
+    },
+    {
+      "module": "ENT_SINUS",
+      "specialty": "ENT",
+      "complaint": "Persistent nasal/sinus problems",
+      "example_phrases": "sinus pressure; recurrent blocked nose; साइनस; बार-बार नाक बंद; sinus pain; naak band",
+      "guard_boundary": "Use existing GP_COLD as shared symptom branch; eye/neurological signs override.",
+      "source_row": 22
+    },
+    {
+      "module": "ENT_NOSEBLEED",
+      "specialty": "ENT",
+      "complaint": "Nosebleeds",
+      "example_phrases": "nosebleed; नाक से खून; naak se khoon",
+      "guard_boundary": "Active or prolonged bleeding safety assessment first.",
+      "source_row": 23
+    },
+    {
+      "module": "ENT_VOICE",
+      "specialty": "ENT",
+      "complaint": "Voice change",
+      "example_phrases": "hoarseness; lost voice; आवाज़ बैठना; awaaz baith gayi",
+      "guard_boundary": "Use existing voice/throat shared fields; breathing warning signs override.",
+      "source_row": 24
+    },
+    {
+      "module": "ENT_SWALLOW",
+      "specialty": "ENT",
+      "complaint": "Difficulty swallowing",
+      "example_phrases": "food stuck; dysphagia; निगलने में दिक्कत; nigalne mein dikkat",
+      "guard_boundary": "Use shared GP_THROAT swallowing checks; choking or inability to swallow emergency.",
+      "source_row": 25
+    },
+    {
+      "module": "ENT_THROAT",
+      "specialty": "ENT",
+      "complaint": "Recurrent or severe throat/tonsil symptoms",
+      "example_phrases": "recurrent sore throat; tonsils; बार-बार गले में दर्द; baar baar gala kharab",
+      "guard_boundary": "Use GP_THROAT shared questions; acute uncomplicated throat symptoms may remain GP.",
+      "source_row": 26
+    },
+    {
+      "module": "GYN_CORE",
+      "specialty": "Gynaecology",
+      "complaint": "Reproductive health history",
+      "example_phrases": "gynaecology; gynecologist; स्त्री रोग; gynae; mahila health",
+      "guard_boundary": "Activate when relevant to selected Gynaecology or IVF wing; consent before sensitive history; pregnancy status based on evidence, not name/sex.",
+      "source_row": 27
+    },
+    {
+      "module": "GYN_PERIOD",
+      "specialty": "Gynaecology",
+      "complaint": "Menstrual and abnormal bleeding",
+      "example_phrases": "period pain; missed period; irregular periods; heavy bleeding; पीरियड अनियमित; mahina nahi aaya; heavy periods",
+      "guard_boundary": "Assess pregnancy possibility and severity; bleeding safety override.",
+      "source_row": 28
+    },
+    {
+      "module": "GYN_PELVIC",
+      "specialty": "Gynaecology",
+      "complaint": "Pelvic pain",
+      "example_phrases": "pelvic pain; period-related pain; निचले पेट में दर्द; lower abdomen pain",
+      "guard_boundary": "Clarify possible pregnancy, acute severity, other abdominal causes; no forced diagnosis.",
+      "source_row": 29
+    },
+    {
+      "module": "GYN_DISCHARGE",
+      "specialty": "Gynaecology",
+      "complaint": "Vaginal/vulval symptoms",
+      "example_phrases": "vaginal discharge; itching; योनि स्राव; safed pani; itching",
+      "guard_boundary": "Privacy first; fever/pelvic pain urgent review.",
+      "source_row": 30
+    },
+    {
+      "module": "GYN_URINARY",
+      "specialty": "Gynaecology",
+      "complaint": "Urinary/pelvic floor symptoms",
+      "example_phrases": "urine leakage; pelvic heaviness; पेशाब लीक; urine leak",
+      "guard_boundary": "If isolated urinary complaint without gyn context, clinician routing; acute retention urgent.",
+      "source_row": 31
+    },
+    {
+      "module": "GYN_HORMONAL",
+      "specialty": "Gynaecology",
+      "complaint": "Hormonal/cycle symptoms",
+      "example_phrases": "PCOS; PCOD; irregular periods and acne; पीसीओएस; hormonal issue",
+      "guard_boundary": "Capture reported diagnosis/symptoms; no diagnosis inferred.",
+      "source_row": 32
+    },
+    {
+      "module": "GYN_MENOPAUSE",
+      "specialty": "Gynaecology",
+      "complaint": "Menopause",
+      "example_phrases": "menopause; hot flushes; रजोनिवृत्ति; periods band; hot flashes",
+      "guard_boundary": "Bleeding after menopause clinician review.",
+      "source_row": 33
+    },
+    {
+      "module": "GYN_CONTRACEPTION",
+      "specialty": "Gynaecology",
+      "complaint": "Contraception and sexual health",
+      "example_phrases": "birth control; contraception; गर्भनिरोधक; family planning",
+      "guard_boundary": "Private consent; no product selection, prescribing or dosing advice.",
+      "source_row": 34
+    },
+    {
+      "module": "GYN_PREG",
+      "specialty": "Gynaecology",
+      "complaint": "Pregnancy / postpartum limited intake",
+      "example_phrases": "pregnant; positive pregnancy test; delivery; miscarriage; गर्भवती; pregnancy; delivery ke baad",
+      "guard_boundary": "Safety-first clinician handover, not routine antenatal care. Possible pregnancy with pain/bleeding urgent review.",
+      "source_row": 35
+    },
+    {
+      "module": "IVF_FERTILITY",
+      "specialty": "Gynaecology",
+      "complaint": "Fertility and IVF consultation",
+      "example_phrases": "trying to conceive; infertility; IVF; IUI; conceive nahi ho raha; गर्भधारण में कठिनाई",
+      "guard_boundary": "IVF wing; activate appropriate related history, investigations and treatment branches.",
+      "source_row": 36
+    },
+    {
+      "module": "IVF_PARTNER",
+      "specialty": "Gynaecology",
+      "complaint": "Consenting partner fertility history",
+      "example_phrases": "partner fertility; semen report; वीर्य जाँच; semen analysis",
+      "guard_boundary": "Partner consent required; distinct data; solo consultation allowed.",
+      "source_row": 37
+    },
+    {
+      "module": "IVF_TESTS",
+      "specialty": "Gynaecology",
+      "complaint": "Prior fertility investigations",
+      "example_phrases": "AMH; AFC; HSG; hormone tests; follicle scan; fertility reports",
+      "guard_boundary": "Reported values only; no interpretation or testing recommendations.",
+      "source_row": 38
+    },
+    {
+      "module": "IVF_HISTORY",
+      "specialty": "Gynaecology",
+      "complaint": "Prior fertility treatment",
+      "example_phrases": "previous IVF; failed IUI; embryo history; pehle IVF; previous cycle",
+      "guard_boundary": "Preserve prior cycles as reported; no outcome prediction.",
+      "source_row": 39
+    },
+    {
+      "module": "IVF_CYCLE",
+      "specialty": "Gynaecology",
+      "complaint": "Current fertility treatment cycle",
+      "example_phrases": "stimulation; egg retrieval; embryo transfer; beta hCG; injections; IVF chal raha hai",
+      "guard_boundary": "Current stage and dates; no dosing/timing changes; safety branch for current/recent treatment.",
+      "source_row": 40
+    },
+    {
+      "module": "IVF_SAFETY",
+      "specialty": "Gynaecology",
+      "complaint": "Fertility treatment warning signs",
+      "example_phrases": "pain after IVF; swelling after retrieval; bleeding after transfer; IVF ke baad pain",
+      "guard_boundary": "Activate with relevant ongoing/recent fertility treatment; emergency or urgent fertility clinic/in-person handover.",
+      "source_row": 41
+    },
+    {
+      "module": "PED_PROFILE",
+      "specialty": "Paediatrics",
+      "complaint": "Child/caregiver identification",
+      "example_phrases": "child; baby; my son; my daughter; मेरा बच्चा; mera beta; meri beti; age under 18",
+      "guard_boundary": "Open respondent-first; use child's profile not caregiver's; unknown age or permission clinician review.",
+      "source_row": 42
+    },
+    {
+      "module": "PED_CORE",
+      "specialty": "Paediatrics",
+      "complaint": "Child complaint history",
+      "example_phrases": "any supported paediatric complaint",
+      "guard_boundary": "Core for supported paediatric intake; acute safety overrides.",
+      "source_row": 43
+    },
+    {
+      "module": "PED_SAFETY",
+      "specialty": "Paediatrics",
+      "complaint": "Child danger signs",
+      "example_phrases": "any child illness; cannot feed; fits; साँस की दिक्कत; daura",
+      "guard_boundary": "Always active when child possible; emergency signs interrupt even before consent/profile.",
+      "source_row": 44
+    },
+    {
+      "module": "PED_FEVER",
+      "specialty": "Paediatrics",
+      "complaint": "Fever",
+      "example_phrases": "child fever; baby hot; बच्चे को बुखार; bacche ko bukhar",
+      "guard_boundary": "Age and temperature rules; young infant fever urgent.",
+      "source_row": 45
+    },
+    {
+      "module": "PED_RESP",
+      "specialty": "Paediatrics",
+      "complaint": "Cough/cold/breathing",
+      "example_phrases": "child cough; cold; wheezing; खाँसी; bacche ki khansi",
+      "guard_boundary": "Paediatric breathing questions; not adult GP protocol.",
+      "source_row": 46
+    },
+    {
+      "module": "PED_GI",
+      "specialty": "Paediatrics",
+      "complaint": "Vomiting/diarrhoea/abdominal pain/constipation",
+      "example_phrases": "child vomiting; loose motion; tummy pain; उल्टी; दस्त; bacche ka pet dard",
+      "guard_boundary": "Hydration, stool/vomit and pain warning signs.",
+      "source_row": 47
+    },
+    {
+      "module": "PED_NEWBORN",
+      "specialty": "Paediatrics",
+      "complaint": "Newborn/young infant",
+      "example_phrases": "newborn; baby under 3 months; नवजात; 20 din ka baby",
+      "guard_boundary": "Birth/feeding history; sick young infant urgent clinician review; age in days/months.",
+      "source_row": 48
+    },
+    {
+      "module": "PED_GROWTH",
+      "specialty": "Paediatrics",
+      "complaint": "Feeding/growth/development",
+      "example_phrases": "poor weight gain; delayed speech; feeding concern; विकास; bolna late",
+      "guard_boundary": "Age-relevant reported history, not developmental diagnosis.",
+      "source_row": 49
+    },
+    {
+      "module": "PED_PREVENTIVE",
+      "specialty": "Paediatrics",
+      "complaint": "Vaccination and health history",
+      "example_phrases": "vaccination; check-up; टीका; vaccination card",
+      "guard_boundary": "Record status from caregiver, clinician confirms schedule; no vaccine prescription.",
+      "source_row": 50
+    },
+    {
+      "module": "PED_MED",
+      "specialty": "Paediatrics",
+      "complaint": "Medication reported",
+      "example_phrases": "gave syrup; drops; दवा दी; syrup diya",
+      "guard_boundary": "Capture actual quantity, concentration, timing; no calculation or medication advice.",
+      "source_row": 51
+    },
+    {
+      "module": "PED_SKIN",
+      "specialty": "Paediatrics",
+      "complaint": "Rash/allergic symptoms",
+      "example_phrases": "rash; hives; itching; दाने; bacche ko rash",
+      "guard_boundary": "Safety checks for nonfading rash, illness and swelling.",
+      "source_row": 52
+    },
+    {
+      "module": "PED_EAR_THROAT",
+      "specialty": "Paediatrics",
+      "complaint": "Ear/throat symptoms",
+      "example_phrases": "earache; sore throat; कान दर्द; gala dard",
+      "guard_boundary": "Child-reported or observed symptoms; no adult ENT automatic route.",
+      "source_row": 53
+    },
+    {
+      "module": "PED_URINARY",
+      "specialty": "Paediatrics",
+      "complaint": "Urinary concerns",
+      "example_phrases": "pain passing urine; bedwetting; पेशाब में दर्द; urine mein pain",
+      "guard_boundary": "Age-contextual clinician review; fever with symptoms urgent.",
+      "source_row": 54
+    },
+    {
+      "module": "GI_CORE",
+      "specialty": "Gastroenterology",
+      "complaint": "Shared digestive history",
+      "example_phrases": "digestive complaint; stomach issue; पेट की समस्या; pet ki problem",
+      "guard_boundary": "Adult digestive complaint core; existing common history reused.",
+      "source_row": 55
+    },
+    {
+      "module": "GI_PAIN",
+      "specialty": "Gastroenterology",
+      "complaint": "Abdominal pain",
+      "example_phrases": "stomach pain; cramps; abdominal pain; पेट दर्द; pet dard",
+      "guard_boundary": "Clarify location; pelvic/pregnancy or non-digestive concerns clinician review; sudden severe pain emergency.",
+      "source_row": 56
+    },
+    {
+      "module": "GI_REFLUX",
+      "specialty": "Gastroenterology",
+      "complaint": "Acidity and indigestion",
+      "example_phrases": "acidity; heartburn; reflux; खट्टी डकार; सीने में जलन; acidity; khatti dakaar",
+      "guard_boundary": "Never assume chest discomfort is reflux; cardiac warning signs emergency.",
+      "source_row": 57
+    },
+    {
+      "module": "GI_VOMIT",
+      "specialty": "Gastroenterology",
+      "complaint": "Nausea/vomiting",
+      "example_phrases": "nausea; vomiting; उल्टी; ulti; ji michlana",
+      "guard_boundary": "Bleeding, green vomit, hydration warning signs override.",
+      "source_row": 58
+    },
+    {
+      "module": "GI_DIARRHOEA",
+      "specialty": "Gastroenterology",
+      "complaint": "Diarrhoea",
+      "example_phrases": "loose motions; watery stool; दस्त; loose motion; dast",
+      "guard_boundary": "Assess hydration and blood; concurrent vomiting branch if relevant.",
+      "source_row": 59
+    },
+    {
+      "module": "GI_CONSTIP",
+      "specialty": "Gastroenterology",
+      "complaint": "Constipation",
+      "example_phrases": "constipation; hard stool; कब्ज़; kabz; pet saaf nahi",
+      "guard_boundary": "Inability to pass stool and gas emergency.",
+      "source_row": 60
+    },
+    {
+      "module": "GI_BLEED",
+      "specialty": "Gastroenterology",
+      "complaint": "Digestive bleeding",
+      "example_phrases": "blood in stool; black stool; vomiting blood; मल में खून; kala stool; khoon",
+      "guard_boundary": "Safety overrides; source and severity assessed without delay.",
+      "source_row": 61
+    },
+    {
+      "module": "GI_LIVER",
+      "specialty": "Gastroenterology",
+      "complaint": "Liver/gallbladder/pancreatic complaints",
+      "example_phrases": "jaundice; yellow eyes; upper abdominal pain; पीलिया; piliya; liver problem",
+      "guard_boundary": "Jaundice urgent; severe pain/bleeding/confusion emergency.",
+      "source_row": 62
+    },
+    {
+      "module": "GI_CHRONIC",
+      "specialty": "Gastroenterology",
+      "complaint": "Persistent bowel changes/bloating",
+      "example_phrases": "bloating; recurrent bowel change; IBS history; पेट फूलना; gas; pet phoolna",
+      "guard_boundary": "Capture history only; weight loss/bleeding review; do not diagnose IBS.",
+      "source_row": 63
+    },
+    {
+      "module": "GI_SWALLOW",
+      "specialty": "Gastroenterology",
+      "complaint": "Swallowing/food sticking",
+      "example_phrases": "food stuck in chest; difficulty swallowing; खाना अटकना; khana atakna",
+      "guard_boundary": "Overlap ENT swallowing; use compatible branch based on visit context; airway compromise emergency.",
+      "source_row": 64
+    },
+    {
+      "module": "DERM_CORE",
+      "specialty": "Dermatology",
+      "complaint": "Shared skin history",
+      "example_phrases": "skin problem; rash; skin marks; त्वचा की समस्या; skin ki problem",
+      "guard_boundary": "Adult skin intake; activate matching complaint branches.",
+      "source_row": 65
+    },
+    {
+      "module": "DERM_SAFETY",
+      "specialty": "Dermatology",
+      "complaint": "Skin warning signs",
+      "example_phrases": "rash with fever; swelling; peeling; छाले; सूजन",
+      "guard_boundary": "Always evaluate relevant danger signs; emergency overrides.",
+      "source_row": 66
+    },
+    {
+      "module": "DERM_ACNE",
+      "specialty": "Dermatology",
+      "complaint": "Acne and breakouts",
+      "example_phrases": "acne; pimples; मुहाँसे; dane; pimples",
+      "guard_boundary": "Collect patient-described signs, no diagnosis.",
+      "source_row": 67
+    },
+    {
+      "module": "DERM_DRY",
+      "specialty": "Dermatology",
+      "complaint": "Dry/scaly/recurrent patches",
+      "example_phrases": "dry skin; eczema; psoriasis; पपड़ी; khushk skin",
+      "guard_boundary": "Prior diagnosis only as reported; urgent infection signs.",
+      "source_row": 68
+    },
+    {
+      "module": "DERM_ALLERGY",
+      "specialty": "Dermatology",
+      "complaint": "Itching/hives/contact reactions",
+      "example_phrases": "itching; hives; खुजली; khujli; allergy rash",
+      "guard_boundary": "Airway swelling/breathlessness emergency; no allergen challenge.",
+      "source_row": 69
+    },
+    {
+      "module": "DERM_INFECTION",
+      "specialty": "Dermatology",
+      "complaint": "Possible skin infection",
+      "example_phrases": "boil; pus; ring-shaped rash; फोड़ा; daad; painful blisters",
+      "guard_boundary": "No assumed pathogen; painful spreading skin urgent.",
+      "source_row": 70
+    },
+    {
+      "module": "DERM_PIGMENT",
+      "specialty": "Dermatology",
+      "complaint": "Pigmentation changes",
+      "example_phrases": "dark patches; white patches; pigmentation; सफ़ेद दाग; daag",
+      "guard_boundary": "Distinguish changing lesion and jaundice context; no diagnosis.",
+      "source_row": 71
+    },
+    {
+      "module": "DERM_LESION",
+      "specialty": "Dermatology",
+      "complaint": "Moles/lumps/nonhealing lesions",
+      "example_phrases": "changing mole; skin lump; तिल बदलना; ghaav theek nahi",
+      "guard_boundary": "Changing or nonhealing lesion clinician assessment.",
+      "source_row": 72
+    },
+    {
+      "module": "DERM_HAIR",
+      "specialty": "Dermatology",
+      "complaint": "Hair loss and thinning",
+      "example_phrases": "hair fall; hair loss; गंजापन; baal jhadna",
+      "guard_boundary": "Capture pattern and reported history; no treatment recommendation.",
+      "source_row": 73
+    },
+    {
+      "module": "DERM_SCALP",
+      "specialty": "Dermatology",
+      "complaint": "Scalp symptoms",
+      "example_phrases": "dandruff; scalp itch; रूसी; rusi; scalp itching",
+      "guard_boundary": "Combine with hair branch if relevant.",
+      "source_row": 74
+    },
+    {
+      "module": "DERM_NAIL",
+      "specialty": "Dermatology",
+      "complaint": "Nail symptoms",
+      "example_phrases": "nail discoloration; brittle nails; नाखून; nakhun problem",
+      "guard_boundary": "New dark mark or painful infection clinician review.",
+      "source_row": 75
+    },
+    {
+      "module": "CARD_CORE",
+      "specialty": "Cardiology",
+      "complaint": "Cardiac history and risk context",
+      "example_phrases": "heart problem; cardiac follow-up; दिल की समस्या; dil ki problem",
+      "guard_boundary": "Adult cardiac history; compatible shared medical fields.",
+      "source_row": 76
+    },
+    {
+      "module": "CARD_SAFETY",
+      "specialty": "Cardiology",
+      "complaint": "Cardiovascular warning signs",
+      "example_phrases": "chest pressure; severe breathlessness; fainting; सीने में दबाव; saans nahi aa rahi",
+      "guard_boundary": "Emergency signs checked across all specialties, not just Cardiology.",
+      "source_row": 77
+    },
+    {
+      "module": "CARD_CHEST",
+      "specialty": "Cardiology",
+      "complaint": "Chest discomfort",
+      "example_phrases": "chest pain; chest tightness; सीने में दर्द; seene mein dard; heaviness",
+      "guard_boundary": "Current/new concerning pain emergency; resolved recent pain urgent assessment.",
+      "source_row": 78
+    },
+    {
+      "module": "CARD_PALP",
+      "specialty": "Cardiology",
+      "complaint": "Palpitations and rhythm",
+      "example_phrases": "heart racing; skipped beats; धड़कन तेज़; dhadkan tez",
+      "guard_boundary": "Persistent or symptomatic palpitations emergency; no rhythm diagnosis.",
+      "source_row": 79
+    },
+    {
+      "module": "CARD_BREATH",
+      "specialty": "Cardiology",
+      "complaint": "Breathlessness",
+      "example_phrases": "breathlessness; breathless on walking; साँस फूलना; saans phoolna",
+      "guard_boundary": "Uncertain cardiac/respiratory cause clinician review; severe signs emergency.",
+      "source_row": 80
+    },
+    {
+      "module": "CARD_SYNCOPE",
+      "specialty": "Cardiology",
+      "complaint": "Fainting and near-fainting",
+      "example_phrases": "fainted; blackout; बेहोशी; behoshi; chakkar",
+      "guard_boundary": "Exertional, lying-down or symptomatic fainting emergency; no diagnosis.",
+      "source_row": 81
+    },
+    {
+      "module": "CARD_SWELL",
+      "specialty": "Cardiology",
+      "complaint": "Swelling/fluid-related symptoms",
+      "example_phrases": "ankle swelling; leg swelling; पैरों में सूजन; pairon mein sujan",
+      "guard_boundary": "New one-sided painful swelling urgent; chest pain/breathlessness emergency.",
+      "source_row": 82
+    },
+    {
+      "module": "CARD_BP",
+      "specialty": "Cardiology",
+      "complaint": "Blood pressure",
+      "example_phrases": "high BP; low BP; ब्लड प्रेशर; BP badh gaya",
+      "guard_boundary": "Use reported values with explicit units/context; urgent threshold checks; pregnancy special rules.",
+      "source_row": 83
+    },
+    {
+      "module": "CARD_FOLLOWUP",
+      "specialty": "Cardiology",
+      "complaint": "Known conditions, procedures and follow-up",
+      "example_phrases": "heart attack history; stent; bypass; pacemaker; echo report; cardiac follow-up",
+      "guard_boundary": "Reported diagnoses and procedures only; current safety assessed afresh.",
+      "source_row": 84
+    },
+    {
+      "module": "MANUAL_REVIEW",
+      "specialty": "Human clinician",
+      "complaint": "Unsupported or unclear / cross-specialty complaint",
+      "example_phrases": "unclear; unsupported complaint; unknown age; unresolved unrelated symptoms; unclear authority",
+      "guard_boundary": "Emergency overrides; supported children Paediatrics; pregnancy limited obstetric handover; adult modules compatible as defined.",
+      "source_row": 85
+    }
+  ]
+}

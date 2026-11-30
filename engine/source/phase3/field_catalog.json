@@ -1,0 +1,7565 @@
+{
+  "pack_version": "2.1",
+  "questions": [
+    {
+      "id": "GP01",
+      "module": "PROFILE",
+      "field": "patient_name",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP05",
+      "module": "PROFILE",
+      "field": "patient_sex",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP02",
+      "module": "PROFILE",
+      "field": "age",
+      "answer_type": "age_value_unit",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": "route_pediatric_if_under_18_manual_if_unknown"
+    },
+    {
+      "id": "GP03",
+      "module": "PROFILE",
+      "field": "respondent",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP04",
+      "module": "PROFILE",
+      "field": "visit_type",
+      "answer_type": "first_followup_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP06",
+      "module": "PROFILE",
+      "field": "height",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP07",
+      "module": "PROFILE",
+      "field": "weight",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP08",
+      "module": "HPI",
+      "field": "chief_complaint",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP09",
+      "module": "HPI",
+      "field": "associated_symptoms",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP11",
+      "module": "HPI",
+      "field": "symptom_sequence",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP19",
+      "module": "HPI",
+      "field": "similar_episode",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP20",
+      "module": "HPI",
+      "field": "functional_impact",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP21",
+      "module": "HPI",
+      "field": "appetite",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP22",
+      "module": "HPI",
+      "field": "fluids",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": "prompt_review_if_no"
+    },
+    {
+      "id": "GP23",
+      "module": "HPI",
+      "field": "patient_concern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP30",
+      "module": "HPI",
+      "field": "food_intake",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP31",
+      "module": "HPI",
+      "field": "followup_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP10",
+      "module": "HPI",
+      "field": "onset",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP12",
+      "module": "HPI",
+      "field": "onset_style",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP13",
+      "module": "HPI",
+      "field": "pattern",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP14",
+      "module": "HPI",
+      "field": "progression",
+      "answer_type": "improved_worse_same_unknown",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": "prompt_review_if_worsening_fever"
+    },
+    {
+      "id": "GP15",
+      "module": "HPI",
+      "field": "severity",
+      "answer_type": "mild_moderate_severe_unknown",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GP16",
+      "module": "HPI",
+      "field": "location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP17",
+      "module": "HPI",
+      "field": "aggravating",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP18",
+      "module": "HPI",
+      "field": "relieving",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GP24",
+      "module": "SAFETY",
+      "field": "breathing_difficulty",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GP25",
+      "module": "SAFETY",
+      "field": "chest_pressure",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GP26",
+      "module": "SAFETY",
+      "field": "loss_consciousness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GP27",
+      "module": "SAFETY",
+      "field": "new_confusion",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GP28",
+      "module": "SAFETY",
+      "field": "stroke_signs",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GP29",
+      "module": "SAFETY",
+      "field": "major_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GP32",
+      "module": "SAFETY",
+      "field": "seizure",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "F01",
+      "module": "GP_FEVER",
+      "field": "temperature_measured",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "F02",
+      "module": "GP_FEVER",
+      "field": "temperature_value",
+      "answer_type": "number",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "F02U",
+      "module": "GP_FEVER",
+      "field": "temperature_unit",
+      "answer_type": "F_or_C",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "F03",
+      "module": "GP_FEVER",
+      "field": "measurement_time",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "F04",
+      "module": "GP_FEVER",
+      "field": "pattern",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "F05",
+      "module": "GP_FEVER",
+      "field": "chills",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "F06",
+      "module": "GP_FEVER",
+      "field": "sweating",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "F07",
+      "module": "GP_FEVER",
+      "field": "fatigue",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "F08",
+      "module": "GP_FEVER",
+      "field": "rash",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "F09A",
+      "module": "GP_FEVER",
+      "field": "severe_abdominal_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "F09B",
+      "module": "GP_FEVER",
+      "field": "persistent_vomiting",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "F09C",
+      "module": "GP_FEVER",
+      "field": "unusual_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "F10",
+      "module": "GP_FEVER",
+      "field": "mosquito_exposure",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "C01",
+      "module": "GP_COUGH",
+      "field": "cough_type",
+      "answer_type": "dry_productive_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "C02",
+      "module": "GP_COUGH",
+      "field": "mucus_colour",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "C03",
+      "module": "GP_COUGH",
+      "field": "blood_in_mucus",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "C03B",
+      "module": "GP_COUGH",
+      "field": "large_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "C04",
+      "module": "GP_COUGH",
+      "field": "cough_timing",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "C05",
+      "module": "GP_COUGH",
+      "field": "cough_sleep",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "C06",
+      "module": "GP_COUGH",
+      "field": "cough_chest_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "C07",
+      "module": "GP_COUGH",
+      "field": "wheezing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "C08",
+      "module": "GP_COUGH",
+      "field": "cough_exertion",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "C09A",
+      "module": "GP_COUGH",
+      "field": "unexplained_weight_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "C09B",
+      "module": "GP_COUGH",
+      "field": "night_sweats",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "N01",
+      "module": "GP_COLD",
+      "field": "nasal_symptoms",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "N02",
+      "module": "GP_COLD",
+      "field": "sneezing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "N03",
+      "module": "GP_COLD",
+      "field": "nasal_discharge",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "N04",
+      "module": "GP_COLD",
+      "field": "facial_pressure",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "N05",
+      "module": "GP_COLD",
+      "field": "smell_taste",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "N06",
+      "module": "GP_COLD",
+      "field": "itchy_eyes",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "N07",
+      "module": "GP_COLD",
+      "field": "allergy_pattern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "T01",
+      "module": "GP_THROAT",
+      "field": "pain_swallowing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "T02",
+      "module": "GP_THROAT",
+      "field": "cannot_swallow",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "T02B",
+      "module": "GP_THROAT",
+      "field": "drooling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "T03",
+      "module": "GP_THROAT",
+      "field": "throat_side",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "T04",
+      "module": "GP_THROAT",
+      "field": "throat_changes",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "T05",
+      "module": "GP_THROAT",
+      "field": "voice_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "T06",
+      "module": "GP_THROAT",
+      "field": "neck_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "T07",
+      "module": "GP_THROAT",
+      "field": "prior_throat",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "H01",
+      "module": "GP_HEADACHE",
+      "field": "location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "H02",
+      "module": "GP_HEADACHE",
+      "field": "headache_quality",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "H03",
+      "module": "GP_HEADACHE",
+      "field": "sudden_severe_headache",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "H04",
+      "module": "GP_HEADACHE",
+      "field": "headache_score",
+      "answer_type": "integer_0_10",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "H05",
+      "module": "GP_HEADACHE",
+      "field": "headache_nausea",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "H06",
+      "module": "GP_HEADACHE",
+      "field": "light_sound_sensitivity",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "H07",
+      "module": "GP_HEADACHE",
+      "field": "neck_stiffness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "H08",
+      "module": "GP_HEADACHE",
+      "field": "vision_changes",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "H09",
+      "module": "GP_HEADACHE",
+      "field": "head_injury",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "H10",
+      "module": "GP_HEADACHE",
+      "field": "recurrent_headache",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "B01",
+      "module": "GP_BODYACHE",
+      "field": "location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "B02",
+      "module": "GP_BODYACHE",
+      "field": "ache_type",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "B03",
+      "module": "GP_BODYACHE",
+      "field": "joint_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "B04",
+      "module": "GP_BODYACHE",
+      "field": "fatigue",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "B05",
+      "module": "GP_BODYACHE",
+      "field": "aggravating",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "B06",
+      "module": "GP_BODYACHE",
+      "field": "strenuous_activity",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "B07",
+      "module": "GP_BODYACHE",
+      "field": "movement_limit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M01",
+      "module": "MEDICATION",
+      "field": "medicine_taken",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "M09",
+      "module": "MEDICATION",
+      "field": "prior_consultation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "M02",
+      "module": "MEDICATION",
+      "field": "medicine_name",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M03",
+      "module": "MEDICATION",
+      "field": "dose",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M04",
+      "module": "MEDICATION",
+      "field": "frequency",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M05",
+      "module": "MEDICATION",
+      "field": "last_dose",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M06",
+      "module": "MEDICATION",
+      "field": "effect",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M07",
+      "module": "MEDICATION",
+      "field": "prescribed",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "M08",
+      "module": "MEDICATION",
+      "field": "side_effects",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": "review_if_present"
+    },
+    {
+      "id": "MH01",
+      "module": "HISTORY",
+      "field": "conditions",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "MH02",
+      "module": "HISTORY",
+      "field": "diabetes",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH03",
+      "module": "HISTORY",
+      "field": "blood_pressure_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH04",
+      "module": "HISTORY",
+      "field": "thyroid",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH05",
+      "module": "HISTORY",
+      "field": "respiratory_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH06",
+      "module": "HISTORY",
+      "field": "heart_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH07",
+      "module": "HISTORY",
+      "field": "kidney_liver",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH08",
+      "module": "HISTORY",
+      "field": "immune_risk",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "MH09",
+      "module": "HISTORY",
+      "field": "regular_medications",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "MH10",
+      "module": "HISTORY",
+      "field": "surgeries",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH11",
+      "module": "HISTORY",
+      "field": "hospitalizations",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH12",
+      "module": "HISTORY",
+      "field": "allergies",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "MH13",
+      "module": "HISTORY",
+      "field": "allergy_reaction",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "MH14",
+      "module": "HISTORY",
+      "field": "pregnancy_context",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": "manual_review_if_present"
+    },
+    {
+      "id": "FH01",
+      "module": "FAMILY",
+      "field": "family_diabetes",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "FH02",
+      "module": "FAMILY",
+      "field": "family_cardiovascular",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "FH03",
+      "module": "FAMILY",
+      "field": "family_other",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "L01",
+      "module": "LIFESTYLE",
+      "field": "occupation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "L02",
+      "module": "LIFESTYLE",
+      "field": "smoking",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "L03",
+      "module": "LIFESTYLE",
+      "field": "alcohol",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "L04",
+      "module": "LIFESTYLE",
+      "field": "sleep",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "L05",
+      "module": "LIFESTYLE",
+      "field": "stress",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "L06",
+      "module": "LIFESTYLE",
+      "field": "sick_contacts",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "L07",
+      "module": "LIFESTYLE",
+      "field": "travel",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "L08",
+      "module": "LIFESTYLE",
+      "field": "environmental_exposure",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "L09",
+      "module": "LIFESTYLE",
+      "field": "unexplained_weight_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "L10",
+      "module": "LIFESTYLE",
+      "field": "diet_routine",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "V01",
+      "module": "VITALS",
+      "field": "temperature_measured",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "V02",
+      "module": "VITALS",
+      "field": "blood_pressure",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "V03",
+      "module": "VITALS",
+      "field": "blood_sugar",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "V04",
+      "module": "VITALS",
+      "field": "blood_sugar_context",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "V05",
+      "module": "VITALS",
+      "field": "oxygen_saturation",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "V06",
+      "module": "VITALS",
+      "field": "pulse",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "V07",
+      "module": "VITALS",
+      "field": "investigations",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "V08",
+      "module": "VITALS",
+      "field": "reports_available",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P3",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "END01",
+      "module": "CONFIRM",
+      "field": "other_information",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P4",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "END02",
+      "module": "CONFIRM",
+      "field": "summary_confirmation",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P4",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "O01",
+      "module": "ORTHO_CORE",
+      "field": "side",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "O02",
+      "module": "ORTHO_CORE",
+      "field": "pain_quality",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O03",
+      "module": "ORTHO_CORE",
+      "field": "pain_score",
+      "answer_type": "integer_0_10",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O04",
+      "module": "ORTHO_CORE",
+      "field": "injury_reported",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "O05",
+      "module": "ORTHO_CORE",
+      "field": "swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "O06",
+      "module": "ORTHO_CORE",
+      "field": "stiffness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O07",
+      "module": "ORTHO_CORE",
+      "field": "movement_limit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "O08",
+      "module": "ORTHO_CORE",
+      "field": "radiation",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O09",
+      "module": "ORTHO_CORE",
+      "field": "prior_same_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O10",
+      "module": "ORTHO_CORE",
+      "field": "prior_site_treatment",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O11",
+      "module": "ORTHO_CORE",
+      "field": "night_pain",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O12",
+      "module": "ORTHO_CORE",
+      "field": "joint_heat_redness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "O13",
+      "module": "ORTHO_CORE",
+      "field": "joint_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "O14",
+      "module": "ORTHO_CORE",
+      "field": "joint_implant",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O15",
+      "module": "ORTHO_CORE",
+      "field": "daily_task_limit",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "O16",
+      "module": "ORTHO_CORE",
+      "field": "work_sport_load",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "OI01",
+      "module": "ORTHO_INJURY",
+      "field": "mechanism",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "OI02",
+      "module": "ORTHO_INJURY",
+      "field": "high_energy_trauma",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OI03",
+      "module": "ORTHO_INJURY",
+      "field": "deformity",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OI04",
+      "module": "ORTHO_INJURY",
+      "field": "open_injury",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OI05",
+      "module": "ORTHO_INJURY",
+      "field": "new_numbness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OI06",
+      "module": "ORTHO_INJURY",
+      "field": "cold_colour",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OI07",
+      "module": "ORTHO_INJURY",
+      "field": "crack",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OI08",
+      "module": "ORTHO_INJURY",
+      "field": "cannot_bear_weight",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OI09",
+      "module": "ORTHO_INJURY",
+      "field": "cannot_use_arm",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OI10",
+      "module": "ORTHO_INJURY",
+      "field": "rapid_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OI11",
+      "module": "ORTHO_INJURY",
+      "field": "severe_worsening_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OI12",
+      "module": "ORTHO_INJURY",
+      "field": "bruising",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OI13",
+      "module": "ORTHO_INJURY",
+      "field": "swelling_onset",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OI14",
+      "module": "ORTHO_INJURY",
+      "field": "first_aid",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OA01",
+      "module": "ORTHO_ANKLE",
+      "field": "ankle_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OA02",
+      "module": "ORTHO_ANKLE",
+      "field": "walking_before",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OA03",
+      "module": "ORTHO_ANKLE",
+      "field": "ankle_instability",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OA04",
+      "module": "ORTHO_ANKLE",
+      "field": "footwear_effect",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "OA05",
+      "module": "ORTHO_ANKLE",
+      "field": "heel_pain_timing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OK01",
+      "module": "ORTHO_KNEE",
+      "field": "knee_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OK02",
+      "module": "ORTHO_KNEE",
+      "field": "knee_locking",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OK03",
+      "module": "ORTHO_KNEE",
+      "field": "knee_giving_way",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "OK04",
+      "module": "ORTHO_KNEE",
+      "field": "knee_stairs",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OK05",
+      "module": "ORTHO_KNEE",
+      "field": "knee_clicking",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OB01",
+      "module": "ORTHO_BACK",
+      "field": "back_level",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "OB02",
+      "module": "ORTHO_BACK",
+      "field": "bladder_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OB03",
+      "module": "ORTHO_BACK",
+      "field": "bowel_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OB04",
+      "module": "ORTHO_BACK",
+      "field": "saddle_numbness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OB05",
+      "module": "ORTHO_BACK",
+      "field": "bilateral_leg_neuro",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OB06",
+      "module": "ORTHO_BACK",
+      "field": "progressive_leg_weakness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OB07",
+      "module": "ORTHO_BACK",
+      "field": "back_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OB08",
+      "module": "ORTHO_BACK",
+      "field": "back_leg_radiation",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OB09",
+      "module": "ORTHO_BACK",
+      "field": "back_position",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OB10",
+      "module": "ORTHO_BACK",
+      "field": "back_cough_effect",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OB11",
+      "module": "ORTHO_BACK",
+      "field": "cancer_history",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "OB12",
+      "module": "ORTHO_BACK",
+      "field": "bone_fragility",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OB13",
+      "module": "ORTHO_BACK",
+      "field": "steroid_history",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ON01",
+      "module": "ORTHO_NECK",
+      "field": "neck_arm_radiation",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ON02",
+      "module": "ORTHO_NECK",
+      "field": "neck_limb_weakness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "ON03",
+      "module": "ORTHO_NECK",
+      "field": "neck_balance",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ON04",
+      "module": "ORTHO_NECK",
+      "field": "hand_clumsiness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "ON05",
+      "module": "ORTHO_NECK",
+      "field": "neck_bladder_bowel",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ON06",
+      "module": "ORTHO_NECK",
+      "field": "neck_position",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OS01",
+      "module": "ORTHO_SHOULDER",
+      "field": "shoulder_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OS02",
+      "module": "ORTHO_SHOULDER",
+      "field": "overhead_limit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OS03",
+      "module": "ORTHO_SHOULDER",
+      "field": "shoulder_sleep",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OS04",
+      "module": "ORTHO_SHOULDER",
+      "field": "shoulder_sudden_immobility",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OW01",
+      "module": "ORTHO_HAND",
+      "field": "hand_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "OW02",
+      "module": "ORTHO_HAND",
+      "field": "grip_limit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OW03",
+      "module": "ORTHO_HAND",
+      "field": "finger_numbness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "OW04",
+      "module": "ORTHO_HAND",
+      "field": "hand_repetition",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OW05",
+      "module": "ORTHO_HAND",
+      "field": "dominant_hand",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "OH01",
+      "module": "ORTHO_HIP",
+      "field": "hip_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OH02",
+      "module": "ORTHO_HIP",
+      "field": "hip_post_fall_severe",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OH03",
+      "module": "ORTHO_HIP",
+      "field": "hip_no_weight",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "OH04",
+      "module": "ORTHO_HIP",
+      "field": "hip_daily_tasks",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ01",
+      "module": "ORTHO_JOINT",
+      "field": "joint_distribution",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ02",
+      "module": "ORTHO_JOINT",
+      "field": "morning_stiffness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ03",
+      "module": "ORTHO_JOINT",
+      "field": "stiffness_duration",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ04",
+      "module": "ORTHO_JOINT",
+      "field": "joint_symmetry",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ05",
+      "module": "ORTHO_JOINT",
+      "field": "sudden_joint_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "OJ06",
+      "module": "ORTHO_JOINT",
+      "field": "known_arthritis",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ07",
+      "module": "ORTHO_JOINT",
+      "field": "recent_infection",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "OJ08",
+      "module": "ORTHO_JOINT",
+      "field": "family_joint_history",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "EE01",
+      "module": "ENT_EAR",
+      "field": "ear_side",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EE02",
+      "module": "ENT_EAR",
+      "field": "ear_discharge",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "EE03",
+      "module": "ENT_EAR",
+      "field": "ear_discharge_detail",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EE04",
+      "module": "ENT_EAR",
+      "field": "ear_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "EE05",
+      "module": "ENT_EAR",
+      "field": "ear_hearing_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EE06",
+      "module": "ENT_EAR",
+      "field": "ear_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "EE07",
+      "module": "ENT_EAR",
+      "field": "ear_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EE08",
+      "module": "ENT_EAR",
+      "field": "ear_blockage",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EE09",
+      "module": "ENT_EAR",
+      "field": "ear_foreign_object",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "EE10",
+      "module": "ENT_EAR",
+      "field": "ear_prior_care",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EH01",
+      "module": "ENT_HEARING",
+      "field": "ear_side",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EH02",
+      "module": "ENT_HEARING",
+      "field": "sudden_hearing_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "EH03",
+      "module": "ENT_HEARING",
+      "field": "rapid_hearing_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "EH04",
+      "module": "ENT_HEARING",
+      "field": "hearing_fluctuation",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EH05",
+      "module": "ENT_HEARING",
+      "field": "hearing_function",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EH06",
+      "module": "ENT_HEARING",
+      "field": "hearing_devices",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EH07",
+      "module": "ENT_HEARING",
+      "field": "noise_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EH08",
+      "module": "ENT_HEARING",
+      "field": "hearing_facial_weakness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ET01",
+      "module": "ENT_TINNITUS",
+      "field": "ear_side",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "ET02",
+      "module": "ENT_TINNITUS",
+      "field": "tinnitus_sound",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ET03",
+      "module": "ENT_TINNITUS",
+      "field": "pulse_sound",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "ET04",
+      "module": "ENT_TINNITUS",
+      "field": "tinnitus_impact",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ET05",
+      "module": "ENT_TINNITUS",
+      "field": "tinnitus_hearing_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "ET06",
+      "module": "ENT_TINNITUS",
+      "field": "tinnitus_head_injury",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EV01",
+      "module": "ENT_VERTIGO",
+      "field": "dizziness_type",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EV02",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_episode_duration",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EV03",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_position",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EV04",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_nausea",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EV05",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_hearing",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EV06",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_acute_continuous",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EV07",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_walk",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EV08",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_vision",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EV09",
+      "module": "ENT_VERTIGO",
+      "field": "vertigo_headache",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ES01",
+      "module": "ENT_SINUS",
+      "field": "nasal_side",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ES02",
+      "module": "ENT_SINUS",
+      "field": "postnasal_drip",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ES03",
+      "module": "ENT_SINUS",
+      "field": "sinus_recurrence",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ES04",
+      "module": "ENT_SINUS",
+      "field": "sinus_eye_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ES05",
+      "module": "ENT_SINUS",
+      "field": "sinus_vision",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ES06",
+      "module": "ENT_SINUS",
+      "field": "sinus_severe_frontal",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ES07",
+      "module": "ENT_SINUS",
+      "field": "nasal_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "ES08",
+      "module": "ENT_SINUS",
+      "field": "nasal_prior_treatment",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EB01",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_active",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EB02",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_duration",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EB03",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_prolonged",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EB04",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_faint",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EB05",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_head_injury",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EB06",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_recurrent",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EB07",
+      "module": "ENT_NOSEBLEED",
+      "field": "blood_thinners",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "EB08",
+      "module": "ENT_NOSEBLEED",
+      "field": "nosebleed_swallowed_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EC01",
+      "module": "ENT_VOICE",
+      "field": "voice_character",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "EC02",
+      "module": "ENT_VOICE",
+      "field": "voice_use",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "EC03",
+      "module": "ENT_VOICE",
+      "field": "voice_persistent",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "EC04",
+      "module": "ENT_VOICE",
+      "field": "neck_lump",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "EC05",
+      "module": "ENT_VOICE",
+      "field": "voice_noisy_breath",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "EC06",
+      "module": "ENT_VOICE",
+      "field": "voice_prior_procedure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ED01",
+      "module": "ENT_SWALLOW",
+      "field": "swallow_type",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "ED02",
+      "module": "ENT_SWALLOW",
+      "field": "food_stuck",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "ED03",
+      "module": "ENT_SWALLOW",
+      "field": "swallow_choking",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "ED04",
+      "module": "ENT_SWALLOW",
+      "field": "active_choking",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "ED05",
+      "module": "ENT_SWALLOW",
+      "field": "swallow_worsening",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "ED06",
+      "module": "ENT_SWALLOW",
+      "field": "swallow_regurgitation",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ED07",
+      "module": "ENT_SWALLOW",
+      "field": "swallow_weight_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "ER01",
+      "module": "ENT_THROAT",
+      "field": "throat_episode_count",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "ER02",
+      "module": "ENT_THROAT",
+      "field": "mouth_opening",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "ER03",
+      "module": "ENT_THROAT",
+      "field": "throat_severe_one_side",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "ER04",
+      "module": "ENT_THROAT",
+      "field": "throat_prior_surgery",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC01",
+      "module": "GYN_CORE",
+      "field": "sensitive_consent",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": "manual_review_if_no"
+    },
+    {
+      "id": "GC02",
+      "module": "GYN_CORE",
+      "field": "pregnancy_possible",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GC03",
+      "module": "GYN_CORE",
+      "field": "last_period_date",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC04",
+      "module": "GYN_CORE",
+      "field": "pregnancy_test_status",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC05",
+      "module": "GYN_CORE",
+      "field": "prior_pregnancies",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC06",
+      "module": "GYN_CORE",
+      "field": "pregnancy_outcomes",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC07",
+      "module": "GYN_CORE",
+      "field": "prior_ectopic",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC08",
+      "module": "GYN_CORE",
+      "field": "gyn_diagnoses",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC09",
+      "module": "GYN_CORE",
+      "field": "gyn_procedures",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC10",
+      "module": "GYN_CORE",
+      "field": "hormonal_medicines",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GC11",
+      "module": "GYN_CORE",
+      "field": "cervical_screening",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GM01",
+      "module": "GYN_PERIOD",
+      "field": "cycle_regular",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GM02",
+      "module": "GYN_PERIOD",
+      "field": "cycle_length",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GM03",
+      "module": "GYN_PERIOD",
+      "field": "period_duration",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GM04",
+      "module": "GYN_PERIOD",
+      "field": "period_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GM05",
+      "module": "GYN_PERIOD",
+      "field": "bleeding_active",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GM06",
+      "module": "GYN_PERIOD",
+      "field": "bleeding_amount",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GM07",
+      "module": "GYN_PERIOD",
+      "field": "bleeding_uncontrolled",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GM08",
+      "module": "GYN_PERIOD",
+      "field": "intermenstrual_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GM09",
+      "module": "GYN_PERIOD",
+      "field": "postcoital_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Optional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GM10",
+      "module": "GYN_PERIOD",
+      "field": "period_pain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GM11",
+      "module": "GYN_PERIOD",
+      "field": "missed_periods",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GM12",
+      "module": "GYN_PERIOD",
+      "field": "bleeding_after_menopause",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GL01",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GL02",
+      "module": "GYN_PELVIC",
+      "field": "sudden_severe_pelvic_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GL03",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_cycle_link",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GL04",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_shoulder_tip",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GL05",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_faintness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GL06",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GL07",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_vomit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GL08",
+      "module": "GYN_PELVIC",
+      "field": "pain_intercourse",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GL09",
+      "module": "GYN_PELVIC",
+      "field": "pain_urine_bowel",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GL10",
+      "module": "GYN_PELVIC",
+      "field": "pelvic_bloating",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GD01",
+      "module": "GYN_DISCHARGE",
+      "field": "discharge_change",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GD02",
+      "module": "GYN_DISCHARGE",
+      "field": "vulval_itch",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GD03",
+      "module": "GYN_DISCHARGE",
+      "field": "vulval_lesion",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GD04",
+      "module": "GYN_DISCHARGE",
+      "field": "discharge_fever_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GD05",
+      "module": "GYN_DISCHARGE",
+      "field": "discharge_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GD06",
+      "module": "GYN_DISCHARGE",
+      "field": "product_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GU01",
+      "module": "GYN_URINARY",
+      "field": "urine_burning",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GU02",
+      "module": "GYN_URINARY",
+      "field": "urine_frequency",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GU03",
+      "module": "GYN_URINARY",
+      "field": "urine_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GU04",
+      "module": "GYN_URINARY",
+      "field": "urine_retention",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GU05",
+      "module": "GYN_URINARY",
+      "field": "urine_leakage",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GU06",
+      "module": "GYN_URINARY",
+      "field": "pelvic_bulge",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GH01",
+      "module": "GYN_HORMONAL",
+      "field": "excess_hair",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GH02",
+      "module": "GYN_HORMONAL",
+      "field": "acne_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GH03",
+      "module": "GYN_HORMONAL",
+      "field": "scalp_hair_loss",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GH04",
+      "module": "GYN_HORMONAL",
+      "field": "weight_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GH05",
+      "module": "GYN_HORMONAL",
+      "field": "hormone_tests",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GH06",
+      "module": "GYN_HORMONAL",
+      "field": "family_hormone_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GN01",
+      "module": "GYN_MENOPAUSE",
+      "field": "menopause_period_status",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GN02",
+      "module": "GYN_MENOPAUSE",
+      "field": "hot_flushes",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GN03",
+      "module": "GYN_MENOPAUSE",
+      "field": "meno_sleep_mood",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GN04",
+      "module": "GYN_MENOPAUSE",
+      "field": "vaginal_dryness",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GN05",
+      "module": "GYN_MENOPAUSE",
+      "field": "hrt_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GN06",
+      "module": "GYN_MENOPAUSE",
+      "field": "post_meno_bleed",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GS01",
+      "module": "GYN_CONTRACEPTION",
+      "field": "contraception_goal",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GS02",
+      "module": "GYN_CONTRACEPTION",
+      "field": "current_contraception",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GS03",
+      "module": "GYN_CONTRACEPTION",
+      "field": "contraception_issue",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GS04",
+      "module": "GYN_CONTRACEPTION",
+      "field": "recent_unprotected_sex",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GS05",
+      "module": "GYN_CONTRACEPTION",
+      "field": "sti_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GS06",
+      "module": "GYN_CONTRACEPTION",
+      "field": "sexual_health_concern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GPREG01",
+      "module": "GYN_PREG",
+      "field": "pregnancy_status",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GPREG02",
+      "module": "GYN_PREG",
+      "field": "gestational_age",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GPREG03",
+      "module": "GYN_PREG",
+      "field": "postpartum_date",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GPREG04",
+      "module": "GYN_PREG",
+      "field": "pregnancy_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GPREG05",
+      "module": "GYN_PREG",
+      "field": "pregnancy_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GPREG06",
+      "module": "GYN_PREG",
+      "field": "pregnancy_head_vision",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GPREG07",
+      "module": "GYN_PREG",
+      "field": "pregnancy_fluid",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GPREG08",
+      "module": "GYN_PREG",
+      "field": "fetal_movement_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GPREG09",
+      "module": "GYN_PREG",
+      "field": "postpartum_heavy_bleed",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GPREG10",
+      "module": "GYN_PREG",
+      "field": "maternal_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GPREG11",
+      "module": "GYN_PREG",
+      "field": "maternal_leg_symptoms",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GPREG12",
+      "module": "GYN_PREG",
+      "field": "maternal_harm",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GPREG13",
+      "module": "GYN_PREG",
+      "field": "pregnancy_complications",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF01",
+      "module": "IVF_FERTILITY",
+      "field": "fertility_goal",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "IF02",
+      "module": "IVF_FERTILITY",
+      "field": "trying_duration",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF03",
+      "module": "IVF_FERTILITY",
+      "field": "prior_conception_attempts",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF04",
+      "module": "IVF_FERTILITY",
+      "field": "conception_method",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF05",
+      "module": "IVF_FERTILITY",
+      "field": "intercourse_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF06",
+      "module": "IVF_FERTILITY",
+      "field": "ovulation_tracking",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF07",
+      "module": "IVF_FERTILITY",
+      "field": "fertility_prior_assessment",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF08",
+      "module": "IVF_FERTILITY",
+      "field": "partner_involvement",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF09",
+      "module": "IVF_FERTILITY",
+      "field": "fertility_family_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IF10",
+      "module": "IVF_FERTILITY",
+      "field": "fertility_priority",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "IP01",
+      "module": "IVF_PARTNER",
+      "field": "partner_consent",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "IP02",
+      "module": "IVF_PARTNER",
+      "field": "partner_age",
+      "answer_type": "age_years",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IP03",
+      "module": "IVF_PARTNER",
+      "field": "partner_prior_children",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IP04",
+      "module": "IVF_PARTNER",
+      "field": "partner_semen_test",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IP05",
+      "module": "IVF_PARTNER",
+      "field": "partner_testicular_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IP06",
+      "module": "IVF_PARTNER",
+      "field": "partner_sexual_function",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IP07",
+      "module": "IVF_PARTNER",
+      "field": "partner_medicines",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IP08",
+      "module": "IVF_PARTNER",
+      "field": "partner_lifestyle",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IT01",
+      "module": "IVF_TESTS",
+      "field": "fertility_reports",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "IT02",
+      "module": "IVF_TESTS",
+      "field": "amh_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IT03",
+      "module": "IVF_TESTS",
+      "field": "hormone_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IT04",
+      "module": "IVF_TESTS",
+      "field": "ultrasound_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IT05",
+      "module": "IVF_TESTS",
+      "field": "tubal_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IT06",
+      "module": "IVF_TESTS",
+      "field": "uterine_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IT07",
+      "module": "IVF_TESTS",
+      "field": "fertility_genetic_reports",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH01",
+      "module": "IVF_HISTORY",
+      "field": "prior_fertility_treatment",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "IH02",
+      "module": "IVF_HISTORY",
+      "field": "previous_cycle_count",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH03",
+      "module": "IVF_HISTORY",
+      "field": "previous_cycle_outcome",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH04",
+      "module": "IVF_HISTORY",
+      "field": "previous_retrieval",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH05",
+      "module": "IVF_HISTORY",
+      "field": "previous_embryos",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH06",
+      "module": "IVF_HISTORY",
+      "field": "previous_complications",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH07",
+      "module": "IVF_HISTORY",
+      "field": "stored_material",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IH08",
+      "module": "IVF_HISTORY",
+      "field": "fertility_preservation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC01",
+      "module": "IVF_CYCLE",
+      "field": "current_cycle_stage",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "IC02",
+      "module": "IVF_CYCLE",
+      "field": "treating_clinic",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC03",
+      "module": "IVF_CYCLE",
+      "field": "stimulation_start",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC04",
+      "module": "IVF_CYCLE",
+      "field": "cycle_medications",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC05",
+      "module": "IVF_CYCLE",
+      "field": "missed_cycle_dose",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "IC06",
+      "module": "IVF_CYCLE",
+      "field": "monitoring_reports",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC07",
+      "module": "IVF_CYCLE",
+      "field": "trigger_timing",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC08",
+      "module": "IVF_CYCLE",
+      "field": "retrieval_date",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC09",
+      "module": "IVF_CYCLE",
+      "field": "retrieval_result",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC10",
+      "module": "IVF_CYCLE",
+      "field": "transfer_date",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC11",
+      "module": "IVF_CYCLE",
+      "field": "transfer_type",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC12",
+      "module": "IVF_CYCLE",
+      "field": "pregnancy_test_plan",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IC13",
+      "module": "IVF_CYCLE",
+      "field": "post_transfer_test",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "IS01",
+      "module": "IVF_SAFETY",
+      "field": "ivf_new_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS02",
+      "module": "IVF_SAFETY",
+      "field": "ivf_severe_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "IS03",
+      "module": "IVF_SAFETY",
+      "field": "ivf_bloating",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS04",
+      "module": "IVF_SAFETY",
+      "field": "ivf_rapid_weight",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS05",
+      "module": "IVF_SAFETY",
+      "field": "ivf_vomiting",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS06",
+      "module": "IVF_SAFETY",
+      "field": "ivf_reduced_urine",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS07",
+      "module": "IVF_SAFETY",
+      "field": "ivf_breath_chest",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "IS08",
+      "module": "IVF_SAFETY",
+      "field": "ivf_leg_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS09",
+      "module": "IVF_SAFETY",
+      "field": "ivf_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS10",
+      "module": "IVF_SAFETY",
+      "field": "ivf_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "IS11",
+      "module": "IVF_SAFETY",
+      "field": "ivf_faint_shoulder",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "IS12",
+      "module": "IVF_SAFETY",
+      "field": "ivf_clinic_contact",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PP01",
+      "module": "PED_PROFILE",
+      "field": "respondent",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PP02",
+      "module": "PED_PROFILE",
+      "field": "caregiver_relationship",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PP03",
+      "module": "PED_PROFILE",
+      "field": "caregiver_name",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PP04",
+      "module": "PED_PROFILE",
+      "field": "caregiver_authority",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": "manual_review_if_no_or_unknown"
+    },
+    {
+      "id": "PP05",
+      "module": "PED_PROFILE",
+      "field": "child_consent",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": "manual_review_if_no_or_unknown"
+    },
+    {
+      "id": "PP06",
+      "module": "PED_PROFILE",
+      "field": "patient_name",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PP07",
+      "module": "PED_PROFILE",
+      "field": "patient_sex",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PP08",
+      "module": "PED_PROFILE",
+      "field": "age",
+      "answer_type": "age_value_unit",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": "manual_review_if_unknown"
+    },
+    {
+      "id": "PP09",
+      "module": "PED_PROFILE",
+      "field": "visit_type",
+      "answer_type": "first_followup_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PP10",
+      "module": "PED_PROFILE",
+      "field": "child_present",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PP11",
+      "module": "PED_PROFILE",
+      "field": "child_can_answer",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PP12",
+      "module": "PED_PROFILE",
+      "field": "child_private_concern",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "PC01",
+      "module": "PED_CORE",
+      "field": "chief_complaint",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PC02",
+      "module": "PED_CORE",
+      "field": "associated_symptoms",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PC03",
+      "module": "PED_CORE",
+      "field": "activity_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PC04",
+      "module": "PED_CORE",
+      "field": "feeding_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PC05",
+      "module": "PED_CORE",
+      "field": "fluids",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PC06",
+      "module": "PED_CORE",
+      "field": "urine_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PC07",
+      "module": "PED_CORE",
+      "field": "sleep_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PC08",
+      "module": "PED_CORE",
+      "field": "caregiver_concern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PC09",
+      "module": "PED_CORE",
+      "field": "weight",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PC10",
+      "module": "PED_CORE",
+      "field": "sick_contacts",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PC11",
+      "module": "PED_CORE",
+      "field": "prior_consultation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P1",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PS01",
+      "module": "PED_SAFETY",
+      "field": "breathing_difficulty",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS02",
+      "module": "PED_SAFETY",
+      "field": "chest_indrawing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS03",
+      "module": "PED_SAFETY",
+      "field": "blue_colour",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS04",
+      "module": "PED_SAFETY",
+      "field": "new_confusion",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS05",
+      "module": "PED_SAFETY",
+      "field": "child_convulsion",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS06",
+      "module": "PED_SAFETY",
+      "field": "cannot_feed_drink",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS07",
+      "module": "PED_SAFETY",
+      "field": "vomits_everything",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PS08",
+      "module": "PED_SAFETY",
+      "field": "child_nonblanching_rash",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PS09",
+      "module": "PED_SAFETY",
+      "field": "child_unconsolable",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PS10",
+      "module": "PED_SAFETY",
+      "field": "child_poison_injury",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PF01",
+      "module": "PED_FEVER",
+      "field": "temperature_measured",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PF02",
+      "module": "PED_FEVER",
+      "field": "temperature_value",
+      "answer_type": "number",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PF03",
+      "module": "PED_FEVER",
+      "field": "temperature_unit",
+      "answer_type": "F_or_C",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PF04",
+      "module": "PED_FEVER",
+      "field": "measurement_time",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PF05",
+      "module": "PED_FEVER",
+      "field": "temperature_method",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PF06",
+      "module": "PED_FEVER",
+      "field": "fever_duration",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_review_if_five_days_or_more"
+    },
+    {
+      "id": "PF07",
+      "module": "PED_FEVER",
+      "field": "fever_felt",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PF08",
+      "module": "PED_FEVER",
+      "field": "recent_vaccine",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PF09",
+      "module": "PED_FEVER",
+      "field": "fever_rash",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "PF10",
+      "module": "PED_FEVER",
+      "field": "fever_behavior",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PR01",
+      "module": "PED_RESP",
+      "field": "cough_type",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PR02",
+      "module": "PED_RESP",
+      "field": "cough_onset",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PR03",
+      "module": "PED_RESP",
+      "field": "breathing_fast",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PR04",
+      "module": "PED_RESP",
+      "field": "noisy_breathing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PR05",
+      "module": "PED_RESP",
+      "field": "cough_feed",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PR06",
+      "module": "PED_RESP",
+      "field": "cough_choking",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PR07",
+      "module": "PED_RESP",
+      "field": "cough_night",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PR08",
+      "module": "PED_RESP",
+      "field": "nasal_symptoms",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PR09",
+      "module": "PED_RESP",
+      "field": "asthma_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PG01",
+      "module": "PED_GI",
+      "field": "vomiting_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PG02",
+      "module": "PED_GI",
+      "field": "green_bloody_vomit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PG03",
+      "module": "PED_GI",
+      "field": "diarrhoea_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PG04",
+      "module": "PED_GI",
+      "field": "stool_blood_mucus",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PG05",
+      "module": "PED_GI",
+      "field": "abdominal_pain_location",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PG06",
+      "module": "PED_GI",
+      "field": "severe_abdominal_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PG07",
+      "module": "PED_GI",
+      "field": "abdominal_distension",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PG08",
+      "module": "PED_GI",
+      "field": "last_urine",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PG09",
+      "module": "PED_GI",
+      "field": "dehydration_observed",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PG10",
+      "module": "PED_GI",
+      "field": "stool_constipation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PG11",
+      "module": "PED_GI",
+      "field": "gi_exposure",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PN01",
+      "module": "PED_NEWBORN",
+      "field": "birth_gestation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PN02",
+      "module": "PED_NEWBORN",
+      "field": "birth_weight",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PN03",
+      "module": "PED_NEWBORN",
+      "field": "birth_delivery",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PN04",
+      "module": "PED_NEWBORN",
+      "field": "nicu_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PN05",
+      "module": "PED_NEWBORN",
+      "field": "newborn_feeding",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PN06",
+      "module": "PED_NEWBORN",
+      "field": "feed_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PN07",
+      "module": "PED_NEWBORN",
+      "field": "newborn_wet_nappies",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PN08",
+      "module": "PED_NEWBORN",
+      "field": "newborn_jaundice",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PN09",
+      "module": "PED_NEWBORN",
+      "field": "jaundice_onset",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PN10",
+      "module": "PED_NEWBORN",
+      "field": "umbilical_concern",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PN11",
+      "module": "PED_NEWBORN",
+      "field": "newborn_stool",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "review_if_pale_stool"
+    },
+    {
+      "id": "PN12",
+      "module": "PED_NEWBORN",
+      "field": "newborn_temperature",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PD01",
+      "module": "PED_GROWTH",
+      "field": "growth_concern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PD02",
+      "module": "PED_GROWTH",
+      "field": "height",
+      "answer_type": "measurement",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PD03",
+      "module": "PED_GROWTH",
+      "field": "feeding_pattern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PD04",
+      "module": "PED_GROWTH",
+      "field": "feeding_difficulty",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PD05",
+      "module": "PED_GROWTH",
+      "field": "development_concern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PD06",
+      "module": "PED_GROWTH",
+      "field": "skill_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "PD07",
+      "module": "PED_GROWTH",
+      "field": "school_function",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PD08",
+      "module": "PED_GROWTH",
+      "field": "growth_records",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "PV01",
+      "module": "PED_PREVENTIVE",
+      "field": "vaccination_record",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PV02",
+      "module": "PED_PREVENTIVE",
+      "field": "vaccination_status",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PV03",
+      "module": "PED_PREVENTIVE",
+      "field": "vaccine_reaction_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PV04",
+      "module": "PED_PREVENTIVE",
+      "field": "conditions",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PV05",
+      "module": "PED_PREVENTIVE",
+      "field": "regular_medications",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PV06",
+      "module": "PED_PREVENTIVE",
+      "field": "allergies",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PV07",
+      "module": "PED_PREVENTIVE",
+      "field": "hospitalizations",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PV08",
+      "module": "PED_PREVENTIVE",
+      "field": "family_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "PM01",
+      "module": "PED_MED",
+      "field": "medicine_name",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PM02",
+      "module": "PED_MED",
+      "field": "medicine_strength",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PM03",
+      "module": "PED_MED",
+      "field": "dose",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PM04",
+      "module": "PED_MED",
+      "field": "last_dose",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PM05",
+      "module": "PED_MED",
+      "field": "frequency",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PM06",
+      "module": "PED_MED",
+      "field": "effect",
+      "answer_type": "text",
+      "field_scope": "medicine",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PM07",
+      "module": "PED_MED",
+      "field": "possible_overdose",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "medicine",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PK01",
+      "module": "PED_SKIN",
+      "field": "rash_location",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PK02",
+      "module": "PED_SKIN",
+      "field": "rash_character",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PK03",
+      "module": "PED_SKIN",
+      "field": "rash_itch_pain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PK04",
+      "module": "PED_SKIN",
+      "field": "rash_exposure",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PK05",
+      "module": "PED_SKIN",
+      "field": "allergic_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PK06",
+      "module": "PED_SKIN",
+      "field": "rash_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "PE01",
+      "module": "PED_EAR_THROAT",
+      "field": "ear_side",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PE02",
+      "module": "PED_EAR_THROAT",
+      "field": "ear_discharge",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "PE03",
+      "module": "PED_EAR_THROAT",
+      "field": "ear_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PE04",
+      "module": "PED_EAR_THROAT",
+      "field": "throat_pain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PE05",
+      "module": "PED_EAR_THROAT",
+      "field": "cannot_swallow",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "PU01",
+      "module": "PED_URINARY",
+      "field": "urine_burning",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "PU02",
+      "module": "PED_URINARY",
+      "field": "urine_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "PU03",
+      "module": "PED_URINARY",
+      "field": "urine_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "PU04",
+      "module": "PED_URINARY",
+      "field": "urine_fever_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GI01",
+      "module": "GI_CORE",
+      "field": "bowel_baseline",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI02",
+      "module": "GI_CORE",
+      "field": "bowel_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GI03",
+      "module": "GI_CORE",
+      "field": "meal_relation",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI04",
+      "module": "GI_CORE",
+      "field": "appetite",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI05",
+      "module": "GI_CORE",
+      "field": "unexplained_weight_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GI06",
+      "module": "GI_CORE",
+      "field": "gi_diagnosis_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI07",
+      "module": "GI_CORE",
+      "field": "gi_surgery",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI08",
+      "module": "GI_CORE",
+      "field": "gi_medicine_exposure",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI09",
+      "module": "GI_CORE",
+      "field": "gi_reports",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GI10",
+      "module": "GI_CORE",
+      "field": "gi_family_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "GA01",
+      "module": "GI_PAIN",
+      "field": "location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GA02",
+      "module": "GI_PAIN",
+      "field": "sudden_severe_pain",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GA03",
+      "module": "GI_PAIN",
+      "field": "pain_quality",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GA04",
+      "module": "GI_PAIN",
+      "field": "radiation",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GA05",
+      "module": "GI_PAIN",
+      "field": "pain_bowel_relation",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GA06",
+      "module": "GI_PAIN",
+      "field": "pain_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GA07",
+      "module": "GI_PAIN",
+      "field": "pain_faintness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GA08",
+      "module": "GI_PAIN",
+      "field": "pain_distension",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GA09",
+      "module": "GI_PAIN",
+      "field": "pain_urine",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GA10",
+      "module": "GI_PAIN",
+      "field": "pregnancy_possible",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GR01",
+      "module": "GI_REFLUX",
+      "field": "heartburn_location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GR02",
+      "module": "GI_REFLUX",
+      "field": "regurgitation",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GR03",
+      "module": "GI_REFLUX",
+      "field": "reflux_position",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GR04",
+      "module": "GI_REFLUX",
+      "field": "reflux_frequency",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GR05",
+      "module": "GI_REFLUX",
+      "field": "early_satiety",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GR06",
+      "module": "GI_REFLUX",
+      "field": "reflux_swallow",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GR07",
+      "module": "GI_REFLUX",
+      "field": "reflux_chest",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GR08",
+      "module": "GI_REFLUX",
+      "field": "reflux_previous_care",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GV01",
+      "module": "GI_VOMIT",
+      "field": "vomit_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GV02",
+      "module": "GI_VOMIT",
+      "field": "vomit_contents",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GV03",
+      "module": "GI_VOMIT",
+      "field": "vomit_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GV04",
+      "module": "GI_VOMIT",
+      "field": "green_vomit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GV05",
+      "module": "GI_VOMIT",
+      "field": "cannot_keep_fluids",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GV06",
+      "module": "GI_VOMIT",
+      "field": "vomit_meal_timing",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GV07",
+      "module": "GI_VOMIT",
+      "field": "reduced_urine",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GDIA01",
+      "module": "GI_DIARRHOEA",
+      "field": "stool_frequency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GDIA02",
+      "module": "GI_DIARRHOEA",
+      "field": "stool_consistency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GDIA03",
+      "module": "GI_DIARRHOEA",
+      "field": "stool_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GDIA04",
+      "module": "GI_DIARRHOEA",
+      "field": "diarrhoea_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GDIA05",
+      "module": "GI_DIARRHOEA",
+      "field": "diarrhoea_night",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GDIA06",
+      "module": "GI_DIARRHOEA",
+      "field": "food_water_exposure",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GDIA07",
+      "module": "GI_DIARRHOEA",
+      "field": "sick_contacts",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GDIA08",
+      "module": "GI_DIARRHOEA",
+      "field": "reduced_urine",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GDIA09",
+      "module": "GI_DIARRHOEA",
+      "field": "diarrhoea_dizziness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GT01",
+      "module": "GI_CONSTIP",
+      "field": "last_stool",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GT02",
+      "module": "GI_CONSTIP",
+      "field": "hard_stool",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GT03",
+      "module": "GI_CONSTIP",
+      "field": "straining",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GT04",
+      "module": "GI_CONSTIP",
+      "field": "no_stool_gas",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GT05",
+      "module": "GI_CONSTIP",
+      "field": "constip_vomit",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GT06",
+      "module": "GI_CONSTIP",
+      "field": "constip_new_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GT07",
+      "module": "GI_CONSTIP",
+      "field": "constip_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GB01",
+      "module": "GI_BLEED",
+      "field": "bleed_source",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GB02",
+      "module": "GI_BLEED",
+      "field": "black_tarry_stool",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GB03",
+      "module": "GI_BLEED",
+      "field": "heavy_rectal_bleed",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GB04",
+      "module": "GI_BLEED",
+      "field": "bleed_faint",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GB05",
+      "module": "GI_BLEED",
+      "field": "bleed_colour",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GB06",
+      "module": "GI_BLEED",
+      "field": "bleed_duration",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GB07",
+      "module": "GI_BLEED",
+      "field": "bleed_meds",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "GB08",
+      "module": "GI_BLEED",
+      "field": "rectal_pain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GLV01",
+      "module": "GI_LIVER",
+      "field": "jaundice",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GLV02",
+      "module": "GI_LIVER",
+      "field": "dark_urine_pale_stool",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GLV03",
+      "module": "GI_LIVER",
+      "field": "jaundice_itch",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GLV04",
+      "module": "GI_LIVER",
+      "field": "upper_abdominal_pain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GLV05",
+      "module": "GI_LIVER",
+      "field": "liver_fever",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "GLV06",
+      "module": "GI_LIVER",
+      "field": "liver_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GLV07",
+      "module": "GI_LIVER",
+      "field": "liver_confusion",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GLV08",
+      "module": "GI_LIVER",
+      "field": "liver_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GLV09",
+      "module": "GI_LIVER",
+      "field": "alcohol",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GLV10",
+      "module": "GI_LIVER",
+      "field": "liver_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH01",
+      "module": "GI_CHRONIC",
+      "field": "bloating_pattern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH02",
+      "module": "GI_CHRONIC",
+      "field": "alternating_bowel",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH03",
+      "module": "GI_CHRONIC",
+      "field": "bowel_urgency",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH04",
+      "module": "GI_CHRONIC",
+      "field": "food_trigger",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH05",
+      "module": "GI_CHRONIC",
+      "field": "night_bowel",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH06",
+      "module": "GI_CHRONIC",
+      "field": "prior_ibd_ibs",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GCH07",
+      "module": "GI_CHRONIC",
+      "field": "persistent_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GCH08",
+      "module": "GI_CHRONIC",
+      "field": "persistent_weight_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GSW01",
+      "module": "GI_SWALLOW",
+      "field": "swallow_type",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "GSW02",
+      "module": "GI_SWALLOW",
+      "field": "food_stuck",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GSW03",
+      "module": "GI_SWALLOW",
+      "field": "cannot_swallow",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "GSW04",
+      "module": "GI_SWALLOW",
+      "field": "swallow_worsening",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "GSW05",
+      "module": "GI_SWALLOW",
+      "field": "pain_swallowing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "GSW06",
+      "module": "GI_SWALLOW",
+      "field": "swallow_weight_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DC01",
+      "module": "DERM_CORE",
+      "field": "location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DC02",
+      "module": "DERM_CORE",
+      "field": "skin_appearance",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DC03",
+      "module": "DERM_CORE",
+      "field": "itch_pain",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DC04",
+      "module": "DERM_CORE",
+      "field": "skin_spread",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DC05",
+      "module": "DERM_CORE",
+      "field": "skin_trigger",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DC06",
+      "module": "DERM_CORE",
+      "field": "skin_recurrence",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DC07",
+      "module": "DERM_CORE",
+      "field": "skin_product_history",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DC08",
+      "module": "DERM_CORE",
+      "field": "skin_prior_diagnosis",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DC09",
+      "module": "DERM_CORE",
+      "field": "skin_impact",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DC10",
+      "module": "DERM_CORE",
+      "field": "skin_previous_tests",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "DS01",
+      "module": "DERM_SAFETY",
+      "field": "allergic_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "DS02",
+      "module": "DERM_SAFETY",
+      "field": "rash_breathing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "DS03",
+      "module": "DERM_SAFETY",
+      "field": "skin_peeling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "DS04",
+      "module": "DERM_SAFETY",
+      "field": "rash_mucosal",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "DS05",
+      "module": "DERM_SAFETY",
+      "field": "rash_nonfading",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "DS06",
+      "module": "DERM_SAFETY",
+      "field": "skin_severe_spread",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "DS07",
+      "module": "DERM_SAFETY",
+      "field": "skin_fever_unwell",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "DS08",
+      "module": "DERM_SAFETY",
+      "field": "rash_new_medicine",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DS09",
+      "module": "DERM_SAFETY",
+      "field": "skin_eye_symptoms",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "DA01",
+      "module": "DERM_ACNE",
+      "field": "acne_distribution",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DA02",
+      "module": "DERM_ACNE",
+      "field": "acne_type",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DA03",
+      "module": "DERM_ACNE",
+      "field": "acne_scarring",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DA04",
+      "module": "DERM_ACNE",
+      "field": "acne_cycle",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "DA05",
+      "module": "DERM_ACNE",
+      "field": "acne_products",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DA06",
+      "module": "DERM_ACNE",
+      "field": "acne_treatment",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DD01",
+      "module": "DERM_DRY",
+      "field": "scale_dryness",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DD02",
+      "module": "DERM_DRY",
+      "field": "dry_distribution",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DD03",
+      "module": "DERM_DRY",
+      "field": "dry_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DD04",
+      "module": "DERM_DRY",
+      "field": "atopy_history",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DD05",
+      "module": "DERM_DRY",
+      "field": "dry_infected",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "DD06",
+      "module": "DERM_DRY",
+      "field": "skin_joint_symptoms",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "DU01",
+      "module": "DERM_ALLERGY",
+      "field": "itch_distribution",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DU02",
+      "module": "DERM_ALLERGY",
+      "field": "hive_pattern",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DU03",
+      "module": "DERM_ALLERGY",
+      "field": "reaction_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DU04",
+      "module": "DERM_ALLERGY",
+      "field": "itch_night",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DU05",
+      "module": "DERM_ALLERGY",
+      "field": "itch_contacts",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DU06",
+      "module": "DERM_ALLERGY",
+      "field": "itch_without_rash",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DI01",
+      "module": "DERM_INFECTION",
+      "field": "skin_warm_swollen",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "DI02",
+      "module": "DERM_INFECTION",
+      "field": "skin_discharge",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "DI03",
+      "module": "DERM_INFECTION",
+      "field": "ring_like_patch",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DI04",
+      "module": "DERM_INFECTION",
+      "field": "skin_injury_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DI05",
+      "module": "DERM_INFECTION",
+      "field": "painful_blisters",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DI06",
+      "module": "DERM_INFECTION",
+      "field": "immune_risk",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "DI07",
+      "module": "DERM_INFECTION",
+      "field": "skin_infection_recurrent",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DP01",
+      "module": "DERM_PIGMENT",
+      "field": "pigment_type",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DP02",
+      "module": "DERM_PIGMENT",
+      "field": "pigment_onset",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DP03",
+      "module": "DERM_PIGMENT",
+      "field": "pigment_symmetry",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DP04",
+      "module": "DERM_PIGMENT",
+      "field": "pigment_hair",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DP05",
+      "module": "DERM_PIGMENT",
+      "field": "pigment_progress",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DL01",
+      "module": "DERM_LESION",
+      "field": "lesion_new",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DL02",
+      "module": "DERM_LESION",
+      "field": "lesion_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DL03",
+      "module": "DERM_LESION",
+      "field": "lesion_bleeding",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DL04",
+      "module": "DERM_LESION",
+      "field": "nonhealing_sore",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DL05",
+      "module": "DERM_LESION",
+      "field": "lesion_history",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DH01",
+      "module": "DERM_HAIR",
+      "field": "hair_pattern",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DH02",
+      "module": "DERM_HAIR",
+      "field": "hair_onset",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DH03",
+      "module": "DERM_HAIR",
+      "field": "hair_shedding",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DH04",
+      "module": "DERM_HAIR",
+      "field": "hair_other_sites",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DH05",
+      "module": "DERM_HAIR",
+      "field": "hair_recent_events",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DH06",
+      "module": "DERM_HAIR",
+      "field": "hair_postpartum",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Optional",
+      "action_rule": ""
+    },
+    {
+      "id": "DH07",
+      "module": "DERM_HAIR",
+      "field": "hair_family",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DH08",
+      "module": "DERM_HAIR",
+      "field": "hair_care",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DSC01",
+      "module": "DERM_SCALP",
+      "field": "scalp_flaking",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DSC02",
+      "module": "DERM_SCALP",
+      "field": "scalp_itch_pain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DSC03",
+      "module": "DERM_SCALP",
+      "field": "scalp_sores",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DSC04",
+      "module": "DERM_SCALP",
+      "field": "scalp_patch_loss",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DSC05",
+      "module": "DERM_SCALP",
+      "field": "scalp_products",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DN01",
+      "module": "DERM_NAIL",
+      "field": "nail_site",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "DN02",
+      "module": "DERM_NAIL",
+      "field": "nail_appearance",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "DN03",
+      "module": "DERM_NAIL",
+      "field": "nail_pain_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DN04",
+      "module": "DERM_NAIL",
+      "field": "nail_dark_mark",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "DN05",
+      "module": "DERM_NAIL",
+      "field": "nail_exposure",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC01",
+      "module": "CARD_CORE",
+      "field": "cardiac_diagnosis_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CC02",
+      "module": "CARD_CORE",
+      "field": "cardiac_activity_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC03",
+      "module": "CARD_CORE",
+      "field": "cardiac_hospital_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC04",
+      "module": "CARD_CORE",
+      "field": "cardiac_diabetes",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC05",
+      "module": "CARD_CORE",
+      "field": "cholesterol_history",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC06",
+      "module": "CARD_CORE",
+      "field": "cardiac_family_early",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC07",
+      "module": "CARD_CORE",
+      "field": "smoking_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CC08",
+      "module": "CARD_CORE",
+      "field": "cardiac_medication_change",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CS01",
+      "module": "CARD_SAFETY",
+      "field": "chest_pressure",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CS02",
+      "module": "CARD_SAFETY",
+      "field": "breathing_difficulty",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CS03",
+      "module": "CARD_SAFETY",
+      "field": "loss_consciousness",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CS04",
+      "module": "CARD_SAFETY",
+      "field": "stroke_signs",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CS05",
+      "module": "CARD_SAFETY",
+      "field": "sudden_severe_chest_back",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CS06",
+      "module": "CARD_SAFETY",
+      "field": "cardiac_blue_colour",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CX01",
+      "module": "CARD_CHEST",
+      "field": "location",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CX02",
+      "module": "CARD_CHEST",
+      "field": "pain_quality",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CX03",
+      "module": "CARD_CHEST",
+      "field": "chest_last_episode",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "review_recent_chest_episode"
+    },
+    {
+      "id": "CX04",
+      "module": "CARD_CHEST",
+      "field": "chest_duration",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CX05",
+      "module": "CARD_CHEST",
+      "field": "radiation",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "review_recent_chest_episode"
+    },
+    {
+      "id": "CX06",
+      "module": "CARD_CHEST",
+      "field": "chest_exertion",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CX07",
+      "module": "CARD_CHEST",
+      "field": "chest_relief",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CX08",
+      "module": "CARD_CHEST",
+      "field": "chest_associated",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "review_recent_chest_episode"
+    },
+    {
+      "id": "CX09",
+      "module": "CARD_CHEST",
+      "field": "chest_pattern_change",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "CX10",
+      "module": "CARD_CHEST",
+      "field": "chest_prior_angina",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CR01",
+      "module": "CARD_PALP",
+      "field": "palp_character",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CR02",
+      "module": "CARD_PALP",
+      "field": "palp_ongoing",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CR03",
+      "module": "CARD_PALP",
+      "field": "palp_associated",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CR04",
+      "module": "CARD_PALP",
+      "field": "palp_duration",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CR05",
+      "module": "CARD_PALP",
+      "field": "palp_frequency",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CR06",
+      "module": "CARD_PALP",
+      "field": "palp_start_stop",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CR07",
+      "module": "CARD_PALP",
+      "field": "palp_trigger",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CR08",
+      "module": "CARD_PALP",
+      "field": "palp_measured_pulse",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CR09",
+      "module": "CARD_PALP",
+      "field": "palp_prior_rhythm",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CB01",
+      "module": "CARD_BREATH",
+      "field": "breath_onset",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CB02",
+      "module": "CARD_BREATH",
+      "field": "breath_sudden",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "CB03",
+      "module": "CARD_BREATH",
+      "field": "breath_rest",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "review_if_present"
+    },
+    {
+      "id": "CB04",
+      "module": "CARD_BREATH",
+      "field": "breath_lying",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "CB05",
+      "module": "CARD_BREATH",
+      "field": "breath_night",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_clinician_review"
+    },
+    {
+      "id": "CB06",
+      "module": "CARD_BREATH",
+      "field": "breath_pillows",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CB07",
+      "module": "CARD_BREATH",
+      "field": "breath_cough_blood",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CB08",
+      "module": "CARD_BREATH",
+      "field": "breath_leg_swelling",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CF01",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_type",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CF02",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_context",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CF03",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_exercise_rest",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CF04",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_associated",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CF05",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_recovery",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "review_faint_recovery"
+    },
+    {
+      "id": "CF06",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_injury",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "symptom",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "review_if_present"
+    },
+    {
+      "id": "CF07",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_witness",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CF08",
+      "module": "CARD_SYNCOPE",
+      "field": "faint_recurrence",
+      "answer_type": "text",
+      "field_scope": "symptom",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CW01",
+      "module": "CARD_SWELL",
+      "field": "swelling_location",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CW02",
+      "module": "CARD_SWELL",
+      "field": "swelling_side",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CW03",
+      "module": "CARD_SWELL",
+      "field": "one_leg_painful",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "CW04",
+      "module": "CARD_SWELL",
+      "field": "swelling_chest_breath",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CW05",
+      "module": "CARD_SWELL",
+      "field": "swelling_progress",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CW06",
+      "module": "CARD_SWELL",
+      "field": "rapid_weight_gain",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "prompt_review_if_present"
+    },
+    {
+      "id": "CW07",
+      "module": "CARD_SWELL",
+      "field": "swelling_position",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CW08",
+      "module": "CARD_SWELL",
+      "field": "clot_risk_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CP01",
+      "module": "CARD_BP",
+      "field": "bp_history",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CP02",
+      "module": "CARD_BP",
+      "field": "bp_reading",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "evaluate_bp_reading"
+    },
+    {
+      "id": "CP03",
+      "module": "CARD_BP",
+      "field": "bp_reading_time",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CP04",
+      "module": "CARD_BP",
+      "field": "bp_reading_context",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CP05",
+      "module": "CARD_BP",
+      "field": "bp_symptoms",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Yes",
+      "action_rule": "emergency"
+    },
+    {
+      "id": "CP06",
+      "module": "CARD_BP",
+      "field": "bp_usual_range",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CP07",
+      "module": "CARD_BP",
+      "field": "bp_medications",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CP08",
+      "module": "CARD_BP",
+      "field": "bp_low_symptoms",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "CH01",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_followup_reason",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CH02",
+      "module": "CARD_FOLLOWUP",
+      "field": "prior_heart_event",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CH03",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_procedures",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CH04",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_device",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CH05",
+      "module": "CARD_FOLLOWUP",
+      "field": "device_shock",
+      "answer_type": "yes_no_unknown",
+      "field_scope": "case",
+      "priority": "P0",
+      "required": "Conditional",
+      "action_rule": "immediate_in_person_review"
+    },
+    {
+      "id": "CH06",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_new_symptoms",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Yes",
+      "action_rule": ""
+    },
+    {
+      "id": "CH07",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_med_adverse",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CH08",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_report",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    },
+    {
+      "id": "CH09",
+      "module": "CARD_FOLLOWUP",
+      "field": "cardiac_plan",
+      "answer_type": "text",
+      "field_scope": "case",
+      "priority": "P2",
+      "required": "Conditional",
+      "action_rule": ""
+    }
+  ]
+}

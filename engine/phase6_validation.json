@@ -1,0 +1,48 @@
+{
+  "release": "2.2",
+  "phase": "6-reference-simulation",
+  "original_source_files_byte_identical": 16,
+  "questions_preserved": 756,
+  "rules_preserved": 109,
+  "acceptance_catalogue_preserved": 287,
+  "full_acceptance_scenarios_completed": 0,
+  "baseline": {
+    "pass": 23,
+    "total": 27
+  },
+  "final": {
+    "pass": 27,
+    "total": 27
+  },
+  "regression": {
+    "pass": 104,
+    "total": 104
+  },
+  "unaided_challenge": {
+    "pass": 2,
+    "total": 8,
+    "failures": [
+      "T176",
+      "T178",
+      "T179",
+      "T228",
+      "T234",
+      "T242"
+    ]
+  },
+  "fictional_turns_logged": 75,
+  "scope": "Scripted fixture annotations and simulated external review; no live LLM, clinician, audio, real document storage, patient or delivery. Unaided entry probes are not complete acceptance tests.",
+  "fixes": [
+    "Retain existing higher escalation and persist stronger later escalation for authorized encounters",
+    "Check sensitive-intake consent for exact reviewed reproductive complaint labels before committing structured evidence",
+    "Correct fixture expectation: four authorized family profiles; father excluded"
+  ],
+  "remaining": [
+    "Unaided safety sentinel misses source cases; no clinical clearance or autonomous deployment",
+    "General-consented raw transcript may contain sensitive complaint before classification; pre-storage minimization and consent architecture required",
+    "Adult proxy wording, sensitive adolescent/IVF partner and obstetric workflows not implemented",
+    "Only GP completed full scripted workflow; other specialties tested for routing plus two follow-ups",
+    "Full semantic extraction, applicability review, clinician and bilingual validation pending",
+    "Live backend, document bytes, OCR, authentication, persistence, voice and doctor delivery pending"
+  ]
+}

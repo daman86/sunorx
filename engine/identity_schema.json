@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SunoRx V2.1 Phase 4 identity_schema",
+  "type": "object",
+  "properties": {
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "preferred_language": {
+            "enum": [
+              "en",
+              "hi",
+              "hinglish"
+            ]
+          },
+          "adult_verified": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "revoked",
+              "expired"
+            ]
+          },
+          "fictional": {
+            "const": true
+          }
+        },
+        "required": [
+          "user_id",
+          "display_name",
+          "preferred_language",
+          "adult_verified",
+          "status",
+          "fictional"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "patients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "age_value": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "age_unit": {
+            "anyOf": [
+              {
+                "enum": [
+                  "days",
+                  "months",
+                  "years"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "age_as_of": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fictional": {
+            "const": true
+          }
+        },
+        "required": [
+          "patient_id",
+          "display_label",
+          "age_value",
+          "age_unit",
+          "age_as_of",
+          "fictional"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "access_grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "user_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "patient_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "enum": [
+              "self",
+              "spouse",
+              "mother",
+              "father",
+              "child",
+              "other",
+              "partner"
+            ]
+          },
+          "authority_basis": {
+            "enum": [
+              "self",
+              "adult_patient_permission",
+              "authorized_caregiver",
+              "clinician_managed"
+            ]
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "record",
+                "read_history",
+                "share_summary",
+                "sensitive_intake",
+                "partner_intake"
+              ]
+            }
+          },
+          "status": {
+            "enum": [
+              "active",
+              "revoked",
+              "expired"
+            ]
+          },
+          "consent_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "grant_id",
+          "user_id",
+          "patient_id",
+          "relationship",
+          "authority_basis",
+          "permissions",
+          "status",
+          "consent_ref",
+          "issued_at",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "consents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "consent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "user_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "patient_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "purpose": {
+            "enum": [
+              "intake_record",
+              "history_access",
+              "summary_share",
+              "sensitive_intake",
+              "partner_intake",
+              "voice_personalization"
+            ]
+          },
+          "status": {
+            "enum": [
+              "active",
+              "revoked",
+              "expired"
+            ]
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "consent_id",
+          "user_id",
+          "patient_id",
+          "purpose",
+          "status",
+          "timestamp",
+          "version",
+          "expires_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "speaker_profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "speaker_profile_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "user_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_template_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "active",
+              "revoked",
+              "expired"
+            ]
+          },
+          "simulated": {
+            "const": true
+          }
+        },
+        "required": [
+          "speaker_profile_id",
+          "user_id",
+          "consent_id",
+          "protected_template_ref",
+          "model_version",
+          "status",
+          "simulated"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "accounts",
+    "patients",
+    "access_grants",
+    "consents",
+    "speaker_profiles"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,106 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 16,
+  "components": [
+    {
+      "component": "Purpose",
+      "developer_contract": "Optional returning-speaker recognition and authorised family patient selection before information-first intake. Speech-to-text transcribes words; speaker matching estimates whether voice resembles an explicitly enrolled account speaker. They are separate functions.",
+      "expected_behavior_acceptance": "Never infer patient identity from speaker identity or voice.",
+      "source_row": 2
+    },
+    {
+      "component": "Account identity",
+      "developer_contract": "Use authenticated account/session (e.g. passkey or secure sign-in); reauthenticate when risk requires. Voice similarity cannot authenticate, unlock accounts or grant access to medical data. Never search across unrelated accounts.",
+      "expected_behavior_acceptance": "Unauthenticated or expired session -> neutral greeting and sign-in; emergency help still available.",
+      "source_row": 3
+    },
+    {
+      "component": "Voice enrollment (future)",
+      "developer_contract": "Offer optional, separate adult opt-in after account authentication. Explain purpose, limits, retention, revocation and alternatives. Capture intentional nonmedical sample only; derive protected speaker template using evaluated model. No silent enrollment from consultations, no minors' voice templates, no third-party enrollment, no reuse for unrelated purposes. Raw sample discarded after approved derivation unless independently justified and consented.",
+      "expected_behavior_acceptance": "Enrollment not required to use product. Record versioned consent; no audio or templates in Google Sheet. Prototype uses mock match state only.",
+      "source_row": 4
+    },
+    {
+      "component": "Returning speaker (future)",
+      "developer_contract": "On active authenticated session and explicit enabled consent, compare live sample only against eligible enrolled account speaker template. Treat score as probabilistic; model/version, quality and thresholds must be empirically calibrated across devices and languages. Reject ambiguous, low-quality, multiple or suspicious matches; replay/synthetic voice risk must be tested. No auto-enrollment.",
+      "expected_behavior_acceptance": "Match -> optional personalized greeting after confirming speaker/context; no match -> neutral greeting, manual speaker confirmation or secure sign-in as appropriate; never reveal candidate identities to unknown speaker.",
+      "source_row": 5
+    },
+    {
+      "component": "Family profile directory",
+      "developer_contract": "Store account_id/user_id separately from patient_id. Each patient has their own profile and consultation history. Relationship labels are user-provided and editable; adult relationship alone grants no access. Use separate scoped, time-bound/revocable authorization records for each patient and operation. Child access requires authorized caregiver pathway.",
+      "expected_behavior_acceptance": "Only list approved display labels in a verified session where appropriate and private; no medical conditions announced during greeting.",
+      "source_row": 6
+    },
+    {
+      "component": "Patient selection",
+      "developer_contract": "After verified account and speaker confirmation, offer authorised profiles: yourself / spouse / mother / father / another person, based only on actual links. Ask who today's consultation concerns; accept natural response, not forced menu. Confirm selected patient before fetching any history; if ambiguous or duplicate labels, clarify using minimal permitted identifiers.",
+      "expected_behavior_acceptance": "Do not auto-select most recent patient, merge family histories or suggest nonexistent relationships. New profile requires consent/authority.",
+      "source_row": 7
+    },
+    {
+      "component": "Visit selection",
+      "developer_contract": "After explicit patient selection and access check, ask whether new concern or follow-up. For follow-up, present minimal permitted prior-visit references only with consent; select correct consultation_id; create new encounter linked to prior case. For new concern create separate consultation_id. No assumption that the previous condition still applies.",
+      "expected_behavior_acceptance": "Patient-specific relevant history only; revalidate medication, symptoms and safety anew. Unavailable history -> ordinary intake.",
+      "source_row": 8
+    },
+    {
+      "component": "Mid-session patient/speaker switch",
+      "developer_contract": "If speaker changes or patient changes, pause routine data association; verify authority and clarify subject. Close/park current case without mixing fields; start or resume another separately authorized encounter. Distinguish speaker turns from patient facts; diarization if later enabled may label turns, not prove identity.",
+      "expected_behavior_acceptance": "Separate patient IDs and scoped evidence. Multiple family members -> separate consultations. Safety override always active.",
+      "source_row": 9
+    },
+    {
+      "component": "Data architecture",
+      "developer_contract": "Account(user_id, display_name, preferred_language); SpeakerProfile(speaker_profile_id, user_id, consent_id, protected_template_ref, model_version, status); Patient(patient_id, display_label, demographics); AccessGrant(grant_id, user_id, patient_id, relationship, scope, expiry, status, consent_ref); Encounter(encounter_id, patient_id, respondent_user_id, previous_encounter_id, status); Evidence(turn_id, encounter_id, subject_id, speaker_ref, quote, timestamp, certainty); Consent(consent_id, purpose, status, timestamp, version).",
+      "expected_behavior_acceptance": "Keep protected templates isolated from health records; no biometric values in clinical brief, prompts, logs or this knowledge bank.",
+      "source_row": 10
+    },
+    {
+      "component": "Security and privacy",
+      "developer_contract": "Encrypt data in transit/at rest, separate template storage and clinical records, least privilege, server-side access control on every fetch/write/share, audit access without voice samples, avoid revealing identities or health details to bystanders. No real patient data in hackathon demo. Revocation disables matching and removes template according to applicable policy; separately manage medical record retention and access grants. Obtain local privacy/legal/security review before launch.",
+      "expected_behavior_acceptance": "No profile enumeration or health data on unauthenticated, uncertain or unauthorized sessions; manual nonbiometric alternative always available.",
+      "source_row": 11
+    },
+    {
+      "component": "Multilingual example — first visit",
+      "developer_contract": "EN: Is this consultation for you or someone else? | HI: यह परामर्श आपके लिए है या किसी और के लिए? | Hinglish: Consultation aapke liye hai ya kisi aur ke liye? After account verified and permission, offer optional voice personalization separately.",
+      "expected_behavior_acceptance": "Information-first flow unchanged; no mandatory voice enrollment.",
+      "source_row": 12
+    },
+    {
+      "component": "Multilingual example — returning verified user",
+      "developer_contract": "EN: Welcome back, {display_name}. Is today's consultation for you, one of your authorised family profiles, or someone else? | HI: फिर से स्वागत है, {display_name}। आज का परामर्श आपके लिए है, परिवार के किसी अधिकृत सदस्य के लिए या किसी और के लिए? | Hinglish: Welcome back, {display_name}. Aaj consultation aapke liye hai, kisi authorised family member ke liye ya kisi aur ke liye? Use permitted labels only after appropriate confirmation and privacy context.",
+      "expected_behavior_acceptance": "No health details in greeting; offer only linked profiles; confirm subject before accessing records.",
+      "source_row": 13
+    },
+    {
+      "component": "Multilingual example — after patient selection",
+      "developer_contract": "EN: Is this a new concern or a follow-up for this patient? | HI: क्या इस मरीज़ के लिए कोई नई तकलीफ़ है या पिछली मुलाकात का फॉलो-अप? | Hinglish: Is patient ke liye new concern hai ya previous visit ka follow-up?",
+      "expected_behavior_acceptance": "Ask case choice, then read only selected patient's authorized relevant history.",
+      "source_row": 14
+    },
+    {
+      "component": "Multilingual example — uncertain speaker",
+      "developer_contract": "EN: I couldn't confirm who is speaking. Please confirm your account or continue without voice recognition. | HI: मैं बोलने वाले की पहचान की पुष्टि नहीं कर पाया। कृपया अपने अकाउंट की पुष्टि करें या आवाज़ पहचान के बिना जारी रखें। | Hinglish: Main speaker ko confirm nahi kar paaya. Please account confirm karein ya voice recognition ke bina continue karein.",
+      "expected_behavior_acceptance": "No name or family list until verified and permitted.",
+      "source_row": 15
+    },
+    {
+      "component": "Implementation stages",
+      "developer_contract": "Stage A: authenticated mock account + fictional family profiles, patient chooser, encounter links, authorization test fixtures. Stage B: optional adult voice enrollment/matching PoC with consent and calibrated evaluation (e.g. SpeechBrain ECAPA candidate, no vendor selected). Stage C: hardened privacy/security, replay/deepfake tests, device/noise/language tests, authorization review, real-use approval. NIST SP 800-63B-4 prohibits voice biometric comparison for authentication; matching here is non-security personalization only.",
+      "expected_behavior_acceptance": "Stage A is demo target, not completed code. Stage B/C pending. No accuracy or delivery claims.",
+      "source_row": 16
+    },
+    {
+      "component": "Acceptance metrics",
+      "developer_contract": "Evaluate speaker false matches/nonmatches, ambiguity/noise, replay/synthetic attempts, device/language changes, consent opt-out, cross-patient leakage, unauthorized history fetches, correct patient/encounter selection and emergency latency. Require zero unauthorized disclosures in evaluated fixtures; measured rates not assumed.",
+      "expected_behavior_acceptance": "T250–T265 defined, not run; no model or clinical validation yet.",
+      "source_row": 17
+    }
+  ]
+}

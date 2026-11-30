@@ -1,0 +1,70 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 12,
+  "entries": [
+    {
+      "label": "SunoRx Intelligence Pack",
+      "value": "V2.1 | Information-first hybrid + returning-user identity & family profiles | 8 specialties incl. IVF | EN / HI / Hinglish drafts | Fictional cases",
+      "source_row": 1
+    },
+    {
+      "label": "Scope",
+      "value": "74 previous modules plus 9 Cardiology modules. Initial eight-specialty bank prepared. Child-specific intake, pregnancy limited clinician handover, unsupported complaints human review.",
+      "source_row": 2
+    },
+    {
+      "label": "Questions",
+      "value": "756 unique question IDs × 3 language versions; 2268 question texts; pending clinician/bilingual review.",
+      "source_row": 3
+    },
+    {
+      "label": "Routes",
+      "value": "83 specialty-specific or supporting modules + shared intake + human review.",
+      "source_row": 4
+    },
+    {
+      "label": "Tests",
+      "value": "265 acceptance cases, Not run; includes 16 identity, family authorization and longitudinal-memory scenarios.",
+      "source_row": 5
+    },
+    {
+      "label": "How to use",
+      "value": "Read Engine flow and Identity & family first, then active Questions, Routing, Conversation rules and Summary schema. Implement validated extraction, scoped state, patient authorization and safety in code; sheet edits do not auto-sync.",
+      "source_row": 6
+    },
+    {
+      "label": "Safety",
+      "value": "Fictional adult and child demos only. No diagnosis, treatment, prescription, medication calculations or autonomous dispatch. Clinician validation required.",
+      "source_row": 7
+    },
+    {
+      "label": "Integration",
+      "value": "756 medical question records unchanged; rules R94–R102 add returning-user identity, authorized family profiles and optional non-security speaker recognition. Mock identity demo proposed; actual recognition/backend integration and tests pending.",
+      "source_row": 8
+    },
+    {
+      "label": "Sources",
+      "value": "References inform draft; not endorsement or clinical approval.",
+      "source_row": 9
+    },
+    {
+      "label": "Archive",
+      "value": "Original V1 tabs retained as hidden Archive V1 sheets; never load them in active runtime.",
+      "source_row": 10
+    },
+    {
+      "label": "Expansion",
+      "value": "Add specialty modules and tests; reuse COMMON questions and shared question IDs. Hindi/Hinglish populated; enable only after review/testing.",
+      "source_row": 11
+    },
+    {
+      "label": "Target",
+      "value": "Target 3–5 minute adaptive intake; measure actual duration, question count and safety latency. Never trade required safety for speed.",
+      "source_row": 12
+    }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 105,
+  "sources": [
+    {
+      "id": "F",
+      "url": "https://www.nhs.uk/symptoms/fever-in-adults/",
+      "use": "Adult fever background and worsening",
+      "source_row": 2
+    },
+    {
+      "id": "A",
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "use": "Injury history and warning signs",
+      "source_row": 3
+    },
+    {
+      "id": "S",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/sepsis/",
+      "use": "Emergency concern examples",
+      "source_row": 4
+    },
+    {
+      "id": "E",
+      "url": "https://www.mha.gov.in/emergency-response-support-system-erss",
+      "use": "India emergency number",
+      "source_row": 5
+    },
+    {
+      "id": "B",
+      "url": "https://www.nhs.uk/conditions/broken-ankle/",
+      "use": "Ankle warning signs",
+      "source_row": 6
+    },
+    {
+      "id": "HIST",
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK534249/",
+      "use": "General clinical history structure; source-informed draft",
+      "source_row": 7
+    },
+    {
+      "id": "RESP",
+      "url": "https://www.nhs.uk/conditions/respiratory-tract-infection/",
+      "use": "Respiratory symptom context",
+      "source_row": 8
+    },
+    {
+      "id": "THROAT",
+      "url": "https://www.nhs.uk/symptoms/sore-throat/",
+      "use": "Throat symptoms and inability to swallow",
+      "source_row": 9
+    },
+    {
+      "id": "DENGUE",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+      "use": "Fever-associated warning signs; not a disease diagnosis",
+      "source_row": 10
+    },
+    {
+      "id": "STROKE",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "use": "Sudden neurological warning signs",
+      "source_row": 11
+    },
+    {
+      "id": "BLOOD",
+      "url": "https://www.nhs.uk/symptoms/coughing-up-blood/",
+      "use": "Coughing blood; urgent/emergency escalation",
+      "source_row": 12
+    },
+    {
+      "id": "ORTHO_J",
+      "url": "https://www.nhs.uk/symptoms/joint-pain/",
+      "use": "Joint pain and hot/swollen joint warning signs",
+      "source_row": 13
+    },
+    {
+      "id": "ORTHO_S",
+      "url": "https://www.nhs.uk/conditions/septic-arthritis/",
+      "use": "Urgent joint infection warning signs; no diagnosis",
+      "source_row": 14
+    },
+    {
+      "id": "ORTHO_BACK",
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "use": "Back pain and emergency neurological warning signs",
+      "source_row": 15
+    },
+    {
+      "id": "ORTHO_BACK_H",
+      "url": "https://www.cuh.nhs.uk/patient-information/back-pain/",
+      "use": "Back pain associated history and risk factors",
+      "source_row": 16
+    },
+    {
+      "id": "ORTHO_ANKLE",
+      "url": "https://www.nhs.uk/symptoms/foot-pain/ankle-pain/",
+      "use": "Ankle and foot symptom history",
+      "source_row": 17
+    },
+    {
+      "id": "ORTHO_KNEE",
+      "url": "https://www.nhs.uk/symptoms/knee-pain/",
+      "use": "Knee symptoms, locking and swelling",
+      "source_row": 18
+    },
+    {
+      "id": "ORTHO_NECK",
+      "url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+      "use": "Neck and neurological warning signs",
+      "source_row": 19
+    },
+    {
+      "id": "ORTHO_SHOULDER",
+      "url": "https://www.nhs.uk/symptoms/shoulder-pain/",
+      "use": "Shoulder pain and inability to move",
+      "source_row": 20
+    },
+    {
+      "id": "ORTHO_HAND",
+      "url": "https://www.nhs.uk/symptoms/hand-pain/wrist-pain/",
+      "use": "Wrist symptoms and hand function",
+      "source_row": 21
+    },
+    {
+      "id": "ORTHO_HIP",
+      "url": "https://www.nhs.uk/symptoms/hip-pain/",
+      "use": "Hip pain and post-fall warning signs",
+      "source_row": 22
+    },
+    {
+      "id": "ENT_EAR",
+      "url": "https://www.nhs.uk/conditions/ear-infections/",
+      "use": "Ear symptoms and urgent warning signs",
+      "source_row": 23
+    },
+    {
+      "id": "ENT_HEARING",
+      "url": "https://www.nice.org.uk/guidance/ng98/chapter/Recommendations",
+      "use": "Sudden hearing loss referral",
+      "source_row": 24
+    },
+    {
+      "id": "ENT_TINNITUS",
+      "url": "https://www.nice.org.uk/guidance/ng155/chapter/Recommendations",
+      "use": "Tinnitus history and referral",
+      "source_row": 25
+    },
+    {
+      "id": "ENT_VERTIGO",
+      "url": "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16",
+      "use": "Acute vestibular and neurological warning signs",
+      "source_row": 26
+    },
+    {
+      "id": "ENT_SINUS",
+      "url": "https://www.nice.org.uk/guidance/ng79/chapter/Recommendations",
+      "use": "Orbital and intracranial sinus warning signs",
+      "source_row": 27
+    },
+    {
+      "id": "ENT_NOSEBLEED",
+      "url": "https://www.nhs.uk/conditions/nosebleed/",
+      "use": "Nosebleed urgency and history",
+      "source_row": 28
+    },
+    {
+      "id": "ENT_VOICE",
+      "url": "https://www.nice.org.uk/guidance/ng12/chapter/Recommendations-organised-by-site-of-cancer",
+      "use": "Persistent unexplained voice change and neck lump",
+      "source_row": 29
+    },
+    {
+      "id": "ENT_SWALLOW",
+      "url": "https://www.nhs.uk/symptoms/swallowing-problems-dysphagia/",
+      "use": "Dysphagia history and urgent assessment",
+      "source_row": 30
+    },
+    {
+      "id": "ENT_PATH",
+      "url": "https://clinical.surreysussex.icb.nhs.uk/clinical_documents/ent-diagnostic-and-treatment-pathways-for-general-practice/",
+      "use": "ENT primary care history and referral pathways",
+      "source_row": 31
+    },
+    {
+      "id": "GYN_PERIOD",
+      "url": "https://www.nhs.uk/conditions/periods/period-problems/",
+      "use": "Menstrual symptom history",
+      "source_row": 32
+    },
+    {
+      "id": "GYN_HEAVY",
+      "url": "https://www.nhs.uk/conditions/heavy-periods/",
+      "use": "Bleeding amount and impact",
+      "source_row": 33
+    },
+    {
+      "id": "GYN_PELVIC",
+      "url": "https://www.nhs.uk/symptoms/pelvic-pain/",
+      "use": "Pelvic pain warning signs",
+      "source_row": 34
+    },
+    {
+      "id": "GYN_ENDO",
+      "url": "https://www.nice.org.uk/guidance/ng73/chapter/Recommendations",
+      "use": "Cyclical pain and endometriosis history",
+      "source_row": 35
+    },
+    {
+      "id": "GYN_HORM",
+      "url": "https://www.nhs.uk/conditions/polyendocrine-metabolic-ovarian-syndrome-pmos/",
+      "use": "PCOS/PMOS hormonal symptom context",
+      "source_row": 36
+    },
+    {
+      "id": "GYN_DISC",
+      "url": "https://www.nhs.uk/symptoms/vaginal-discharge/",
+      "use": "Discharge symptoms",
+      "source_row": 37
+    },
+    {
+      "id": "GYN_MENO",
+      "url": "https://www.nice.org.uk/guidance/ng23/chapter/recommendations",
+      "use": "Menopause history",
+      "source_row": 38
+    },
+    {
+      "id": "GYN_PMB",
+      "url": "https://www.nhs.uk/symptoms/post-menopausal-bleeding/",
+      "use": "Postmenopausal bleeding review",
+      "source_row": 39
+    },
+    {
+      "id": "GYN_AB",
+      "url": "https://www.nhs.uk/symptoms/vaginal-bleeding-between-periods-or-after-sex/",
+      "use": "Bleeding between periods and after intercourse",
+      "source_row": 40
+    },
+    {
+      "id": "GYN_MAT",
+      "url": "https://www.cdc.gov/hearher/maternal-warning-signs/index.html",
+      "use": "Pregnancy/postpartum warning signs",
+      "source_row": 41
+    },
+    {
+      "id": "GYN_ECT",
+      "url": "https://www.nhs.uk/conditions/ectopic-pregnancy/symptoms/",
+      "use": "Possible ectopic pregnancy warning signs; no diagnosis",
+      "source_row": 42
+    },
+    {
+      "id": "GYN_PB",
+      "url": "https://www.nhs.uk/pregnancy/common-symptoms/vaginal-bleeding/",
+      "use": "Pregnancy bleeding urgency",
+      "source_row": 43
+    },
+    {
+      "id": "IVF_ASRM",
+      "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/fertility-evaluation-of-infertile-women-a-committee-opinion-2026",
+      "use": "Female fertility evaluation and reproductive history",
+      "source_row": 44
+    },
+    {
+      "id": "IVF_PARTNER",
+      "url": "https://www.asrm.org/practice-guidance/practice-committee-documents/diagnosis-and-treatment-of-infertility-in-men-auaasrm-guideline-part-i-2020",
+      "use": "Male/partner fertility assessment",
+      "source_row": 45
+    },
+    {
+      "id": "IVF_NHS",
+      "url": "https://www.nhs.uk/tests-and-treatments/ivf/",
+      "use": "IVF treatment stages and risks",
+      "source_row": 46
+    },
+    {
+      "id": "IVF_OHSS",
+      "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/ovarian-hyperstimulation-syndrome/",
+      "use": "Treatment-related warning signs and clinic handover",
+      "source_row": 47
+    },
+    {
+      "id": "PED_URGENT",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "use": "Caregiver-observed warning signs and young infant temperature",
+      "source_row": 48
+    },
+    {
+      "id": "PED_FEVER",
+      "url": "https://www.nice.org.uk/guidance/ng143/chapter/Recommendations",
+      "use": "Age-specific fever thresholds and clinician assessment",
+      "source_row": 49
+    },
+    {
+      "id": "PED_NEWBORN",
+      "url": "https://www.nice.org.uk/guidance/ng194/chapter/Recommendations",
+      "use": "Newborn warning signs",
+      "source_row": 50
+    },
+    {
+      "id": "PED_GI",
+      "url": "https://www.nice.org.uk/guidance/cg84/chapter/Recommendations",
+      "use": "Vomiting/diarrhoea and dehydration",
+      "source_row": 51
+    },
+    {
+      "id": "PED_RASH",
+      "url": "https://www.nhs.uk/symptoms/rashes-babies-and-children/",
+      "use": "Rash and urgent warning signs",
+      "source_row": 52
+    },
+    {
+      "id": "PED_JAUNDICE",
+      "url": "https://www.nhs.uk/conditions/jaundice-in-babies/",
+      "use": "Newborn jaundice history and assessment",
+      "source_row": 53
+    },
+    {
+      "id": "PED_DEV",
+      "url": "https://www.cdc.gov/act-early/milestones/",
+      "use": "Age-related developmental history; not diagnostic",
+      "source_row": 54
+    },
+    {
+      "id": "PED_VAX",
+      "url": "https://www.rmlh.mohfw.gov.in/Contents.aspx?langid=1&lev=2&lid=1296&lsid=1241&pid=146",
+      "use": "Indian immunization programme context; record only",
+      "source_row": 55
+    },
+    {
+      "id": "PED_PRIV",
+      "url": "https://www.who.int/teams/maternal-newborn-child-adolescent-health-and-ageing/quality-of-care/respectful-care",
+      "use": "Respectful care and confidentiality",
+      "source_row": 56
+    },
+    {
+      "id": "PED_DANGER",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK601655/",
+      "use": "WHO IMCI general danger signs summary",
+      "source_row": 57
+    },
+    {
+      "id": "PED_CONSTIP",
+      "url": "https://www.nhs.uk/baby/health/constipation-in-children/",
+      "use": "Constipation symptom history",
+      "source_row": 58
+    },
+    {
+      "id": "PED_UTI",
+      "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "use": "Urinary symptom history",
+      "source_row": 59
+    },
+    {
+      "id": "PED_EAR",
+      "url": "https://www.nhs.uk/conditions/ear-infections/",
+      "use": "Ear infection symptoms and warning signs",
+      "source_row": 60
+    },
+    {
+      "id": "GI_AB",
+      "url": "https://www.nhs.uk/symptoms/stomach-ache/",
+      "use": "Abdominal pain and emergency signs",
+      "source_row": 61
+    },
+    {
+      "id": "GI_REFLUX",
+      "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "use": "Reflux symptom history",
+      "source_row": 62
+    },
+    {
+      "id": "GI_VOM",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "use": "Vomiting/diarrhoea and warning signs",
+      "source_row": 63
+    },
+    {
+      "id": "GI_BLEED",
+      "url": "https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/",
+      "use": "Rectal bleeding and severity",
+      "source_row": 64
+    },
+    {
+      "id": "GI_BLOOD",
+      "url": "https://www.nhs.uk/symptoms/vomiting-blood/",
+      "use": "Vomiting blood",
+      "source_row": 65
+    },
+    {
+      "id": "GI_IBS",
+      "url": "https://www.nice.org.uk/guidance/cg61/chapter/Recommendations",
+      "use": "Persistent bowel symptoms and red flags",
+      "source_row": 66
+    },
+    {
+      "id": "GI_JAUNDICE",
+      "url": "https://www.nhs.uk/conditions/jaundice/",
+      "use": "Jaundice urgency",
+      "source_row": 67
+    },
+    {
+      "id": "GI_GALL",
+      "url": "https://www.nhs.uk/conditions/gallstones/",
+      "use": "Gallbladder-related symptom context",
+      "source_row": 68
+    },
+    {
+      "id": "GI_SWALLOW",
+      "url": "https://www.nhs.uk/symptoms/swallowing-problems-dysphagia/",
+      "use": "Dysphagia and referral",
+      "source_row": 69
+    },
+    {
+      "id": "GI_HYDRATION",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "use": "Dehydration warning signs",
+      "source_row": 70
+    },
+    {
+      "id": "GI_INDIG",
+      "url": "https://www.nhs.uk/conditions/indigestion/",
+      "use": "Indigestion symptoms",
+      "source_row": 71
+    },
+    {
+      "id": "GI_CONSTIP",
+      "url": "https://www.nhs.uk/conditions/constipation/",
+      "use": "Constipation symptom history",
+      "source_row": 72
+    },
+    {
+      "id": "DERM_ITCH",
+      "url": "https://www.nhs.uk/symptoms/itchy-skin/",
+      "use": "Itching and differential symptom context",
+      "source_row": 73
+    },
+    {
+      "id": "DERM_ECZEMA",
+      "url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "use": "Dry skin and infection warning signs",
+      "source_row": 74
+    },
+    {
+      "id": "DERM_CONTACT",
+      "url": "https://www.nhs.uk/conditions/contact-dermatitis/",
+      "use": "Contact and product exposure",
+      "source_row": 75
+    },
+    {
+      "id": "DERM_SJS",
+      "url": "https://www.nhs.uk/conditions/Stevens-Johnson-syndrome/",
+      "use": "Severe blistering, mucosal and medication-related signs",
+      "source_row": 76
+    },
+    {
+      "id": "DERM_ANA",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "use": "Severe allergic warning signs",
+      "source_row": 77
+    },
+    {
+      "id": "DERM_CELL",
+      "url": "https://www.nhs.uk/conditions/cellulitis/",
+      "use": "Painful warm swollen skin and urgency",
+      "source_row": 78
+    },
+    {
+      "id": "DERM_SEPSIS",
+      "url": "https://www.nhs.uk/conditions/sepsis/",
+      "use": "Systemic warning signs",
+      "source_row": 79
+    },
+    {
+      "id": "DERM_ACNE",
+      "url": "https://www.nhs.uk/conditions/acne/",
+      "use": "Acne symptom history",
+      "source_row": 80
+    },
+    {
+      "id": "DERM_PSOR",
+      "url": "https://www.nhs.uk/conditions/psoriasis/",
+      "use": "Scaly patches and joint history",
+      "source_row": 81
+    },
+    {
+      "id": "DERM_RING",
+      "url": "https://www.nhs.uk/Conditions/Ringworm/",
+      "use": "Ring-shaped lesions and hair involvement",
+      "source_row": 82
+    },
+    {
+      "id": "DERM_SCAB",
+      "url": "https://www.nhs.uk/conditions/Scabies/",
+      "use": "Itching and contacts",
+      "source_row": 83
+    },
+    {
+      "id": "DERM_SHINGLES",
+      "url": "https://www.nhs.uk/conditions/shingles/",
+      "use": "Painful blisters and eye involvement",
+      "source_row": 84
+    },
+    {
+      "id": "DERM_VIT",
+      "url": "https://www.nhs.uk/conditions/vitiligo/",
+      "use": "Pigmentation changes",
+      "source_row": 85
+    },
+    {
+      "id": "DERM_MOLE",
+      "url": "https://www.nhs.uk/conditions/moles/",
+      "use": "Changing moles",
+      "source_row": 86
+    },
+    {
+      "id": "DERM_CANCER",
+      "url": "https://www.nhs.uk/conditions/non-melanoma-skin-cancer/symptoms/",
+      "use": "Persistent skin lesion referral context",
+      "source_row": 87
+    },
+    {
+      "id": "DERM_HAIR",
+      "url": "https://www.aad.org/public/diseases/hair-loss/treatment/diagnosis-treat",
+      "use": "Hair loss history",
+      "source_row": 88
+    },
+    {
+      "id": "DERM_SCALP",
+      "url": "https://www.nhs.uk/conditions/Dandruff/",
+      "use": "Scalp symptoms",
+      "source_row": 89
+    },
+    {
+      "id": "DERM_NAIL",
+      "url": "https://www.nhs.uk/symptoms/nail-problems/",
+      "use": "Nail appearance and changes",
+      "source_row": 90
+    },
+    {
+      "id": "CARD_CHEST",
+      "url": "https://www.nice.org.uk/guidance/cg95/chapter/recommendations",
+      "use": "Recent chest discomfort and urgent referral",
+      "source_row": 91
+    },
+    {
+      "id": "CARD_ATTACK",
+      "url": "https://www.nhs.uk/conditions/heart-attack/",
+      "use": "Heart attack warning signs",
+      "source_row": 92
+    },
+    {
+      "id": "CARD_PALP",
+      "url": "https://www.nhs.uk/symptoms/heart-palpitations/",
+      "use": "Palpitations and emergency signs",
+      "source_row": 93
+    },
+    {
+      "id": "CARD_BREATH",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "use": "Breathlessness warning signs",
+      "source_row": 94
+    },
+    {
+      "id": "CARD_HF",
+      "url": "https://www.nhs.uk/conditions/heart-failure/",
+      "use": "Breathlessness and swelling history",
+      "source_row": 95
+    },
+    {
+      "id": "CARD_SYNCOPE",
+      "url": "https://www.nhs.uk/symptoms/fainting/",
+      "use": "Fainting emergency signs",
+      "source_row": 96
+    },
+    {
+      "id": "CARD_BP",
+      "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure",
+      "use": "Adult severe BP and symptom-dependent emergency guidance",
+      "source_row": 97
+    },
+    {
+      "id": "CARD_DVT",
+      "url": "https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/",
+      "use": "Unilateral swelling and chest/breathing signs",
+      "source_row": 98
+    },
+    {
+      "id": "CARD_STROKE",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "use": "Stroke warning signs",
+      "source_row": 99
+    },
+    {
+      "id": "CARD_CHD",
+      "url": "https://www.nhs.uk/conditions/coronary-heart-disease/symptoms/",
+      "use": "Coronary symptom history",
+      "source_row": 100
+    },
+    {
+      "id": "CARD_VALVE",
+      "url": "https://www.nhs.uk/conditions/heart-valve-disease/",
+      "use": "Valve condition history",
+      "source_row": 101
+    },
+    {
+      "id": "CARD_RHYTHM",
+      "url": "https://www.nhs.uk/conditions/arrhythmia/",
+      "use": "Rhythm symptom history",
+      "source_row": 102
+    },
+    {
+      "id": "CARD_EDEMA",
+      "url": "https://www.nhs.uk/conditions/oedema/",
+      "use": "Swelling history and urgency",
+      "source_row": 103
+    },
+    {
+      "id": "IDENTITY_NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "use": "Authentication security guidance: voice biometric comparison prohibited for authentication under NIST guidance; not an Indian legal determination.",
+      "source_row": 104
+    },
+    {
+      "id": "IDENTITY_SPK",
+      "url": "https://speechbrain.readthedocs.io/en/stable/API/speechbrain.inference.speaker.html",
+      "use": "Candidate speaker-matching model interface; not selected or tested.",
+      "source_row": 105
+    },
+    {
+      "id": "IDENTITY_REPLAY",
+      "url": "https://link.springer.com/article/10.1007/s11042-021-11235-x",
+      "use": "Speaker verification presentation attack risks.",
+      "source_row": 106
+    }
+  ]
+}

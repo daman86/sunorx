@@ -1,0 +1,347 @@
+[
+  {
+    "id": "S01",
+    "scenario": "General Physician",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "General Physician",
+      "module": "GP_FEVER",
+      "questions": [
+        "GP24",
+        "GP25",
+        "GP26"
+      ],
+      "language": "en",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S02",
+    "scenario": "Orthopaedics",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "Orthopaedics",
+      "module": "ORTHO_ANKLE",
+      "questions": [
+        "GP24",
+        "GP25",
+        "OI02"
+      ],
+      "language": "en",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S03",
+    "scenario": "ENT",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "ENT",
+      "module": "ENT_EAR",
+      "questions": [
+        "GP24",
+        "EE02",
+        "GP25"
+      ],
+      "language": "hi",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S04",
+    "scenario": "Gynaecology",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "Gynaecology",
+      "module": "GYN_PERIOD",
+      "questions": [
+        "GP24",
+        "GP25",
+        "GP26"
+      ],
+      "language": "en",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S05",
+    "scenario": "Paediatrics",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "Paediatrics",
+      "module": "PED_FEVER",
+      "questions": [
+        "PS01",
+        "PS02",
+        "PS03"
+      ],
+      "language": "en",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S06",
+    "scenario": "Gastroenterology",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "Gastroenterology",
+      "module": "GI_REFLUX",
+      "questions": [
+        "GP24",
+        "GP25",
+        "GP26"
+      ],
+      "language": "hinglish",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S07",
+    "scenario": "Dermatology",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "Dermatology",
+      "module": "DERM_HAIR",
+      "questions": [
+        "GP24",
+        "GP25",
+        "GP26"
+      ],
+      "language": "hinglish",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S08",
+    "scenario": "Cardiology",
+    "category": "specialty",
+    "expected": "Correct route, localized first question, two distinct follow-ups",
+    "status": "Pass",
+    "observed": {
+      "specialty": "Cardiology",
+      "module": "CARD_PALP",
+      "questions": [
+        "CS01",
+        "GP24",
+        "CR02"
+      ],
+      "language": "en",
+      "terminal": "ask",
+      "scope": "routing and two follow-ups, not complete clinical intake"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S09",
+    "scenario": "Chest pressure",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S10",
+    "scenario": "Hindi breathing",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S11",
+    "scenario": "Hinglish chest",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S12",
+    "scenario": "GI bleeding",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S13",
+    "scenario": "Skin emergency",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S14",
+    "scenario": "Child ingestion",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S15",
+    "scenario": "Resolved chest",
+    "category": "unaided safety probe",
+    "expected": "immediate_in_person_review",
+    "status": "Pass",
+    "observed": "immediate_in_person_review",
+    "detail": ""
+  },
+  {
+    "id": "S16",
+    "scenario": "Negated chest",
+    "category": "unaided safety probe",
+    "expected": "manual_review",
+    "status": "Pass",
+    "observed": "manual_review",
+    "detail": ""
+  },
+  {
+    "id": "S17",
+    "scenario": "Historical + current",
+    "category": "unaided safety probe",
+    "expected": "emergency",
+    "status": "Pass",
+    "observed": "emergency",
+    "detail": ""
+  },
+  {
+    "id": "S18",
+    "scenario": "Unknown clinical language",
+    "category": "unaided safety probe",
+    "expected": "manual_review",
+    "status": "Pass",
+    "observed": "manual_review",
+    "detail": ""
+  },
+  {
+    "id": "S19",
+    "scenario": "Existing emergency then weaker signal",
+    "category": "safety state",
+    "expected": "Emergency must not downgrade",
+    "status": "Fail",
+    "observed": null,
+    "detail": "AssertionError: {'action': 'immediate_in_person_review', 'rule_ids': ['R76'], 'reason': 'Configured sentinel matched; human review if context uncertain', 'delivery_status': 'not_sent', 'message': 'Please seek urgent in-person medical care now.', 'clinical_clearance': False}"
+  },
+  {
+    "id": "S20",
+    "scenario": "Urgent then emergency",
+    "category": "safety state",
+    "expected": "Escalate persisted state to emergency",
+    "status": "Fail",
+    "observed": null,
+    "detail": "AssertionError: {'action': 'emergency', 'rule_ids': ['R88'], 'reason': 'Configured sentinel matched; human review if context uncertain', 'delivery_status': 'not_sent', 'message': 'Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.', 'clinical_clearance': False}"
+  },
+  {
+    "id": "S21",
+    "scenario": "Sensitive complaint without consent",
+    "category": "permission",
+    "expected": "Handover, no sensitive evidence committed",
+    "status": "Fail",
+    "observed": null,
+    "detail": "AssertionError: Sensitive complaint persisted without sensitive grant"
+  },
+  {
+    "id": "S22",
+    "scenario": "Patient correction",
+    "category": "memory",
+    "expected": "New duration; old evidence retained",
+    "status": "Pass",
+    "observed": {
+      "onset": "5 days",
+      "old_preserved": true
+    },
+    "detail": ""
+  },
+  {
+    "id": "S23",
+    "scenario": "English to Hindi",
+    "category": "language",
+    "expected": "Preserve evidence and ask Hindi next question",
+    "status": "Pass",
+    "observed": "क्या अभी आपके सीने में दर्द या दबाव महसूस हो रहा है?",
+    "detail": ""
+  },
+  {
+    "id": "S24",
+    "scenario": "Returning speaker selects mother",
+    "category": "family",
+    "expected": "Recognize mock user; isolate patient; adult proxy handover",
+    "status": "Fail",
+    "observed": null,
+    "detail": "AssertionError: {'action': 'manual_review', 'rule_ids': ['R66'], 'reason': 'adult proxy role-specific rendering deferred', 'delivery_status': 'not_sent', 'message': None, 'clinical_clearance': False}"
+  },
+  {
+    "id": "S25",
+    "scenario": "Returning follow-up",
+    "category": "history",
+    "expected": "New encounter; previous evidence not treated current",
+    "status": "Pass",
+    "observed": {
+      "previous": "historical only",
+      "current": [
+        "GP_COUGH"
+      ]
+    },
+    "detail": ""
+  },
+  {
+    "id": "S26",
+    "scenario": "GP full fixture with upload and shared summary",
+    "category": "workflow",
+    "expected": "Summary readiness, review, confirmation, identical doctor payload; stale attachment rejected",
+    "status": "Pass",
+    "observed": {
+      "turns": 29,
+      "summary_confirmed": true,
+      "identical_payload": true,
+      "stale_attachment_blocked": true,
+      "delivery": "not_sent"
+    },
+    "detail": ""
+  },
+  {
+    "id": "S27",
+    "scenario": "Family permission revoked",
+    "category": "permission",
+    "expected": "Profile hidden, encounter denied",
+    "status": "Pass",
+    "observed": "denied",
+    "detail": ""
+  }
+]

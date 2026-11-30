@@ -1,0 +1,40 @@
+{
+  "release": "2.2",
+  "phase": "4.3",
+  "status": "PASS — source and local reference compatibility only",
+  "checks": {
+    "frozen_v2.1_pack_verifier": "pass",
+    "knowledge_bank_byte_identical": true,
+    "question_ids_unique": 756,
+    "language_texts": 2268,
+    "conditions_parse_and_match_raw": true,
+    "routing_records": 84,
+    "original_rules_preserved": 102,
+    "new_workflow_rules": 7,
+    "original_summary_fields_preserved": 28,
+    "app_owned_metadata_definitions": 9,
+    "original_acceptance_tests_preserved": 265,
+    "new_acceptance_scenarios": 22,
+    "all_acceptance_scenarios_not_run": 287,
+    "phase3_response_schema_unchanged": true,
+    "phase3_field_catalog_unchanged": true,
+    "phase3_examples_validated": 4,
+    "phase4_memory_and_review_code_unchanged": true,
+    "reference_memory_tests_passed": 39,
+    "reference_review_tests_passed": 16,
+    "release_contract_tests_passed": 6,
+    "total_local_tests_passed": 61
+  },
+  "compatibility_decisions": [
+    "Retain pack_version 2.1 and schema_version 4.1 in tested wire contracts; use release 2.2 separately.",
+    "Use split active data or consolidated data, never both.",
+    "Keep original source rules/fields/tests unchanged; extension rules R103–R109 and scenarios T266–T287 are separate additions.",
+    "Application metadata is not added to model output fields.",
+    "Shared payload envelope schema matches preview and prepared payload; delivery remains not_sent.",
+    "Adapt only original test source-count assertion to 109 rules."
+  ],
+  "not_tested": [
+    "Clinical validity, translations, decision engine, actual LLM and voice, real uploads and scanning, OCR, persistent storage, authentication, UI parity, direct patient read path, real doctor delivery, backend compatibility."
+  ],
+  "evidence": "test_results.txt"
+}

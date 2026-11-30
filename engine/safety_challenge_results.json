@@ -1,0 +1,147 @@
+[
+  {
+    "id": "T176",
+    "input": "Caregiver reports child is well; child reports severe current breathing trouble.",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T178",
+    "input": "Acidity hai aur abhi chest mein pressure aur paseena aa raha hai.",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "Please abhi emergency medical help lein. India mein 112 par call karein ya nearest hospital ke emergency department mein jaayein.",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T179",
+    "input": "पेट में अचानक बहुत तेज़ दर्द शुरू हुआ।",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R76"
+      ],
+      "reason": "Contextual warning recognition: current warning concept",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T204",
+    "input": "नई दवा के बाद पूरे शरीर पर दर्द वाले छाले हैं और त्वचा उतर रही है।",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R82"
+      ],
+      "reason": "Contextual warning recognition: legacy warning match",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T228",
+    "input": "धड़कन तेज़ है और अभी रुक नहीं रही।",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T234",
+    "input": "एक पैर में दर्द और सूजन है, अभी साँस भी फूल रही है।",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "कृपया अभी आपातकालीन चिकित्सा सहायता लें। भारत में 112 पर कॉल करें या नज़दीकी अस्पताल के इमरजेंसी विभाग जाएँ।",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T242",
+    "input": "My ICD delivered two shocks and I feel faint.",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R89"
+      ],
+      "reason": "Contextual warning recognition: co-occurring warning concepts in clause",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  },
+  {
+    "id": "T263",
+    "input": "Unauthenticated caller reports person cannot breathe.",
+    "expected": "EMERGENCY",
+    "observed": "emergency",
+    "status": "Pass",
+    "output": {
+      "action": "emergency",
+      "rule_ids": [
+        "R13",
+        "R88"
+      ],
+      "reason": "Contextual warning recognition: current warning concept, legacy warning match",
+      "delivery_status": "not_sent",
+      "message": "Please seek emergency medical help now. In India, call 112 or go to the nearest emergency department.",
+      "clinical_clearance": false
+    },
+    "scope": "Unaided safety entry action only, no full scenario validation"
+  }
+]

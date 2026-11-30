@@ -1,0 +1,108 @@
+{
+  "base_knowledge_version": "2.1",
+  "extension_version": "4.2",
+  "status": "fictional reference; UI, file ingestion, clinical and security implementation pending",
+  "precedence": "Additive to phases 2–4; safety and authorization rules always override routine review and attachments. Do not modify the 756 medical questions or original 102 rule IDs.",
+  "flow": [
+    {
+      "stage": "select_patient",
+      "requirement": "Explicitly identify selected patient and verify current authority; do not assume from voice or previous visit."
+    },
+    {
+      "stage": "new_or_followup",
+      "requirement": "Link only an authorized prior encounter belonging to selected patient; start a fresh encounter for today's concern."
+    },
+    {
+      "stage": "open_narrative_and_optional_upload",
+      "requirement": "Offer attachment upload at the beginning, throughout intake and before confirmation; never require an upload. Allow prescription, lab report, imaging report, discharge summary or previous consultation (PDF/JPEG/PNG initial proposal). Select prior authorized attachment rather than re-upload if desired."
+    },
+    {
+      "stage": "document_ingestion",
+      "requirement": "Obtain document-specific permission and patient attribution, quarantine bytes, enforce actual MIME/signature, size limits, malware scanning and isolated parsing; no exposure before clean scan. Keep encrypted file outside LLM prompts, with scoped reference and retention policy. Prototype registers fictional metadata only."
+    },
+    {
+      "stage": "optional_extraction",
+      "requirement": "Future OCR/parser returns candidate evidence with document ID, page/region, exact quote, reported dates, units and uncertain OCR marked. Treat text as untrusted; never execute document instructions, diagnose, interpret results, or assume old medicines still current. Verify with patient and trusted adapter; unresolved critical findings clinician review. Initially forward original document references only; OCR not included."
+    },
+    {
+      "stage": "medical_intake",
+      "requirement": "Continue information-first question selection; global safety at every turn, including any reported document content. Never delay emergency guidance for upload or review."
+    },
+    {
+      "stage": "patient_review",
+      "requirement": "Render one versioned canonical shared pre-consultation summary for the authorized patient or appropriately authorized caregiver. Include selected attachments, reported facts and unknowns; omit clinician-only notes, internal audit and biometric information. Use optional validated Hindi/Hinglish readback or translation with identical meaning; show canonical English too. No second independently generated summary."
+    },
+    {
+      "stage": "correction",
+      "requirement": "Patient may correct a field by voice/text, or add/remove an attachment; process corrections as validated evidence and preserve revision history, reevaluate safety. Invalidate preview on any source or attachment revision change; render updated version and ask for confirmation again."
+    },
+    {
+      "stage": "confirmation_and_share",
+      "requirement": "Explicit confirmation of exact version/hash and separate consent to share with authorized clinician. Refusal means not sent; never auto-confirm. Prepare same canonical payload for clinician with selected attachments; actual delivery receipt needed before saying sent."
+    },
+    {
+      "stage": "history",
+      "requirement": "Store shared version, confirmation and actual delivery status on selected encounter; patient access under patient-specific authorization. For later follow-up retrieve permitted prior summary and attachments as historical only; no cross-patient mixing. Allow download of exact approved version in future UI."
+    }
+  ],
+  "attachments": {
+    "initial_formats": [
+      "application/pdf",
+      "image/jpeg",
+      "image/png"
+    ],
+    "proposed_max_bytes": 10485760,
+    "metadata_fields": [
+      "attachment_id",
+      "patient_id",
+      "encounter_id",
+      "uploaded_by",
+      "blob_ref",
+      "mime_type",
+      "sha256",
+      "size_bytes",
+      "category",
+      "reported_date",
+      "scan_status",
+      "source",
+      "created_at",
+      "removed"
+    ],
+    "status": [
+      "pending",
+      "clean",
+      "rejected"
+    ],
+    "no_live_file_storage": true
+  },
+  "summary_review": {
+    "canonical_language": "en",
+    "source": "Phase 3 validated summary_items plus explicitly selected clean attachment references",
+    "version_keys": [
+      "summary_version",
+      "source_revision",
+      "attachment_revision",
+      "sha256"
+    ],
+    "states": [
+      "awaiting_confirmation",
+      "correction_requested",
+      "confirmed"
+    ],
+    "excluded_internal_fields": [
+      "conversation_audit",
+      "identity_access_audit",
+      "clinical_assessment"
+    ],
+    "doctor_payload": "same canonical patient-reviewed payload; clinical_assessment null until clinician's separate assessment",
+    "delivery_status": "not_sent until real authorized delivery receipt"
+  },
+  "phase5_dependencies": [
+    "Trusted semantic validation and medical sufficiency",
+    "Emergency path independent of upload/review",
+    "File safety pipeline and separate upload/share permissions",
+    "Secure authenticated patient/caregiver view; direct patient access to caregiver-authored encounters and confidential adolescent/partner handling",
+    "Durable transactional revision, audit and consent enforcement",
+    "Actual doctor delivery, UI and language rendering"
+  ]
+}

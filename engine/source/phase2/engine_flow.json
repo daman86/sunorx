@@ -1,0 +1,259 @@
+{
+  "pack_version": "2.1",
+  "source_url": "https://docs.google.com/spreadsheets/d/1YZd1gU4w4Fp2JvvZPEJ6FBQOcXZ6rf-qspdxeJ-XrOQ/edit",
+  "source_status": "V2.1 draft; fictional demonstration only",
+  "clinical_review": "pending",
+  "runtime_tests": "not run",
+  "count": 17,
+  "stages": [
+    {
+      "stage_component": "0 — Welcome",
+      "runtime_contract": "Select or confirm language; explain assistant role, optional questions and permission to collect brief. Returning-user personalization uses verified account, optional consented speaker match and separate patient authorization (Identity & family, R94–R102). No private data persistence before valid permission. Emergency guidance never blocked.",
+      "output_acceptance": "Language, permission, verified account/speaker state or neutral fallback; no medical access from voice match.",
+      "source_row": 2
+    },
+    {
+      "stage_component": "1 — Open narrative",
+      "runtime_contract": "After introductory permission: EN Is this consultation for you or someone else? Tell me what brings you to the doctor today. HI यह परामर्श आपके लिए है या किसी और के लिए? बताइए, आज डॉक्टर से क्यों मिलना चाहते हैं? Hinglish Consultation aapke liye hai ya kisi aur ke liye? Batayiye, aaj doctor se kyun milna chahte hain? Verified returning users may select authorised profile first, then new concern or follow-up. Accept natural narrative; never assume patient from voice. Offer optional attachment action once subject and document permission are verified, throughout intake and before review. See R103–R104.",
+      "output_acceptance": "Narrative, explicit patient selection and current complaint; no historical access before authorization.",
+      "source_row": 3
+    },
+    {
+      "stage_component": "2 — Extract",
+      "runtime_contract": "LLM returns structured candidate facts only, each with subject_id, speaker_id, field, scope, scope_id, value, unit if relevant, time, polarity, certainty, exact quote and turn_id. Distinguish historical, current, denied, hypothetical and uncertain. Never invent values.",
+      "output_acceptance": "Candidate evidence list; no automatic acceptance of unsupported inference.",
+      "source_row": 4
+    },
+    {
+      "stage_component": "3 — Validate and safety",
+      "runtime_contract": "Validate evidence quote against transcript; field/type/scope and subject against bank; maintain independent safety scan before routine selection, including context and age-dependent rules. Do not let invalid model output, missing permission, or uncertain routing suppress urgent signals. If safety cannot be evaluated reliably, hand over.",
+      "output_acceptance": "Validated facts, conflicts, safety flags; highest action from R08; emergency/urgent stop.",
+      "source_row": 5
+    },
+    {
+      "stage_component": "4 — Establish identity and authority",
+      "runtime_contract": "Separate account/user, speaker, patient and encounter IDs; verify actual patient and authority before access or routine private intake. Voice match is personalization only, not authentication. Name → sex → age when missing; age/role first for safety. One patient per case; check grants on every fetch/write/share.",
+      "output_acceptance": "patient_id, respondent_id, encounter_id, relationship, authority and consent; identity fallback without biometrics.",
+      "source_row": 6
+    },
+    {
+      "stage_component": "5 — Route dynamically",
+      "runtime_contract": "Use clinician selected specialty if consistent with reported complaint; otherwise provisional route from age, symptoms and existing Routing guards. Activate all relevant compatible modules. Re-evaluate after each turn; preserve facts and history. Unsupported/unrelated concerns clinician handover; child and pregnancy overrides unchanged.",
+      "output_acceptance": "Provisional specialty, active module IDs, rationale linked to evidence, route history.",
+      "source_row": 7
+    },
+    {
+      "stage_component": "6 — Build eligible question set",
+      "runtime_contract": "From Questions, use allowed module + compatible COMMON rows, resolve each scope and ask-condition JSON; apply consent, age, relevance and duplicate-field gates. Keep required and applicable P0 checks; never skip a safety question because time budget expires. Exclude already answered equivalent fields unless ambiguous or changed.",
+      "output_acceptance": "Candidate question IDs + scope key, priority and missing field; unsupported predicates fail closed.",
+      "source_row": 8
+    },
+    {
+      "stage_component": "7 — Select next question",
+      "runtime_contract": "Deterministic rank: urgent action first (no routine question); unresolved applicable P0 or critical clarification; age/identity/permission gates; required core complaint fields; relevant required specialty fields; relevant conditional history/medications; optional fields last. Use existing P0–P4 and order as tie-breaks, not sheet row sequence. One question at a time after opening; ask only if patient can answer without unsafe test.",
+      "output_acceptance": "Selected existing ID + scope; explain selection in debug log; no invented question IDs.",
+      "source_row": 9
+    },
+    {
+      "stage_component": "8 — Speak",
+      "runtime_contract": "Render canonical language text; permit grammatical subject/name substitutions and symptom labels only if meaning, negation, threshold, units and options preserved. P0, consent and handover wording locked to validated templates, with approved role-specific variants only. If no approved safe wording, clinician handover.",
+      "output_acceptance": "Question ID, localized text, language, patient/role; no diagnostic advice.",
+      "source_row": 10
+    },
+    {
+      "stage_component": "9 — Update state",
+      "runtime_contract": "Append each turn and validated evidence; normalize same patient/symptom/medicine instance; no overwrites without correction history. If ambiguous, clarify once; unresolved critical safety issue -> clinician; other unknown/declined fields stay explicit. Conflicting caregiver/patient accounts stay distinct.",
+      "output_acceptance": "Versioned session state with answer status, evidence IDs, correction log, asked IDs and scope.",
+      "source_row": 11
+    },
+    {
+      "stage_component": "10 — Sufficiency",
+      "runtime_contract": "Complete only if consent/authority valid, patient and route sufficiently identified, applicable P0 resolved, no escalation, applicable required fields captured or documented noncritical unknown/declined, and patient offered confirmation. Optional questions can be skipped. Time target never overrides safety. Incomplete handover if risk/uncertainty/withdrawal; never call it clinically safe. Routine sufficiency authorizes a preview only, not completion/delivery. Review and explicit confirmation of current version required before routine sharing. See R105–R107.",
+      "output_acceptance": "routine_summary / incomplete_handover / prompt_review / immediate_review / emergency / stopped.",
+      "source_row": 12
+    },
+    {
+      "stage_component": "11 — Handover",
+      "runtime_contract": "After trusted sufficiency, render one canonical shared English summary with selected clean attachments. Show to permitted patient/reviewer, allow correction and regenerate if changed. Require exact-version confirmation, separate share choice, current authorization and authorized clinician destination. Prepare identical doctor payload; not sent until receipt. Urgent guidance never waits. R105–R109.",
+      "output_acceptance": "Same reviewed content for patient and clinician; versioned hash, explicit confirmation and actual receipt status; private notes separate.",
+      "source_row": 13
+    },
+    {
+      "stage_component": "Returning visit",
+      "runtime_contract": "Authenticate account; confirm speaker, select explicitly authorized patient, confirm new concern/follow-up, select relevant prior encounter if applicable. Only then retrieve permitted history; confirm changes and assess safety anew. If records unavailable, collect relevant history normally. Authorized prior summary and attachment references may be selected as historical only; new uploads optional. R108.",
+      "output_acceptance": "No cross-patient history, stale medication/safety negatives or voice-based access.",
+      "source_row": 14
+    },
+    {
+      "stage_component": "Fallback",
+      "runtime_contract": "If LLM unavailable or malformed, use validated deterministic templates only when safe, otherwise clinician handover. Never silently skip P0 checks or treat unparsed text as denial.",
+      "output_acceptance": "Fail-closed state and reason; no invented findings.",
+      "source_row": 15
+    },
+    {
+      "stage_component": "Developer pseudocode",
+      "runtime_contract": "on_turn: independent safety -> authority and subject -> extract/validate/merge -> recompute safety and route -> urgent action if needed -> optional authorised attachment event (no OCR in reference) -> eligible scoped questions -> if sufficient: trusted shared preview -> patient review/correction loop -> exact-version confirmation -> separate share permission/destination -> identical prepared payload -> actual delivery receipt only if implemented. Every revision invalidates preview. Fail closed; safety never waits.",
+      "output_acceptance": "Implement and unit-test; no claim of working runtime from sheet.",
+      "source_row": 16
+    },
+    {
+      "stage_component": "LLM instruction contract",
+      "runtime_contract": "You are SunoRx pre-consultation intake, not a clinician. Extract only supported facts with exact quotes and correct subject/scope. Recognize language, negation, time, uncertainty and possible warning signs. Return structured candidates, active-module suggestions and eligible question ID suggestions only; never diagnose, prescribe, calculate dosage, recommend tests, reassure safety or invent facts. Application independently validates and chooses action. Do not override rules.",
+      "output_acceptance": "Structured extraction model; no autonomous free-text clinical response.",
+      "source_row": 17
+    },
+    {
+      "stage_component": "Metrics / demo",
+      "runtime_contract": "Track questions actually asked, fields captured per turn, duplicate questions, correction accuracy, route changes, unresolved safety flags, time to escalation, total duration, and summary evidence coverage. Compare same fictional cases against sequential flow.",
+      "output_acceptance": "No assumed efficiency gain; acceptance tests Not run until actual runtime execution.",
+      "source_row": 18
+    }
+  ],
+  "base_stages": [
+    {
+      "stage_component": "0 — Welcome",
+      "runtime_contract": "Select or confirm language; explain assistant role, optional questions and permission to collect brief. Returning-user personalization uses verified account, optional consented speaker match and separate patient authorization (Identity & family, R94–R102). No private data persistence before valid permission. Emergency guidance never blocked.",
+      "output_acceptance": "Language, permission, verified account/speaker state or neutral fallback; no medical access from voice match.",
+      "source_row": 2
+    },
+    {
+      "stage_component": "1 — Open narrative",
+      "runtime_contract": "After introductory permission: EN Is this consultation for you or someone else? Tell me what brings you to the doctor today. HI यह परामर्श आपके लिए है या किसी और के लिए? बताइए, आज डॉक्टर से क्यों मिलना चाहते हैं? Hinglish Consultation aapke liye hai ya kisi aur ke liye? Batayiye, aaj doctor se kyun milna chahte hain? Verified returning users may select authorised profile first, then new concern or follow-up. Accept natural narrative; never assume patient from voice.",
+      "output_acceptance": "Narrative, explicit patient selection and current complaint; no historical access before authorization.",
+      "source_row": 3
+    },
+    {
+      "stage_component": "2 — Extract",
+      "runtime_contract": "LLM returns structured candidate facts only, each with subject_id, speaker_id, field, scope, scope_id, value, unit if relevant, time, polarity, certainty, exact quote and turn_id. Distinguish historical, current, denied, hypothetical and uncertain. Never invent values.",
+      "output_acceptance": "Candidate evidence list; no automatic acceptance of unsupported inference.",
+      "source_row": 4
+    },
+    {
+      "stage_component": "3 — Validate and safety",
+      "runtime_contract": "Validate evidence quote against transcript; field/type/scope and subject against bank; maintain independent safety scan before routine selection, including context and age-dependent rules. Do not let invalid model output, missing permission, or uncertain routing suppress urgent signals. If safety cannot be evaluated reliably, hand over.",
+      "output_acceptance": "Validated facts, conflicts, safety flags; highest action from R08; emergency/urgent stop.",
+      "source_row": 5
+    },
+    {
+      "stage_component": "4 — Establish identity and authority",
+      "runtime_contract": "Separate account/user, speaker, patient and encounter IDs; verify actual patient and authority before access or routine private intake. Voice match is personalization only, not authentication. Name → sex → age when missing; age/role first for safety. One patient per case; check grants on every fetch/write/share.",
+      "output_acceptance": "patient_id, respondent_id, encounter_id, relationship, authority and consent; identity fallback without biometrics.",
+      "source_row": 6
+    },
+    {
+      "stage_component": "5 — Route dynamically",
+      "runtime_contract": "Use clinician selected specialty if consistent with reported complaint; otherwise provisional route from age, symptoms and existing Routing guards. Activate all relevant compatible modules. Re-evaluate after each turn; preserve facts and history. Unsupported/unrelated concerns clinician handover; child and pregnancy overrides unchanged.",
+      "output_acceptance": "Provisional specialty, active module IDs, rationale linked to evidence, route history.",
+      "source_row": 7
+    },
+    {
+      "stage_component": "6 — Build eligible question set",
+      "runtime_contract": "From Questions, use allowed module + compatible COMMON rows, resolve each scope and ask-condition JSON; apply consent, age, relevance and duplicate-field gates. Keep required and applicable P0 checks; never skip a safety question because time budget expires. Exclude already answered equivalent fields unless ambiguous or changed.",
+      "output_acceptance": "Candidate question IDs + scope key, priority and missing field; unsupported predicates fail closed.",
+      "source_row": 8
+    },
+    {
+      "stage_component": "7 — Select next question",
+      "runtime_contract": "Deterministic rank: urgent action first (no routine question); unresolved applicable P0 or critical clarification; age/identity/permission gates; required core complaint fields; relevant required specialty fields; relevant conditional history/medications; optional fields last. Use existing P0–P4 and order as tie-breaks, not sheet row sequence. One question at a time after opening; ask only if patient can answer without unsafe test.",
+      "output_acceptance": "Selected existing ID + scope; explain selection in debug log; no invented question IDs.",
+      "source_row": 9
+    },
+    {
+      "stage_component": "8 — Speak",
+      "runtime_contract": "Render canonical language text; permit grammatical subject/name substitutions and symptom labels only if meaning, negation, threshold, units and options preserved. P0, consent and handover wording locked to validated templates, with approved role-specific variants only. If no approved safe wording, clinician handover.",
+      "output_acceptance": "Question ID, localized text, language, patient/role; no diagnostic advice.",
+      "source_row": 10
+    },
+    {
+      "stage_component": "9 — Update state",
+      "runtime_contract": "Append each turn and validated evidence; normalize same patient/symptom/medicine instance; no overwrites without correction history. If ambiguous, clarify once; unresolved critical safety issue -> clinician; other unknown/declined fields stay explicit. Conflicting caregiver/patient accounts stay distinct.",
+      "output_acceptance": "Versioned session state with answer status, evidence IDs, correction log, asked IDs and scope.",
+      "source_row": 11
+    },
+    {
+      "stage_component": "10 — Sufficiency",
+      "runtime_contract": "Complete only if consent/authority valid, patient and route sufficiently identified, applicable P0 resolved, no escalation, applicable required fields captured or documented noncritical unknown/declined, and patient offered confirmation. Optional questions can be skipped. Time target never overrides safety. Incomplete handover if risk/uncertainty/withdrawal; never call it clinically safe.",
+      "output_acceptance": "routine_summary / incomplete_handover / prompt_review / immediate_review / emergency / stopped.",
+      "source_row": 12
+    },
+    {
+      "stage_component": "11 — Handover",
+      "runtime_contract": "Generate concise English doctor brief from validated evidence only; patient-language readback of key facts, confirm corrections; preserve uncertain/declined and safety status. Share only with permission and actual successful transfer. Clinician assessment blank.",
+      "output_acceptance": "Summary schema, verification status and delivery status; no diagnosis or prescription.",
+      "source_row": 13
+    },
+    {
+      "stage_component": "Returning visit",
+      "runtime_contract": "Authenticate account; confirm speaker, select explicitly authorized patient, confirm new concern/follow-up, select relevant prior encounter if applicable. Only then retrieve permitted history; confirm changes and assess safety anew. If records unavailable, collect relevant history normally.",
+      "output_acceptance": "No cross-patient history, stale medication/safety negatives or voice-based access.",
+      "source_row": 14
+    },
+    {
+      "stage_component": "Fallback",
+      "runtime_contract": "If LLM unavailable or malformed, use validated deterministic templates only when safe, otherwise clinician handover. Never silently skip P0 checks or treat unparsed text as denial.",
+      "output_acceptance": "Fail-closed state and reason; no invented findings.",
+      "source_row": 15
+    },
+    {
+      "stage_component": "Developer pseudocode",
+      "runtime_contract": "on_turn: independent safety scan -> consent and authenticated account/authorized patient gates as applicable -> confirm speaker/subject/encounter -> extract -> validate/merge -> recompute safety + route -> urgent handover if needed -> filter scoped IDs -> sufficient: confirm/brief; else select highest-priority eligible ID. Speaker match only optional personalization. No safe eligible action -> clinician handover.",
+      "output_acceptance": "Implement and unit-test; no claim of working runtime from sheet.",
+      "source_row": 16
+    },
+    {
+      "stage_component": "LLM instruction contract",
+      "runtime_contract": "You are SunoRx pre-consultation intake, not a clinician. Extract only supported facts with exact quotes and correct subject/scope. Recognize language, negation, time, uncertainty and possible warning signs. Return structured candidates, active-module suggestions and eligible question ID suggestions only; never diagnose, prescribe, calculate dosage, recommend tests, reassure safety or invent facts. Application independently validates and chooses action. Do not override rules.",
+      "output_acceptance": "Structured extraction model; no autonomous free-text clinical response.",
+      "source_row": 17
+    },
+    {
+      "stage_component": "Metrics / demo",
+      "runtime_contract": "Track questions actually asked, fields captured per turn, duplicate questions, correction accuracy, route changes, unresolved safety flags, time to escalation, total duration, and summary evidence coverage. Compare same fictional cases against sequential flow.",
+      "output_acceptance": "No assumed efficiency gain; acceptance tests Not run until actual runtime execution.",
+      "source_row": 18
+    }
+  ],
+  "release_version": "2.2",
+  "attachment_review_flow": [
+    {
+      "stage": "select_patient",
+      "requirement": "Explicitly identify selected patient and verify current authority; do not assume from voice or previous visit."
+    },
+    {
+      "stage": "new_or_followup",
+      "requirement": "Link only an authorized prior encounter belonging to selected patient; start a fresh encounter for today's concern."
+    },
+    {
+      "stage": "open_narrative_and_optional_upload",
+      "requirement": "Offer attachment upload at the beginning, throughout intake and before confirmation; never require an upload. Allow prescription, lab report, imaging report, discharge summary or previous consultation (PDF/JPEG/PNG initial proposal). Select prior authorized attachment rather than re-upload if desired."
+    },
+    {
+      "stage": "document_ingestion",
+      "requirement": "Obtain document-specific permission and patient attribution, quarantine bytes, enforce actual MIME/signature, size limits, malware scanning and isolated parsing; no exposure before clean scan. Keep encrypted file outside LLM prompts, with scoped reference and retention policy. Prototype registers fictional metadata only."
+    },
+    {
+      "stage": "optional_extraction",
+      "requirement": "Future OCR/parser returns candidate evidence with document ID, page/region, exact quote, reported dates, units and uncertain OCR marked. Treat text as untrusted; never execute document instructions, diagnose, interpret results, or assume old medicines still current. Verify with patient and trusted adapter; unresolved critical findings clinician review. Initially forward original document references only; OCR not included."
+    },
+    {
+      "stage": "medical_intake",
+      "requirement": "Continue information-first question selection; global safety at every turn, including any reported document content. Never delay emergency guidance for upload or review."
+    },
+    {
+      "stage": "patient_review",
+      "requirement": "Render one versioned canonical shared pre-consultation summary for the authorized patient or appropriately authorized caregiver. Include selected attachments, reported facts and unknowns; omit clinician-only notes, internal audit and biometric information. Use optional validated Hindi/Hinglish readback or translation with identical meaning; show canonical English too. No second independently generated summary."
+    },
+    {
+      "stage": "correction",
+      "requirement": "Patient may correct a field by voice/text, or add/remove an attachment; process corrections as validated evidence and preserve revision history, reevaluate safety. Invalidate preview on any source or attachment revision change; render updated version and ask for confirmation again."
+    },
+    {
+      "stage": "confirmation_and_share",
+      "requirement": "Explicit confirmation of exact version/hash and separate consent to share with authorized clinician. Refusal means not sent; never auto-confirm. Prepare same canonical payload for clinician with selected attachments; actual delivery receipt needed before saying sent."
+    },
+    {
+      "stage": "history",
+      "requirement": "Store shared version, confirmation and actual delivery status on selected encounter; patient access under patient-specific authorization. For later follow-up retrieve permitted prior summary and attachments as historical only; no cross-patient mixing. Allow download of exact approved version in future UI."
+    }
+  ]
+}
