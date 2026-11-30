@@ -17,7 +17,7 @@ Then open **http://localhost:3000** in Chrome or Edge. There are two demos:
 - **Classic demo** at `/`: the full patient → doctor → aftercare prototype.
 - **V2.2 engine demo** at `/v22`: the safety-first intake engine (Phases 1–6.1) running behind the same voice front end, as a controlled, fictional demo. See [V2.2 engine demo](#v22-engine-demo-v22) below.
 
-The server only listens on your own computer (`127.0.0.1`). It is not meant to be opened to a network.
+Without Docker, the server only listens on your own computer (`127.0.0.1`). It is a fictional demo and is not meant to be opened to the public internet.
 
 No keys or `.env` file are needed. Without a key, the status bar shows **"AI: key not set, using built-in rules"** and the whole flow still works: patient intake, doctor approval and aftercare.
 
@@ -34,7 +34,7 @@ All are optional. Put them in a `.env` file next to `docker-compose.yml` (copy `
 | `SUNORX_MODEL_QUICK` | `claude-haiku-5-5` | Faster Claude model for specialty suggestions and next questions. |
 | `PORT` | `3000` | Port the server listens on inside the container. |
 | `SUNORX_DATA_DIR` | `/app/data` | Where shared clinic records are saved (a Docker volume). |
-| `HOST` | `127.0.0.1` | Address the server binds to. Docker sets `0.0.0.0` inside the container and publishes the port on `127.0.0.1` only. |
+| `HOST` | `127.0.0.1` | Address the server binds to. Docker sets `0.0.0.0` inside the container so port 3000 opens the app. |
 | `SUNORX_PYTHON` | `python3` | Python used for the V2.2 engine (3.10+ with `jsonschema`). On Windows without Docker, set it to `python` or the path of a venv's `python.exe`. |
 | `SUNORX_ENGINE_DIR` | `./engine` | Folder holding the unchanged V2.2 engine release. |
 
